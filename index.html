@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnseignPro · Démo</title>
+<meta name="description" content="Démonstration du portail EnseignPro : enseignants et écoles privées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert:#1F6F5C;--vert-fonce:#164F42;--vert-clair:#E3F0EC;
+  --nuit:#14213D;--nuit-2:#1B2A4D;--nuit-3:#3A4A72;--nuit-txt:#C3CADB;
+  --or:#F2B66D;--orange-clair:#FFF1DC;--orange-txt:#7A4510;--orange-bord:#E9B878;
+  --rouge:#B42318;--rouge-clair:#FDE8E7;--rouge-txt:#8A1C12;
+  --fond:#F6F5F0;--carte:#FFFFFF;--bord:#E2E0D8;--bord-2:#C9C6BB;--ligne:#EDEBE4;
+  --texte:#14213D;--texte-2:#3F4859;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;color:var(--texte);background:var(--fond);line-height:1.45}
+h1,h2,h3{margin:0;line-height:1.2}
+.titre{font-family:'Space Grotesk',sans-serif}
+a{color:var(--vert)}a:hover{color:var(--vert-fonce)}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--vert);outline-offset:2px}
+.demo-bandeau{background:var(--or);color:var(--nuit);text-align:center;font-size:14px;font-weight:600;padding:8px 16px}
+.entete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--bord)}
+.entete.sombre{background:var(--nuit);color:#fff;border-bottom:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px}
+.logo:hover{color:inherit}
+.etiquette{font-family:Inter,sans-serif;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--or);color:var(--nuit)}
+.entete nav{display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:15px}
+.entete.sombre a{color:#fff}
+.conteneur{max-width:1180px;margin:0 auto;padding:32px 20px 56px}
+.pile{display:flex;flex-direction:column;gap:24px}
+.grille{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:24px}
+.carte h2{font-size:19px}
+.sous{color:var(--texte-2);font-size:15px;margin:4px 0 0}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ label{font-size:14px;font-weight:600}
+.champ input,.champ select{height:46px;padding:0 14px;border:1px solid var(--bord-2);border-radius:10px;font-size:15px;background:#fff;color:var(--texte);width:100%}
+.champs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--vert);background:var(--vert);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--vert-fonce);border-color:var(--vert-fonce);color:#fff}
+.btn.sec{background:#fff;color:var(--vert)}
+.btn.sec:hover{background:var(--vert-clair);color:var(--vert-fonce)}
+.btn.neutre{background:#fff;color:var(--texte);border-color:var(--bord-2)}
+.btn.neutre:hover{background:var(--fond);color:var(--texte)}
+.btn.danger{background:#fff;color:var(--rouge);border-color:var(--rouge)}
+.btn.danger:hover{background:var(--rouge-clair);color:var(--rouge-txt)}
+.btn.or{background:var(--or);border-color:var(--or);color:var(--nuit)}
+.btn.or:hover{background:#E9A552;border-color:#E9A552;color:var(--nuit)}
+.btn.nuit{background:var(--nuit);border-color:var(--nuit)}
+.btn.plein{width:100%}
+.lien-btn{background:none;border:none;color:var(--vert);font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline;font-size:14px}
+.erreur{margin:0;padding:10px 12px;border-radius:10px;background:var(--rouge-clair);color:var(--rouge-txt);font-size:14px}
+.info{margin:0;padding:12px 14px;border-radius:10px;background:var(--vert-clair);color:var(--vert-fonce);font-size:14px}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.b-ok{background:var(--vert-clair);color:var(--vert-fonce);border-color:#9CCBBD}
+.b-att{background:var(--orange-clair);color:var(--orange-txt);border-color:var(--orange-bord)}
+.b-ko{background:var(--rouge-clair);color:var(--rouge-txt);border-color:#F0A9A3}
+.puce{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid var(--bord-2);font-size:13px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--vert-clair);color:var(--vert-fonce);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.ligne-flex{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.entre{justify-content:space-between}
+.mise-en-page{display:flex;flex-wrap:wrap;gap:28px;max-width:1280px;margin:0 auto;padding:28px 20px 56px}
+.menu{flex:1 1 210px;max-width:250px;display:flex;flex-direction:column;gap:4px}
+.menu a,.menu button{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;color:var(--texte);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;font-size:15px}
+.menu .actif{background:var(--vert-clair);color:var(--vert-fonce);font-weight:600}
+.menu.admin .actif{background:var(--nuit);color:#fff}
+.contenu{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:clamp(32px,5vw,48px)}
+.portail-ecole{background:var(--nuit);color:#fff;border:none}
+.portail-ecole .champ input{background:var(--nuit-2);border-color:var(--nuit-3);color:#fff}
+.portail-ecole .sous{color:var(--nuit-txt)}
+.portail-ecole a,.portail-ecole .lien-btn{color:var(--or)}
+.icone-boite{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.demo-comptes{border:2px dashed var(--bord-2);background:#fff;border-radius:16px;padding:20px 24px}
+.demo-comptes code{background:var(--fond);padding:2px 6px;border-radius:6px;font-size:14px}
+.etapes .num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:var(--vert)}
+.pied{border-top:1px solid var(--bord);padding:18px 24px;font-size:13px;color:var(--texte-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.choix{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.choix button{text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;cursor:pointer;background:#fff;border:2px solid var(--bord);color:var(--texte)}
+.choix button[aria-pressed="true"]{background:var(--vert-clair);border-color:var(--vert)}
+.prix{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700}
+.moyens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.moyens button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;cursor:pointer;font-weight:600;background:#fff;color:var(--texte);border:2px solid var(--bord-2)}
+.moyens button[aria-pressed="true"]{background:var(--vert-clair);border-color:var(--vert)}
+.point{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.recap{margin:0;padding:16px;border-radius:12px;background:var(--fond);display:flex;flex-direction:column;gap:10px;font-size:15px}
+.recap div,.liste-dl div{display:flex;justify-content:space-between;gap:12px}
+.recap dt,.liste-dl dt{color:var(--texte-2)}
+.recap dd,.liste-dl dd{margin:0;font-weight:600;text-align:right}
+.liste-dl{margin:0;font-size:15px}
+.liste-dl div{padding:11px 0;border-bottom:1px solid var(--ligne)}
+.liste-dl div:last-child{border-bottom:none}
+.centre{max-width:640px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.recu{width:100%;text-align:left;border:1px solid var(--bord);border-radius:14px;overflow:hidden;background:#fff}
+.recu-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;background:var(--nuit);color:#fff}
+.recu-corps{padding:6px 20px}
+.recu-pied{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 18px}
+.interrupteur{width:58px;height:34px;border-radius:999px;border:none;padding:3px;cursor:pointer;display:flex;align-items:center;background:#8A8F9C}
+.interrupteur span{width:28px;height:28px;border-radius:50%;background:#fff;display:block}
+.interrupteur[aria-checked="true"]{background:var(--vert);justify-content:flex-end}
+.dispo-choix{display:flex;flex-wrap:wrap;gap:10px}
+.dispo-choix button{min-height:46px;padding:0 16px;border-radius:10px;cursor:pointer;background:#fff;color:var(--texte);border:2px solid var(--bord-2)}
+.dispo-choix button[aria-pressed="true"]{background:var(--vert-clair);border-color:var(--vert);font-weight:600}
+.offre{border:1px solid var(--ligne);border-radius:12px;padding:16px 18px}
+.filtres{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+.case{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;min-height:46px;cursor:pointer}
+.case input{width:20px;height:20px;accent-color:var(--vert)}
+.resultats{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.profil-carte{display:flex;flex-direction:column;gap:14px}
+.mini-dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px}
+.mini-dl dt{color:var(--texte-2);font-size:12px}
+.mini-dl dd{margin:2px 0 0;font-weight:600}
+.bandeau-nuit{background:var(--nuit);color:#fff;border-radius:16px;padding:18px 22px}
+.bandeau-nuit .sous{color:var(--nuit-txt)}
+.kpis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi{background:#fff;border-radius:16px;padding:20px;border-top:5px solid var(--vert);display:flex;flex-direction:column;gap:6px}
+.kpi .lbl{font-size:15px;font-weight:600;color:var(--texte-2)}
+.kpi .val{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;line-height:1.1}
+.kpi .det{font-size:14px;color:var(--texte-2)}
+.onglets{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.onglets button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:14px;cursor:pointer;background:var(--fond);color:var(--texte);border:2px solid var(--bord)}
+.onglets button[aria-selected="true"]{background:var(--nuit);color:#fff;border-color:var(--nuit)}
+.onglets .n{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700}
+.tache{border:2px solid var(--orange-bord);border-radius:14px;padding:18px 20px;background:#fff}
+.tache.ok{border-color:#9CCBBD}.tache.ko{border-color:#F0A9A3}
+.tableau-boite{overflow-x:auto}
+table{width:100%;min-width:600px;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--texte-2);font-weight:600;padding:10px 12px;border-bottom:2px solid var(--bord)}
+td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
+.droite{text-align:right}
+.barre{height:14px;border-radius:999px;background:var(--ligne);overflow:hidden}
+.barre div{height:100%;border-radius:999px}
+.pastille{min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:#B35C00;color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--nuit);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:10;max-width:calc(100% - 32px)}
+.admin-zone{background:var(--nuit);padding:32px 20px 48px;display:flex;justify-content:center}
+@media print{
+  body *{visibility:hidden}
+  .recu,.recu *{visibility:visible}
+  .recu{position:absolute;left:0;top:0;width:100%;border:none}
+  .recu-pied{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-bandeau" role="note">Version de démonstration : aucune donnée réelle, aucun paiement réel.</div>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Données de démonstration (fictives) ---------- */
+  var COMPTES = {
+    enseignant: { id: 'aya.kouassi', mdp: 'Prof2026' },
+    ecole: { id: 'lesbambins', mdp: 'Ecole2026' },
+    admin: { id: 'admin.enseignpro', mdp: 'Admin@2026', code: '246810' }
+  };
+  var VILLES = ['Abidjan', 'Bouaké', 'Daloa', 'Korhogo', 'Man', 'San-Pédro', 'Yamoussoukro'];
+  var COMMUNES = ['Abobo', 'Adjamé', 'Anyama', 'Attécoubé', 'Bingerville', 'Cocody', 'Koumassi', 'Marcory', 'Plateau', 'Port-Bouët', 'Songon', 'Treichville', 'Yopougon'];
+  var MATIERES = ['Mathématiques', 'Physique-Chimie', 'SVT', 'Français', 'Anglais', 'Histoire-Géographie', 'Philosophie'];
+  var DIPLOMES = ['BAC', 'Licence', 'CAPES', 'Master', 'Doctorat'];
+  var RANG = { 'BAC': 1, 'Licence': 2, 'CAPES': 3, 'Master': 3, 'Doctorat': 4 };
+  var DISPO = {
+    immediat: { label: 'Disponible immédiatement', couleur: '#1F8A4C', ordre: 0 },
+    bientot: { label: 'Disponible à la rentrée', couleur: '#D98A1F', ordre: 1 },
+    poste: { label: 'En poste, pas disponible', couleur: '#8A8F9C', ordre: 2 }
+  };
+
+  var profils = [
+    { id: 'p1', nom: 'KOUASSI', prenoms: 'Aya Marie', v: 'Abidjan', c: 'Cocody', diplome: 'Master', specialite: 'Mathématiques appliquées', exp: 7, matieres: ['Mathématiques', 'Physique-Chimie'], verifie: true, dispo: 'immediat', naissance: '12/04/1990', matricule: 'DEMO-0001', diplomes: [['Master', 'Mathématiques appliquées'], ['Licence', 'Mathématiques']] },
+    { id: 'p2', nom: 'YAO', prenoms: 'Tanoh Serge', v: 'Bouaké', c: '', diplome: 'Licence', specialite: 'Lettres modernes', exp: 4, matieres: ['Français'], verifie: true, dispo: 'bientot', naissance: '03/09/1993', matricule: 'DEMO-0002', diplomes: [['Licence', 'Lettres modernes']] },
+    { id: 'p3', nom: 'DIABATÉ', prenoms: 'Fatoumata', v: 'Abidjan', c: 'Yopougon', diplome: 'CAPES', specialite: 'Anglais', exp: 11, matieres: ['Anglais'], verifie: true, dispo: 'poste', naissance: '21/01/1985', matricule: 'DEMO-0003', diplomes: [['CAPES', 'Anglais'], ['Licence', 'Anglais']] },
+    { id: 'p4', nom: 'KONÉ', prenoms: 'Emmanuel', v: 'San-Pédro', c: '', diplome: 'Master', specialite: 'Biologie', exp: 2, matieres: ['SVT'], verifie: false, dispo: 'immediat', naissance: '15/06/1996', matricule: 'DEMO-0004', diplomes: [['Master', 'Biologie']] },
+    { id: 'p5', nom: 'BAMBA', prenoms: 'Nadège', v: 'Yamoussoukro', c: '', diplome: 'Licence', specialite: 'Histoire', exp: 6, matieres: ['Histoire-Géographie'], verifie: true, dispo: 'immediat', naissance: '08/11/1991', matricule: 'DEMO-0005', diplomes: [['Licence', 'Histoire']] },
+    { id: 'p6', nom: 'GNAMIEN', prenoms: 'Olivier', v: 'Abidjan', c: 'Abobo', diplome: 'Doctorat', specialite: 'Chimie', exp: 9, matieres: ['Physique-Chimie'], verifie: true, dispo: 'poste', naissance: '30/03/1987', matricule: 'DEMO-0006', diplomes: [['Doctorat', 'Chimie'], ['Master', 'Chimie']] },
+    { id: 'p7', nom: 'TRAORÉ', prenoms: 'Awa', v: 'Abidjan', c: 'Cocody', diplome: 'Licence', specialite: 'Philosophie', exp: 3, matieres: ['Français', 'Philosophie'], verifie: true, dispo: 'immediat', naissance: '19/07/1995', matricule: 'DEMO-0007', diplomes: [['Licence', 'Philosophie']] },
+    { id: 'p8', nom: "N'GUESSAN", prenoms: 'Jean-Marc', v: 'Abidjan', c: 'Marcory', diplome: 'Master', specialite: 'Anglais', exp: 5, matieres: ['Anglais'], verifie: true, dispo: 'bientot', naissance: '02/02/1992', matricule: 'DEMO-0008', diplomes: [['Master', 'Anglais']] }
+  ];
+
+  var offres = [
+    { id: 'o1', ecole: 'Groupe scolaire Les Bambins', lieu: 'Abidjan, Marcory', date: '02/12/2026', matiere: 'Mathématiques', niveau: '6e à 3e', poste: 'Vacataire' },
+    { id: 'o2', ecole: 'Lycée privé Les Lauriers', lieu: 'Abidjan, Cocody', date: '01/12/2026', matiere: 'Mathématiques', niveau: 'Terminale C et D', poste: 'Permanent' },
+    { id: 'o3', ecole: 'Collège privé La Réussite', lieu: 'Bouaké', date: '28/11/2026', matiere: 'Physique-Chimie', niveau: 'Seconde', poste: 'Permanent' },
+    { id: 'o4', ecole: 'Institut Saint-Michel', lieu: 'Daloa', date: '27/11/2026', matiere: 'Anglais', niveau: '4e et 3e', poste: 'Vacataire' }
+  ];
+
+  var ecolesAValider = [
+    { id: 'e1', nom: 'Groupe scolaire Les Bambins', lieu: 'Abidjan, Marcory', directeur: 'M. Assi', tel: '07 XX XX XX XX', moyen: 'Wave', ref: 'WV-48213', st: 'attente' },
+    { id: 'e2', nom: 'Collège privé La Réussite', lieu: 'Bouaké', directeur: 'Mme Touré', tel: '05 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90577', st: 'attente' },
+    { id: 'e3', nom: 'Institut Saint-Michel', lieu: 'Daloa', directeur: 'M. Kouamé', tel: '01 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90612', st: 'attente' }
+  ];
+  var diplomesAVerifier = [
+    { id: 'd1', ini: 'KE', nom: 'Koné Emmanuel', diplome: 'Master SVT', matricule: 'DEMO-0004', st: 'attente' },
+    { id: 'd2', ini: 'AS', nom: 'Aka Sandrine', diplome: 'Licence Lettres modernes', matricule: 'DEMO-0009', st: 'attente' },
+    { id: 'd3', ini: 'OM', nom: 'Ouattara Moussa', diplome: 'CAPES Anglais', matricule: 'DEMO-0010', st: 'attente' }
+  ];
+  var paiements = [
+    { date: '03/12/2026', compte: 'Institut Saint-Michel', type: 'École', moyen: 'Orange Money', m: 10000, ref: 'OM-90612', st: 'ok' },
+    { date: '03/12/2026', compte: 'Aka Sandrine', type: 'Enseignant', moyen: 'Wave', m: 2000, ref: 'WV-48250', st: 'ok' },
+    { date: '02/12/2026', compte: 'Collège privé La Réussite', type: 'École', moyen: 'Orange Money', m: 10000, ref: 'OM-90577', st: 'ok' },
+    { date: '02/12/2026', compte: 'Ouattara Moussa', type: 'Enseignant', moyen: 'Orange Money', m: 2000, ref: 'OM-90560', st: 'attente' },
+    { date: '01/12/2026', compte: 'Groupe scolaire Les Bambins', type: 'École', moyen: 'Wave', m: 10000, ref: 'WV-48213', st: 'ok' },
+    { date: '01/12/2026', compte: 'Koné Emmanuel', type: 'Enseignant', moyen: 'Wave', m: 2000, ref: 'WV-48199', st: 'ko' }
+  ];
+
+  /* ---------- État ---------- */
+  var S = {
+    role: null,
+    erreurs: {},
+    adminOuvert: false,
+    insc: { role: 'enseignant', moyen: 'orange', etape: 1, recu: null },
+    ens: { dispo: 'immediat', visible: true, interets: {}, recus: [] },
+    filtres: { mot: '', matiere: '', diplome: '', exp: 0, ville: '', commune: '', dispoSeul: true },
+    favoris: {},
+    adminOnglet: 'ecoles'
+  };
+  try { S.role = sessionStorage.getItem('ep_role'); } catch (e) {}
+
+  function setRole(r) {
+    S.role = r;
+    try { if (r) sessionStorage.setItem('ep_role', r); else sessionStorage.removeItem('ep_role'); } catch (e) {}
+  }
+
+  /* ---------- Outils ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fcfa(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' F CFA'; }
+  function date(d) { return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+  function lieu(p) { return p.c ? p.v + ', ' + p.c : p.v; }
+  function initiales(p) { return (p.nom.charAt(0) + p.prenoms.charAt(0)).toUpperCase(); }
+  var toastTimer;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+  function badge(st, labels) {
+    var cls = st === 'ok' ? 'b-ok' : st === 'ko' ? 'b-ko' : 'b-att';
+    return '<span class="badge ' + cls + '">' + esc(labels[st]) + '</span>';
+  }
+  var LOGO = '<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F6F5C"></rect><path d="M8 12l8-4 8 4-8 4-8-4z M11 14v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>';
+  var ICO_PERSONNE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>';
+  var ICO_ECOLE = function (c) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M5 21V10l7-5 7 5v11 M10 21v-5h4v5"></path></svg>'; };
+
+  function entete(type) {
+    if (type === 'public') {
+      return '<header class="entete"><a class="logo" href="#/">' + LOGO + 'EnseignPro</a>' +
+        '<nav aria-label="Menu principal"><a href="#/">Se connecter</a><a href="#/inscription">Créer un compte</a></nav></header>';
+    }
+    if (type === 'enseignant') {
+      return '<header class="entete"><a class="logo" href="#/enseignant">' + LOGO + 'EnseignPro</a>' +
+        '<nav aria-label="Compte"><span class="sous" style="margin:0">Portail enseignant</span><span class="avatar" style="width:38px;height:38px;font-size:14px">AK</span><button class="lien-btn" data-action="deconnexion">Se déconnecter</button></nav></header>';
+    }
+    if (type === 'ecole') {
+      return '<header class="entete sombre"><a class="logo" href="#/ecole">' + LOGO + 'EnseignPro <span class="etiquette">École</span></a>' +
+        '<nav aria-label="Menu école"><a href="#/ecole">Rechercher</a><span style="color:var(--nuit-txt)">Groupe scolaire Les Bambins</span><button class="lien-btn" style="color:var(--or)" data-action="deconnexion">Se déconnecter</button></nav></header>';
+    }
+    return '<header class="entete sombre"><a class="logo" href="#/admin">' + LOGO + 'EnseignPro <span class="etiquette">ADMIN</span></a>' +
+      '<nav aria-label="Compte"><span style="color:var(--nuit-txt)">Connexion sécurisée</span><button class="lien-btn" style="color:#fff" data-action="deconnexion">Se déconnecter</button></nav></header>';
+  }
+
+  /* ---------- Vue : accueil ---------- */
+  function vueAccueil() {
+    var E = S.erreurs;
+    var adminZone = S.adminOuvert ?
+      '<section class="admin-zone" aria-label="Connexion administrateur"><form class="carte pile" style="width:100%;max-width:420px;gap:16px" data-form="admin">' +
+      '<h2 class="titre" style="font-size:22px">Accès administrateur</h2>' +
+      '<div class="champ"><label for="adm-id">Identifiant</label><input id="adm-id" name="id" autocomplete="username" required></div>' +
+      '<div class="champ"><label for="adm-mdp">Mot de passe</label><input id="adm-mdp" name="mdp" type="password" autocomplete="current-password" required></div>' +
+      '<div class="champ"><label for="adm-code">Code de vérification (reçu par SMS)</label><input id="adm-code" name="code" inputmode="numeric" maxlength="6" placeholder="6 chiffres" required></div>' +
+      '<button class="btn nuit plein" type="submit">Entrer dans l\'administration</button>' +
+      (E.admin ? '<p class="erreur" role="alert">Identifiant, mot de passe ou code incorrect.</p>' : '') +
+      '</form></section>' : '';
+
+    return entete('public') +
+      '<main class="conteneur pile" style="gap:44px">' +
+      '<section class="hero pile" style="gap:14px;max-width:720px">' +
+      '<p style="margin:0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vert)">Écoles privées · Enseignants</p>' +
+      '<h1 class="titre">Le réseau qui met en relation les enseignants et les écoles privées</h1>' +
+      '<p class="sous" style="font-size:18px;line-height:1.6">Les enseignants publient leur profil : diplômes, expérience, matricule. Les directeurs d\'écoles vérifiées trouvent les bons profils pour leurs classes.</p></section>' +
+
+      '<section class="demo-comptes pile" style="gap:14px;border-color:var(--or);background:#FFFBF2" aria-labelledby="t-demo">' +
+      '<div><h2 id="t-demo" class="titre" style="font-size:22px">Identifiants de démonstration</h2><p class="sous">Copiez-les dans les formulaires ci-dessous, ou cliquez sur « Entrer » pour vous connecter directement.</p></div>' +
+      '<div class="grille" style="gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' +
+      '<div class="carte pile" style="gap:8px;padding:18px"><h3 style="font-size:17px">Enseignant</h3><p class="sous" style="font-size:14px;margin:0">Aya Marie Kouassi</p>' +
+      '<p style="margin:0;line-height:1.8">Identifiant : <code>aya.kouassi</code><br>Mot de passe : <code>Prof2026</code></p>' +
+      '<button class="btn plein" data-action="demo-login" data-v="enseignant">Entrer comme enseignant</button></div>' +
+      '<div class="carte pile" style="gap:8px;padding:18px"><h3 style="font-size:17px">École</h3><p class="sous" style="font-size:14px;margin:0">Groupe scolaire Les Bambins</p>' +
+      '<p style="margin:0;line-height:1.8">Identifiant : <code>lesbambins</code><br>Mot de passe : <code>Ecole2026</code></p>' +
+      '<button class="btn or plein" data-action="demo-login" data-v="ecole">Entrer comme école</button></div>' +
+      '</div></section>' +
+
+      '<section class="grille" aria-label="Portails de connexion">' +
+      '<form class="carte pile" style="gap:16px" data-form="enseignant">' +
+      '<div class="ligne-flex"><span class="icone-boite" style="background:var(--vert-clair)">' + ICO_PERSONNE + '</span><div><h2 class="titre" style="font-size:22px">Espace Enseignant</h2><p class="sous">Gérez votre profil et votre visibilité</p></div></div>' +
+      '<div class="champ"><label for="ens-id">Identifiant</label><input id="ens-id" name="id" autocomplete="username" placeholder="Votre identifiant" required></div>' +
+      '<div class="champ"><label for="ens-mdp">Mot de passe</label><input id="ens-mdp" name="mdp" type="password" autocomplete="current-password" required></div>' +
+      '<button class="btn plein" type="submit">Se connecter</button>' +
+      (E.enseignant ? '<p class="erreur" role="alert">Identifiant ou mot de passe incorrect.</p>' : '') +
+      '<div class="ligne-flex entre" style="font-size:14px"><a href="#/" data-action="oubli">Mot de passe oublié ?</a><a href="#/inscription?role=enseignant" style="font-weight:600">Créer mon compte enseignant</a></div>' +
+      '<p class="sous" style="font-size:13px;margin:0">Inscription : 2 000 F CFA / an · Orange Money ou Wave</p></form>' +
+
+      '<form class="carte pile portail-ecole" style="gap:16px" data-form="ecole">' +
+      '<div class="ligne-flex"><span class="icone-boite" style="background:#26345A">' + ICO_ECOLE('#F2B66D') + '</span><div><h2 class="titre" style="font-size:22px">Espace École</h2><p class="sous">Recherchez et contactez des enseignants</p></div></div>' +
+      '<div class="champ"><label for="eco-id">Identifiant de l\'école</label><input id="eco-id" name="id" autocomplete="username" required></div>' +
+      '<div class="champ"><label for="eco-mdp">Mot de passe</label><input id="eco-mdp" name="mdp" type="password" autocomplete="current-password" required></div>' +
+      '<button class="btn or plein" type="submit">Accéder au portail école</button>' +
+      (E.ecole ? '<p class="erreur" role="alert">Identifiant ou mot de passe incorrect.</p>' : '') +
+      '<div class="ligne-flex entre" style="font-size:14px"><a href="#/" data-action="oubli">Mot de passe oublié ?</a><a href="#/inscription?role=ecole" style="font-weight:600">Inscrire mon école</a></div>' +
+      '<p class="sous" style="font-size:13px;margin:0">Inscription : 10 000 F CFA / an · Orange Money ou Wave. Chaque école est vérifiée avant d\'accéder aux profils.</p></form>' +
+      '</section>' +
+
+      '<section class="grille etapes" aria-label="Comment ça marche">' +
+      '<div class="pile" style="gap:6px"><span class="num">1</span><h3 style="font-size:17px">L\'enseignant crée son profil</h3><p class="sous" style="margin:0">Nom, prénoms, date de naissance, diplômes, expérience et matricule.</p></div>' +
+      '<div class="pile" style="gap:6px"><span class="num">2</span><h3 style="font-size:17px">L\'administrateur vérifie</h3><p class="sous" style="margin:0">Les diplômes et les comptes écoles sont contrôlés avant publication.</p></div>' +
+      '<div class="pile" style="gap:6px"><span class="num">3</span><h3 style="font-size:17px">L\'école recrute</h3><p class="sous" style="margin:0">Le directeur filtre les profils et contacte les enseignants disponibles.</p></div>' +
+      '</section></main>' +
+      '<footer class="pied"><span>© EnseignPro · Démonstration · Données personnelles traitées conformément à la loi n° 2013-450</span>' +
+      '<button class="lien-btn" style="color:var(--texte-2);font-weight:500" data-action="toggle-admin" aria-expanded="' + S.adminOuvert + '">Administration</button></footer>' +
+      adminZone;
+  }
+
+  /* ---------- Vue : inscription ---------- */
+  function vueInscription() {
+    var I = S.insc, ens = I.role === 'enseignant', orange = I.moyen === 'orange';
+    var prix = ens ? 2000 : 10000, moyen = orange ? 'Orange Money' : 'Wave';
+    var h = entete('public') + '<main class="conteneur pile">' +
+      '<div><h1 class="titre" style="font-size:32px">Créer un compte</h1><p class="sous">Abonnement annuel, renouvelable, payé par Mobile Money.</p></div>';
+
+    if (I.etape === 1) {
+      h += '<div class="choix" role="group" aria-label="Type de compte">' +
+        '<button type="button" data-action="insc-role" data-v="enseignant" aria-pressed="' + ens + '"><span style="font-weight:600">Je suis enseignant</span><span class="prix">2 000 F CFA <small style="font-family:Inter;font-size:14px;font-weight:500">/ an</small></span><span class="sous" style="margin:0">Profil visible par les écoles vérifiées</span></button>' +
+        '<button type="button" data-action="insc-role" data-v="ecole" aria-pressed="' + !ens + '"><span style="font-weight:600">Je représente une école</span><span class="prix">10 000 F CFA <small style="font-family:Inter;font-size:14px;font-weight:500">/ an</small></span><span class="sous" style="margin:0">Recherche et contact des enseignants</span></button></div>' +
+        '<form class="ligne-flex" style="align-items:flex-start;gap:24px" data-form="inscription">' +
+        '<section class="carte pile" style="flex:999 1 460px;min-width:0;gap:18px"><h2>1. Vos informations</h2><div class="champs">' +
+        (ens ?
+          '<div class="champ"><label for="i-nom">Nom</label><input id="i-nom" name="nom" required></div><div class="champ"><label for="i-prenoms">Prénoms</label><input id="i-prenoms" name="prenoms" required></div>' :
+          '<div class="champ"><label for="i-ecole">Nom de l\'école</label><input id="i-ecole" name="ecole" required></div><div class="champ"><label for="i-dir">Nom du directeur</label><input id="i-dir" name="directeur" required></div>' +
+          '<div class="champ"><label for="i-ville">Ville</label><select id="i-ville" name="ville">' + VILLES.map(function (v) { return '<option>' + v + '</option>'; }).join('') + '</select></div>') +
+        '<div class="champ"><label for="i-tel">Téléphone</label><input id="i-tel" name="tel" type="tel" placeholder="07 00 00 00 00" required></div>' +
+        '<div class="champ"><label for="i-id">Identifiant choisi</label><input id="i-id" name="ident" autocomplete="username" required></div>' +
+        '<div class="champ"><label for="i-mdp">Mot de passe</label><input id="i-mdp" name="mdp" type="password" autocomplete="new-password" minlength="8" required></div>' +
+        '</div><label class="case" style="font-weight:500"><input type="checkbox" required> J\'accepte les conditions d\'utilisation et la politique de confidentialité.</label></section>' +
+        '<section class="carte pile" style="flex:1 1 300px;gap:18px"><h2>2. Paiement Mobile Money</h2>' +
+        '<div class="moyens" role="group" aria-label="Moyen de paiement">' +
+        '<button type="button" data-action="insc-moyen" data-v="orange" aria-pressed="' + orange + '"><span class="point" style="background:#FF7900"></span>Orange Money</button>' +
+        '<button type="button" data-action="insc-moyen" data-v="wave" aria-pressed="' + !orange + '"><span class="point" style="background:#1DC8FF"></span>Wave</button></div>' +
+        '<div class="champ"><label for="i-momo">Numéro ' + moyen + '</label><input id="i-momo" name="momo" type="tel" placeholder="07 00 00 00 00" required></div>' +
+        '<dl class="recap"><div><dt>Abonnement</dt><dd>' + (ens ? 'Enseignant' : 'École') + '</dd></div><div><dt>Durée</dt><dd>1 an, renouvelable</dd></div>' +
+        '<div style="padding-top:10px;border-top:1px solid var(--bord)"><dt style="font-weight:600;color:var(--texte)">Total</dt><dd class="titre" style="font-size:22px">' + fcfa(prix) + '</dd></div></dl>' +
+        '<button class="btn plein" type="submit" style="min-height:52px;font-size:16px">Payer ' + fcfa(prix) + '</button>' +
+        '<p class="sous" style="font-size:13px;margin:0">Vous recevrez une demande de confirmation sur votre téléphone. Démo : aucun argent n\'est prélevé.</p></section></form>';
+    } else if (I.etape === 2) {
+      h += '<section class="carte centre"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1F6F5C" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>' +
+        '<h2 class="titre" style="font-size:24px">Confirmez sur votre téléphone</h2>' +
+        '<p class="sous" style="margin:0;line-height:1.6">Une demande de paiement de <strong>' + fcfa(prix) + '</strong> a été envoyée sur votre compte ' + moyen + '. Validez-la avec votre code secret.</p>' +
+        '<button class="btn" data-action="insc-confirmer">J\'ai validé le paiement</button><button class="btn neutre" data-action="insc-retour">Changer de moyen de paiement</button></section>';
+    } else {
+      var r = I.recu;
+      h += '<section class="carte centre"><span style="width:64px;height:64px;border-radius:50%;background:var(--vert-clair);display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F6F5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>' +
+        '<h2 class="titre" style="font-size:24px">Paiement reçu</h2>' +
+        '<p class="sous" style="margin:0;line-height:1.6">' + (ens ? 'Votre compte enseignant est actif. Complétez votre profil et envoyez la copie de votre diplôme.' : 'Votre école sera activée dès que l\'administrateur aura vérifié vos informations.') + '</p>' +
+        recuHTML(r) +
+        '<p class="info">Une copie du reçu a été envoyée par SMS et par e-mail. Vous la retrouvez aussi dans « Mon abonnement ». Un rappel vous sera envoyé 30 jours avant l\'expiration.</p>' +
+        '<a class="btn" href="' + (ens ? '#/' : '#/') + '">Aller à la connexion</a></section>';
+    }
+    return h + '</main>';
+  }
+
+  function recuHTML(r) {
+    return '<article class="recu" aria-label="Reçu de paiement"><div class="recu-tete"><div><p class="titre" style="margin:0;font-size:18px;font-weight:700">Reçu de paiement</p><p style="margin:2px 0 0;font-size:13px;color:var(--nuit-txt)">EnseignPro · RCCM [NUMÉRO RCCM]</p></div>' +
+      '<span style="font-weight:700;color:var(--or)">N° ' + esc(r.num) + '</span></div>' +
+      '<dl class="liste-dl recu-corps"><div><dt>Date</dt><dd>' + esc(r.date) + '</dd></div><div><dt>Client</dt><dd>' + esc(r.client) + '</dd></div>' +
+      '<div><dt>Abonnement</dt><dd>' + esc(r.formule) + ' · 1 an</dd></div><div><dt>Période</dt><dd>' + esc(r.periode) + '</dd></div>' +
+      '<div><dt>Moyen de paiement</dt><dd>' + esc(r.moyen) + '</dd></div><div><dt>Réf. transaction</dt><dd>' + esc(r.ref) + '</dd></div>' +
+      '<div><dt style="font-weight:700;color:var(--texte)">Montant payé</dt><dd class="titre" style="font-size:20px">' + fcfa(r.montant) + '</dd></div></dl>' +
+      '<div class="recu-pied"><button class="btn sec" data-action="imprimer">Imprimer ou enregistrer en PDF</button></div></article>';
+  }
+
+  /* ---------- Vue : portail enseignant ---------- */
+  function vueEnseignant() {
+    var p = profils[0], E = S.ens;
+    var mesOffres = offres.filter(function (o) { return p.matieres.indexOf(o.matiere) !== -1; });
+    var h = entete('enseignant') + '<div class="mise-en-page">' +
+      '<nav class="menu" aria-label="Menu enseignant"><a class="actif" href="#/enseignant">Mon profil</a><a href="#offres">Écoles qui recrutent</a><a href="#dispo">Disponibilité</a><a href="#abonnement">Mon abonnement</a><button data-action="deconnexion">Se déconnecter</button></nav>' +
+      '<main class="contenu">' +
+      '<div class="ligne-flex entre"><div><h1 class="titre" style="font-size:32px">Bonjour ' + esc(p.prenoms.split(' ')[0]) + '</h1><p class="sous">Vos informations sont visibles uniquement par les écoles vérifiées.</p></div><span class="badge b-ok">Profil vérifié</span></div>' +
+
+      '<section id="offres" class="carte pile" style="gap:16px"><div class="ligne-flex entre"><h2>Écoles qui recherchent votre matière</h2><span class="sous" style="margin:0">' + esc(p.matieres.join(' · ')) + '</span></div>' +
+      mesOffres.map(function (o) {
+        var on = !!E.interets[o.id];
+        return '<article class="offre ligne-flex"><span class="icone-boite" style="background:var(--nuit)">' + ICO_ECOLE('#F2B66D') + '</span>' +
+          '<div style="flex:1 1 240px;min-width:0"><h3 style="font-size:16px">' + esc(o.ecole) + '</h3><p class="sous" style="font-size:14px">' + esc(o.lieu) + ' · publié le ' + esc(o.date) + '</p>' +
+          '<div class="ligne-flex" style="gap:6px;margin-top:8px"><span class="badge b-ok">' + esc(o.matiere) + '</span><span class="puce">' + esc(o.niveau) + '</span><span class="puce">' + esc(o.poste) + '</span></div></div>' +
+          '<button class="btn ' + (on ? 'sec' : '') + '" data-action="interet" data-v="' + o.id + '" aria-pressed="' + on + '">' + (on ? 'Intérêt envoyé ✓' : 'Je suis intéressé(e)') + '</button></article>';
+      }).join('') + '</section>' +
+
+      '<section id="dispo" class="carte pile" style="gap:14px"><div><h2>Ma disponibilité</h2><p class="sous">Les directeurs voient en priorité les enseignants disponibles.</p></div><div class="dispo-choix" role="group" aria-label="Disponibilité">' +
+      Object.keys(DISPO).map(function (k) { return '<button data-action="dispo" data-v="' + k + '" aria-pressed="' + (E.dispo === k) + '">' + DISPO[k].label + '</button>'; }).join('') + '</div></section>' +
+
+      '<section id="abonnement" class="carte pile" style="gap:14px"><div class="ligne-flex entre"><div><h2>Abonnement enseignant · 2 000 F CFA / an</h2><p class="sous">Actif jusqu\'au <strong style="color:var(--texte)">03/12/2027</strong> · payé par Orange Money</p></div>' +
+      '<div class="ligne-flex" style="gap:10px"><a class="btn neutre" href="#recus">Mes reçus</a><a class="btn sec" href="#/inscription?role=enseignant">Renouveler</a></div></div>' +
+      '<div id="recus"><table style="min-width:0"><thead><tr><th>N° reçu</th><th>Date</th><th class="droite">Montant</th></tr></thead><tbody><tr><td>EP-2026-000148</td><td>04/12/2026</td><td class="droite" style="font-weight:700">2 000 F CFA</td></tr></tbody></table></div></section>' +
+
+      '<form class="carte pile" style="gap:18px" data-form="profil"><h2>Identité</h2><div class="champs">' +
+      '<div class="champ"><label for="p-nom">Nom</label><input id="p-nom" value="' + esc(p.nom) + '"></div>' +
+      '<div class="champ"><label for="p-prenoms">Prénoms</label><input id="p-prenoms" value="' + esc(p.prenoms) + '"></div>' +
+      '<div class="champ"><label for="p-naiss">Date de naissance</label><input id="p-naiss" type="date" value="1990-04-12"></div>' +
+      '<div class="champ"><label for="p-mat">Matricule</label><input id="p-mat" value="' + esc(p.matricule) + '"></div></div>' +
+      '<h2 style="margin-top:8px">Parcours</h2><div class="champs">' +
+      '<div class="champ"><label for="p-dip">Diplôme le plus élevé</label><select id="p-dip">' + DIPLOMES.map(function (d) { return '<option' + (d === p.diplome ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></div>' +
+      '<div class="champ"><label for="p-spe">Spécialité</label><input id="p-spe" value="' + esc(p.specialite) + '"></div>' +
+      '<div class="champ"><label for="p-exp">Années d\'expérience</label><input id="p-exp" type="number" min="0" value="' + p.exp + '"></div>' +
+      '<div class="champ"><label for="p-ville">Ville</label><select id="p-ville">' + VILLES.map(function (v) { return '<option' + (v === p.v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select></div>' +
+      '<div class="champ"><label for="p-commune">Commune (Abidjan)</label><select id="p-commune">' + COMMUNES.map(function (c) { return '<option' + (c === p.c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="ligne-flex entre" style="border:2px dashed var(--bord-2);border-radius:12px;padding:16px"><div><p style="margin:0;font-weight:600">Copie du diplôme</p><p class="sous" style="font-size:14px">diplome_master.pdf · vérifié par l\'administrateur</p></div><button type="button" class="btn sec" data-action="toast" data-v="Démo : l\'envoi de fichier sera actif dans le vrai site.">Remplacer le fichier</button></div>' +
+      '<div class="ligne-flex entre"><div><h2>Visible par les écoles</h2><p class="sous">Désactivez pour masquer votre profil sans le supprimer.</p></div>' +
+      '<button type="button" class="interrupteur" role="switch" aria-label="Visible par les écoles" aria-checked="' + E.visible + '" data-action="visible"><span></span></button></div>' +
+      '<div class="ligne-flex" style="justify-content:flex-end;gap:12px"><button class="btn" type="submit">Enregistrer</button></div></form>' +
+      '</main></div>';
+    return h;
+  }
+
+  /* ---------- Vue : portail école (recherche) ---------- */
+  function filtrer() {
+    var F = S.filtres, mot = F.mot.trim().toLowerCase();
+    return profils.filter(function (p) {
+      if (mot && (p.nom + ' ' + p.prenoms + ' ' + p.matieres.join(' ') + ' ' + p.specialite).toLowerCase().indexOf(mot) === -1) return false;
+      if (F.matiere && p.matieres.indexOf(F.matiere) === -1) return false;
+      if (F.diplome && RANG[p.diplome] < RANG[F.diplome]) return false;
+      if (F.exp && p.exp < F.exp) return false;
+      if (F.ville && p.v !== F.ville) return false;
+      if (F.ville === 'Abidjan' && F.commune && p.c !== F.commune) return false;
+      if (F.dispoSeul && p.dispo === 'poste') return false;
+      return true;
+    }).sort(function (a, b) { return DISPO[a.dispo].ordre - DISPO[b.dispo].ordre; });
+  }
+  function opt(list, val, tous) { return '<option value="">' + tous + '</option>' + list.map(function (x) { return '<option' + (x === val ? ' selected' : '') + '>' + x + '</option>'; }).join(''); }
+
+  function resultatsHTML() {
+    var res = filtrer();
+    return '<p class="sous" style="margin:0" aria-live="polite">' + res.length + (res.length > 1 ? ' enseignants trouvés' : ' enseignant trouvé') + ' · profils fictifs</p>' +
+      (res.length === 0 ? '<p class="carte" style="margin:0;text-align:center;color:var(--texte-2)">Aucun enseignant ne correspond. Essayez d\'élargir la recherche.</p>' : '') +
+      '<div class="resultats">' + res.map(function (p) {
+        var d = DISPO[p.dispo];
+        return '<article class="carte profil-carte"><div class="ligne-flex" style="gap:12px"><span class="avatar">' + initiales(p) + '</span><div style="min-width:0;flex:1"><h3 style="font-size:17px">' + esc(p.nom + ' ' + p.prenoms) + '</h3><p class="sous" style="font-size:14px">' + esc(lieu(p)) + '</p></div>' +
+          (p.verifie ? '<span class="badge b-ok">Vérifié</span>' : '<span class="badge b-att">Non vérifié</span>') + '</div>' +
+          '<dl class="mini-dl"><div><dt>Diplôme</dt><dd>' + esc(p.diplome) + '</dd></div><div><dt>Expérience</dt><dd>' + p.exp + ' ans</dd></div></dl>' +
+          '<p style="margin:0;font-size:14px"><span class="sous" style="font-size:14px">Matières : </span>' + esc(p.matieres.join(', ')) + '</p>' +
+          '<p class="ligne-flex" style="margin:0;gap:8px;font-size:14px;font-weight:600"><span class="point" style="background:' + d.couleur + '"></span>' + d.label + '</p>' +
+          '<a class="btn sec plein" href="#/ecole/profil/' + p.id + '">Voir le profil</a></article>';
+      }).join('') + '</div>';
+  }
+
+  function vueEcole() {
+    var F = S.filtres;
+    return entete('ecole') + '<main class="conteneur pile">' +
+      '<div><h1 class="titre" style="font-size:32px">Trouver un enseignant</h1><p class="sous">Filtrez par matière, diplôme, expérience, ville et commune.</p></div>' +
+      '<section class="bandeau-nuit ligne-flex entre"><div><h2 style="font-size:17px">Vos besoins publiés</h2><p class="sous">Mathématiques, 6e à 3e, vacataire · 2 enseignants intéressés</p></div><button class="btn or" data-action="toast" data-v="Démo : la publication de besoins sera active dans le vrai site.">Publier un besoin</button></section>' +
+      '<form class="carte filtres" data-form="filtres" role="search" style="padding:20px">' +
+      '<div class="champ"><label for="f-mot">Nom ou mot-clé</label><input id="f-mot" name="mot" type="search" value="' + esc(F.mot) + '" placeholder="Ex. Kouassi, SVT"></div>' +
+      '<div class="champ"><label for="f-mat">Matière</label><select id="f-mat" name="matiere">' + opt(MATIERES, F.matiere, 'Toutes') + '</select></div>' +
+      '<div class="champ"><label for="f-dip">Diplôme minimum</label><select id="f-dip" name="diplome">' + opt(['BAC', 'Licence', 'Master', 'Doctorat'], F.diplome, 'Tous') + '</select></div>' +
+      '<div class="champ"><label for="f-exp">Expérience</label><select id="f-exp" name="exp">' + [[0, 'Toutes'], [1, '1 an et +'], [3, '3 ans et +'], [5, '5 ans et +'], [10, '10 ans et +']].map(function (x) { return '<option value="' + x[0] + '"' + (F.exp === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="champ"><label for="f-ville">Ville</label><select id="f-ville" name="ville">' + opt(VILLES, F.ville, 'Toutes les villes') + '</select></div>' +
+      (F.ville === 'Abidjan' ? '<div class="champ"><label for="f-com">Commune d\'Abidjan</label><select id="f-com" name="commune" style="border:2px solid var(--vert)">' + opt(COMMUNES, F.commune, 'Toutes les communes') + '</select></div>' : '') +
+      '<label class="case"><input type="checkbox" name="dispoSeul"' + (F.dispoSeul ? ' checked' : '') + '> Disponibles uniquement</label>' +
+      '</form><div id="resultats" class="pile" style="gap:16px">' + resultatsHTML() + '</div></main>';
+  }
+
+  /* ---------- Vue : fiche enseignant ---------- */
+  function vueFiche(id) {
+    var p = profils.filter(function (x) { return x.id === id; })[0];
+    if (!p) return vueEcole();
+    var fav = !!S.favoris[id], d = DISPO[p.dispo];
+    return entete('ecole') + '<main class="conteneur pile" style="max-width:1100px">' +
+      '<a href="#/ecole" style="font-weight:600;text-decoration:none">← Retour aux résultats</a>' +
+      '<section class="carte ligne-flex" style="gap:22px"><span class="avatar titre" style="width:92px;height:92px;font-size:30px">' + initiales(p) + '</span>' +
+      '<div style="flex:1 1 260px" class="pile" style="gap:6px"><div class="ligne-flex" style="gap:10px"><h1 class="titre" style="font-size:30px">' + esc(p.nom + ' ' + p.prenoms) + '</h1>' + (p.verifie ? '<span class="badge b-ok">Profil vérifié</span>' : '<span class="badge b-att">Diplôme non vérifié</span>') + '</div>' +
+      '<p class="sous" style="font-size:16px">' + esc(p.matieres.join(' et ')) + ' · ' + esc(lieu(p)) + '</p>' +
+      '<p class="ligne-flex" style="margin:6px 0 0;gap:8px;font-weight:600"><span class="point" style="background:' + d.couleur + '"></span>' + d.label + '</p></div>' +
+      '<div class="ligne-flex" style="gap:10px"><button class="btn neutre" data-action="favori" data-v="' + p.id + '" aria-pressed="' + fav + '">' + (fav ? '★ Dans vos favoris' : '☆ Ajouter aux favoris') + '</button>' +
+      '<button class="btn" data-action="toast" data-v="Démo : votre message a été envoyé à ' + esc(p.prenoms.split(' ')[0]) + '.">Contacter</button></div></section>' +
+      '<div class="grille" style="gap:24px">' +
+      '<section class="carte pile" style="gap:14px"><h2>Informations personnelles</h2><dl class="liste-dl">' +
+      '<div><dt>Nom</dt><dd>' + esc(p.nom) + '</dd></div><div><dt>Prénoms</dt><dd>' + esc(p.prenoms) + '</dd></div><div><dt>Date de naissance</dt><dd>' + esc(p.naissance) + '</dd></div><div><dt>Matricule</dt><dd>' + esc(p.matricule) + '</dd></div></dl>' +
+      '<p class="sous" style="margin:0;padding:12px 14px;border-radius:10px;background:var(--fond);font-size:14px">Visible car votre école est vérifiée. Ces données ne doivent servir qu\'au recrutement.</p></section>' +
+      '<section class="carte pile" style="gap:14px"><h2>Parcours professionnel</h2>' +
+      '<div class="mini-dl" style="gap:14px"><div style="padding:16px;border-radius:12px;background:var(--vert-clair)"><p style="margin:0;font-size:14px;color:var(--vert-fonce)">Expérience</p><p class="titre" style="margin:4px 0 0;font-size:28px;font-weight:700;color:var(--vert-fonce)">' + p.exp + ' ans</p></div>' +
+      '<div style="padding:16px;border-radius:12px;background:var(--orange-clair)"><p style="margin:0;font-size:14px;color:var(--orange-txt)">Diplôme le plus élevé</p><p class="titre" style="margin:4px 0 0;font-size:28px;font-weight:700;color:var(--orange-txt)">' + esc(p.diplome) + '</p></div></div>' +
+      '<h3 style="font-size:15px">Diplômes</h3><ul style="margin:0;padding:0;list-style:none" class="pile" >' +
+      p.diplomes.map(function (x) { return '<li class="ligne-flex entre" style="padding:12px 14px;border:1px solid var(--ligne);border-radius:10px;gap:8px"><span><strong>' + esc(x[0]) + '</strong> · ' + esc(x[1]) + '</span><span style="color:' + (p.verifie ? 'var(--vert-fonce)' : 'var(--orange-txt)') + ';font-size:13px;font-weight:700">' + (p.verifie ? 'Copie vérifiée' : 'En cours de vérification') + '</span></li>'; }).join('') +
+      '</ul></section></div></main>';
+  }
+
+  /* ---------- Vue : administration ---------- */
+  function vueAdmin() {
+    var labE = { attente: 'En attente', ok: 'Validée', ko: 'Refusée' }, labD = { attente: 'À vérifier', ok: 'Vérifié', ko: 'Rejeté' }, labP = { ok: 'Confirmé', attente: 'En attente', ko: 'Échoué' };
+    var nbE = ecolesAValider.filter(function (e) { return e.st === 'attente'; }).length;
+    var nbD = diplomesAVerifier.filter(function (e) { return e.st === 'attente'; }).length;
+    var probs = paiements.filter(function (p) { return p.st !== 'ok'; });
+    var payes = paiements.filter(function (p) { return p.st === 'ok'; });
+    var total = payes.reduce(function (a, p) { return a + p.m; }, 0);
+    var somme = function (f) { return payes.filter(f).reduce(function (a, p) { return a + p.m; }, 0); };
+    var reste = nbE + nbD, O = S.adminOnglet;
+    var ecolesValidees = ecolesAValider.filter(function (e) { return e.st === 'ok'; }).length;
+
+    var liste = '';
+    if (O === 'ecoles') {
+      liste = ecolesAValider.map(function (e) {
+        return '<article class="tache ligne-flex ' + (e.st === 'ok' ? 'ok' : e.st === 'ko' ? 'ko' : '') + '"><div style="flex:1 1 280px;min-width:0"><h3 style="font-size:18px">' + esc(e.nom) + '</h3><p class="sous">' + esc(e.lieu) + ' · Directeur : ' + esc(e.directeur) + ' · ' + esc(e.tel) + '</p><p class="sous">Payé 10 000 F CFA par ' + esc(e.moyen) + ' · réf. ' + esc(e.ref) + '</p></div>' +
+          badge(e.st, labE) + (e.st === 'attente' ? '<div class="ligne-flex" style="gap:10px"><button class="btn danger" data-action="ecole-st" data-id="' + e.id + '" data-v="ko">Refuser</button><button class="btn" data-action="ecole-st" data-id="' + e.id + '" data-v="ok">Valider l\'école</button></div>' : '') + '</article>';
+      }).join('');
+    } else if (O === 'diplomes') {
+      liste = diplomesAVerifier.map(function (d) {
+        return '<article class="tache ligne-flex ' + (d.st === 'ok' ? 'ok' : d.st === 'ko' ? 'ko' : '') + '"><span class="avatar">' + d.ini + '</span><div style="flex:1 1 240px;min-width:0"><h3 style="font-size:18px">' + esc(d.nom) + '</h3><p class="sous">' + esc(d.diplome) + ' · Matricule ' + esc(d.matricule) + '</p><button class="lien-btn" data-action="toast" data-v="Démo : la copie PDF s\'ouvrira ici dans le vrai site.">Ouvrir la copie du diplôme (PDF)</button></div>' +
+          badge(d.st, labD) + (d.st === 'attente' ? '<div class="ligne-flex" style="gap:10px"><button class="btn danger" data-action="dip-st" data-id="' + d.id + '" data-v="ko">Rejeter</button><button class="btn" data-action="dip-st" data-id="' + d.id + '" data-v="ok">Diplôme vérifié</button></div>' : '') + '</article>';
+      }).join('');
+    } else {
+      liste = probs.map(function (p) {
+        return '<article class="tache ligne-flex" style="background:#FFFBF4"><div style="flex:1 1 280px;min-width:0"><h3 style="font-size:18px">' + esc(p.compte) + ' · ' + fcfa(p.m) + '</h3><p class="sous">' + esc(p.date) + ' · ' + esc(p.moyen) + ' · réf. ' + esc(p.ref) + '</p><p style="margin:4px 0 0;color:var(--orange-txt)">' +
+          (p.st === 'attente' ? 'Pas encore confirmé par le service de paiement. Vérifier dans 24 h.' : 'Paiement refusé. Le compte reste inactif ; l\'utilisateur peut réessayer.') + '</p></div>' + badge(p.st, labP) + '</article>';
+      }).join('');
+    }
+
+    var parts = [['Abonnements écoles', somme(function (p) { return p.type === 'École'; }), '#14213D'], ['Abonnements enseignants', somme(function (p) { return p.type === 'Enseignant'; }), '#1F6F5C'], ['Orange Money', somme(function (p) { return p.moyen === 'Orange Money'; }), '#C77A1C'], ['Wave', somme(function (p) { return p.moyen === 'Wave'; }), '#2F6FB0']];
+
+    return entete('admin') + '<div class="mise-en-page">' +
+      '<nav class="menu admin" aria-label="Menu administrateur"><a class="actif" href="#/admin">Tableau de bord</a>' +
+      '<button data-action="onglet" data-v="ecoles">Écoles à valider <span class="pastille">' + nbE + '</span></button>' +
+      '<button data-action="onglet" data-v="diplomes">Diplômes à vérifier <span class="pastille">' + nbD + '</span></button>' +
+      '<a href="#paiements">Paiements</a><button data-action="deconnexion">Se déconnecter</button></nav>' +
+      '<main class="contenu" style="gap:28px">' +
+      '<div class="ligne-flex entre" style="align-items:flex-end"><div><h1 class="titre" style="font-size:34px">Tableau de bord</h1><p class="sous" style="font-size:16px">' + date(new Date()) + ' · données de démonstration</p></div>' +
+      '<span class="badge ' + (reste ? 'b-att' : 'b-ok') + '" style="font-size:16px;padding:10px 16px;border-radius:12px">' + (reste ? reste + ' action' + (reste > 1 ? 's' : '') + ' à faire' : 'Aucune action en attente') + '</span></div>' +
+
+      '<section class="pile" style="gap:14px" aria-labelledby="t-chiffres"><h2 id="t-chiffres" style="font-size:20px">Les chiffres clés</h2><div class="kpis">' +
+      '<div class="kpi"><span class="lbl">Enseignants inscrits</span><span class="val">' + profils.length + '</span><span class="det">dont vérifiés : ' + profils.filter(function (p) { return p.verifie; }).length + '</span></div>' +
+      '<div class="kpi" style="border-top-color:var(--nuit)"><span class="lbl">Écoles inscrites</span><span class="val">' + ecolesAValider.length + '</span><span class="det">dont validées : ' + ecolesValidees + '</span></div>' +
+      '<div class="kpi" style="border-top-color:#C77A1C"><span class="lbl">Encaissé</span><span class="val" style="font-size:32px">' + fcfa(total) + '</span><span class="det">' + payes.length + ' paiements confirmés</span></div>' +
+      '<div class="kpi" style="border-top-color:#B35C00;background:#FFF6EA"><span class="lbl" style="color:var(--orange-txt)">Expirent dans 30 jours</span><span class="val" style="color:var(--orange-txt)">2</span><button class="lien-btn" style="color:var(--orange-txt);text-align:left" data-action="toast" data-v="Démo : rappel envoyé par SMS aux 2 comptes concernés.">Envoyer un rappel</button></div>' +
+      '</div></section>' +
+
+      '<section class="carte pile" style="gap:18px;border:none;border-radius:18px" aria-labelledby="t-traiter"><div class="ligne-flex entre"><h2 id="t-traiter" style="font-size:20px">À traiter maintenant</h2><span class="sous" style="margin:0">' + (reste ? reste + ' demande' + (reste > 1 ? 's' : '') + ' en attente' : 'Tout est traité') + '</span></div>' +
+      '<div class="onglets" role="tablist" aria-label="Choisir une file">' +
+      '<button role="tab" aria-selected="' + (O === 'ecoles') + '" data-action="onglet" data-v="ecoles"><span style="font-weight:600">Écoles à valider</span><span class="n">' + nbE + '</span></button>' +
+      '<button role="tab" aria-selected="' + (O === 'diplomes') + '" data-action="onglet" data-v="diplomes"><span style="font-weight:600">Diplômes à vérifier</span><span class="n">' + nbD + '</span></button>' +
+      '<button role="tab" aria-selected="' + (O === 'paiements') + '" data-action="onglet" data-v="paiements"><span style="font-weight:600">Paiements à surveiller</span><span class="n">' + probs.length + '</span></button></div>' +
+      '<div class="pile" style="gap:12px">' + liste + '</div></section>' +
+
+      '<div class="ligne-flex" style="align-items:stretch;gap:24px">' +
+      '<section id="paiements" class="carte pile" style="flex:3 1 520px;min-width:0;gap:16px;border:none;border-radius:18px"><h2 style="font-size:20px">Derniers paiements</h2><div class="tableau-boite"><table><thead><tr><th>Date</th><th>Qui</th><th>Moyen</th><th class="droite">Montant</th><th>Statut</th></tr></thead><tbody>' +
+      paiements.map(function (p) { return '<tr><td style="white-space:nowrap">' + p.date + '</td><td><strong>' + esc(p.compte) + '</strong><br><span class="sous" style="font-size:14px">' + p.type + ' · réf. ' + p.ref + '</span></td><td>' + p.moyen + '</td><td class="droite" style="font-weight:700;white-space:nowrap">' + fcfa(p.m) + '</td><td>' + badge(p.st, labP) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></section>' +
+      '<section class="carte pile" style="flex:2 1 300px;min-width:0;gap:18px;border:none;border-radius:18px"><h2 style="font-size:20px">Répartition des encaissements</h2>' +
+      parts.map(function (r) { var pc = total ? Math.round(r[1] * 100 / total) : 0; return '<div class="pile" style="gap:8px"><div class="ligne-flex entre" style="font-size:15px"><span style="font-weight:600">' + r[0] + '</span><span style="font-weight:700">' + fcfa(r[1]) + ' · ' + pc + ' %</span></div><div class="barre"><div style="width:' + pc + '%;background:' + r[2] + '"></div></div></div>'; }).join('') +
+      '<p class="sous" style="font-size:14px">Calculé sur les paiements confirmés.</p></section></div>' +
+      '</main></div>';
+  }
+
+  /* ---------- Routage ---------- */
+  function route() {
+    var hash = location.hash || '#/';
+    var parts = hash.split('?'), path = parts[0], q = parts[1] || '';
+    if (path.indexOf('#/') !== 0) return; // ancre interne : ne rien faire
+    var app = document.getElementById('app'), html;
+    if (path === '#/inscription') {
+      var m = q.match(/role=(\w+)/);
+      if (m && S.insc.etape === 1) S.insc.role = m[1] === 'ecole' ? 'ecole' : 'enseignant';
+      html = vueInscription();
+    } else if (path === '#/enseignant') {
+      html = S.role === 'enseignant' ? vueEnseignant() : (location.hash = '#/', null);
+    } else if (path === '#/ecole') {
+      html = S.role === 'ecole' ? vueEcole() : (location.hash = '#/', null);
+    } else if (path.indexOf('#/ecole/profil/') === 0) {
+      html = S.role === 'ecole' ? vueFiche(path.split('/').pop()) : (location.hash = '#/', null);
+    } else if (path === '#/admin') {
+      html = S.role === 'admin' ? vueAdmin() : (location.hash = '#/', null);
+    } else {
+      html = vueAccueil();
+    }
+    if (html !== null) { app.innerHTML = html; window.scrollTo(0, 0); }
+  }
+  function rendre() { var y = window.scrollY; route(); window.scrollTo(0, y); }
+
+  window.addEventListener('hashchange', function () {
+    if ((location.hash || '#/').indexOf('#/') === 0) { S.erreurs = {}; route(); }
+    else { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+  });
+
+  /* ---------- Formulaires ---------- */
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target, type = f.getAttribute('data-form');
+    if (!type) return;
+    ev.preventDefault();
+    var val = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
+    if (type === 'enseignant' || type === 'ecole') {
+      var c = COMPTES[type];
+      if (val('id').toLowerCase() === c.id && f.elements.mdp.value === c.mdp) {
+        setRole(type); S.erreurs = {}; location.hash = type === 'enseignant' ? '#/enseignant' : '#/ecole';
+      } else { S.erreurs = {}; S.erreurs[type] = true; rendre(); }
+    } else if (type === 'admin') {
+      var a = COMPTES.admin;
+      if (val('id').toLowerCase() === a.id && f.elements.mdp.value === a.mdp && val('code') === a.code) {
+        setRole('admin'); S.erreurs = {}; S.adminOuvert = false; location.hash = '#/admin';
+      } else { S.erreurs = { admin: true }; rendre(); }
+    } else if (type === 'inscription') {
+      var I = S.insc, ens = I.role === 'enseignant', now = new Date(), fin = new Date(now);
+      fin.setFullYear(fin.getFullYear() + 1); fin.setDate(fin.getDate() - 1);
+      I.recu = {
+        num: 'EP-' + now.getFullYear() + '-' + String(now.getTime()).slice(-6),
+        date: date(now) + ' à ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2),
+        client: ens ? (val('nom').toUpperCase() + ' ' + val('prenoms')) : val('ecole'),
+        formule: ens ? 'Enseignant' : 'École',
+        periode: date(now) + ' au ' + date(fin),
+        moyen: I.moyen === 'orange' ? 'Orange Money' : 'Wave',
+        ref: (I.moyen === 'orange' ? 'OM-' : 'WV-') + String(now.getTime()).slice(-5),
+        montant: ens ? 2000 : 10000
+      };
+      I.etape = 2; rendre(); window.scrollTo(0, 0);
+    } else if (type === 'profil') {
+      toast('Profil enregistré (démo).');
+    }
+  });
+
+  document.addEventListener('change', function (ev) {
+    var f = ev.target.form;
+    if (!f || f.getAttribute('data-form') !== 'filtres') return;
+    var F = S.filtres, n = ev.target.name;
+    if (n === 'dispoSeul') F.dispoSeul = ev.target.checked;
+    else if (n === 'exp') F.exp = parseInt(ev.target.value, 10) || 0;
+    else if (n === 'ville') { F.ville = ev.target.value; F.commune = ''; rendre(); return; }
+    else if (n) F[n] = ev.target.value;
+    document.getElementById('resultats').innerHTML = resultatsHTML();
+  });
+  document.addEventListener('input', function (ev) {
+    if (ev.target.name === 'mot' && ev.target.form && ev.target.form.getAttribute('data-form') === 'filtres') {
+      S.filtres.mot = ev.target.value;
+      document.getElementById('resultats').innerHTML = resultatsHTML();
+    }
+  });
+
+  /* ---------- Boutons ---------- */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-action]');
+    if (!b) return;
+    var act = b.getAttribute('data-action'), v = b.getAttribute('data-v');
+    switch (act) {
+      case 'demo-login': if (v !== 'enseignant' && v !== 'ecole') break; setRole(v); S.erreurs = {}; S.adminOuvert = false; location.hash = v === 'enseignant' ? '#/enseignant' : v === 'ecole' ? '#/ecole' : '#/admin'; break;
+      case 'deconnexion': setRole(null); location.hash = '#/'; toast('Vous êtes déconnecté.'); break;
+      case 'toggle-admin': S.adminOuvert = !S.adminOuvert; rendre(); if (S.adminOuvert) { var i = document.getElementById('adm-id'); if (i) { i.scrollIntoView({ behavior: 'smooth' }); i.focus({ preventScroll: true }); } } break;
+      case 'oubli': ev.preventDefault(); toast('Démo : un code de réinitialisation serait envoyé par SMS.'); break;
+      case 'insc-role': S.insc.role = v; rendre(); break;
+      case 'insc-moyen': S.insc.moyen = v; rendre(); break;
+      case 'insc-confirmer': S.insc.etape = 3; rendre(); window.scrollTo(0, 0); break;
+      case 'insc-retour': S.insc.etape = 1; rendre(); break;
+      case 'imprimer': window.print(); break;
+      case 'interet': S.ens.interets[v] = !S.ens.interets[v]; rendre(); if (S.ens.interets[v]) toast('Votre intérêt a été envoyé à l\'école.'); break;
+      case 'dispo': S.ens.dispo = v; profils[0].dispo = v; rendre(); toast('Disponibilité mise à jour.'); break;
+      case 'visible': S.ens.visible = !S.ens.visible; rendre(); break;
+      case 'favori': S.favoris[v] = !S.favoris[v]; rendre(); break;
+      case 'onglet': S.adminOnglet = v; rendre(); break;
+      case 'ecole-st': ecolesAValider.forEach(function (e) { if (e.id === b.getAttribute('data-id')) e.st = v; }); rendre(); toast(v === 'ok' ? 'École validée.' : 'École refusée.'); break;
+      case 'dip-st': diplomesAVerifier.forEach(function (d) { if (d.id === b.getAttribute('data-id')) d.st = v; }); rendre(); toast(v === 'ok' ? 'Diplôme marqué comme vérifié.' : 'Diplôme rejeté.'); break;
+      case 'toast': toast(v); break;
+    }
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
