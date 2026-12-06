@@ -1,5 +1,5 @@
 /* EnseignPro : service worker (fonctionne aussi hors connexion) */
-var CACHE = 'enseignpro-v8';
+var CACHE = 'enseignpro-v11';
 var FICHIERS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   // Pages : réseau d'abord (pour avoir la dernière version), cache si hors connexion
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(function (r) {
+    e.respondWith(fetch(e.request, { cache: 'reload' }).then(function (r) {
       var copie = r.clone(); caches.open(CACHE).then(function (c) { c.put('./index.html', copie); });
       return r;
     }).catch(function () { return caches.match('./index.html'); }));
