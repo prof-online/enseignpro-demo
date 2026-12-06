@@ -522,11 +522,12 @@ tfoot td{border-top:1px solid var(--bord);background:#FAFBFD}
   /* ---------- Comptes créés pendant la démo (enregistrés dans ce navigateur) ---------- */
   var CLE_COMPTES = 'ep_comptes_v2', CLE_BESOINS = 'ep_besoins_v2';
   // Anciens comptes de test (version précédente) : supprimés, ils ne peuvent plus se connecter
-  try {
+  try { if (!localStorage.getItem('ep_purge_v11')) {
+    localStorage.setItem('ep_purge_v11', '1');
     ['ep_comptes_v1', 'ep_besoins_v1'].forEach(function (k) { localStorage.removeItem(k); });
     Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ep_fav_') === 0 || k.indexOf('ep_int_') === 0) localStorage.removeItem(k); });
     sessionStorage.removeItem('ep_user'); if (sessionStorage.getItem('ep_role') !== 'admin') sessionStorage.removeItem('ep_role');
-  } catch (e) {}
+  } } catch (e) {}
   S.user = null;
   try { S.user = sessionStorage.getItem('ep_user'); } catch (e) {}
   function setUser(u) {
@@ -1311,7 +1312,7 @@ tfoot td{border-top:1px solid var(--bord);background:#FAFBFD}
     document.documentElement.lang = LANG;
     document.title = L('EnseignPro · Démo', 'EnseignPro · Demo');
     var b = document.querySelector('.demo-bandeau');
-    if (b) b.textContent = L('Version de démonstration (v12) : aucune donnée réelle, aucun paiement réel.', 'Demo version (v10): no real data, no real payments.');
+    if (b) b.textContent = L('Version de démonstration (v13) : aucune donnée réelle, aucun paiement réel.', 'Demo version (v10): no real data, no real payments.');
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     document.getElementById('installer-txt').textContent = ios ? L('Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».', 'On iPhone: tap Share, then “Add to Home Screen”.') : L('Installez EnseignPro sur votre téléphone.', 'Install EnseignPro on your phone.');
     document.getElementById('installer-btn').textContent = L('Installer l’application', 'Install the app');
@@ -1354,13 +1355,13 @@ tfoot td{border-top:1px solid var(--bord);background:#FAFBFD}
     ev.preventDefault();
     var val = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
     if (type === 'enseignant' || type === 'ecole') {
-      var ident = val('id').toLowerCase(), mdp = f.elements.mdp.value;
+      var ident = val('id').toLowerCase(), mdp = f.elements.mdp.value.trim();
       var cree = trouverCompte(ident);
       if (cree && cree.role === type && cree.mdpH === hacher(mdp)) {
         setUser(cree.ident); setRole(type); S.erreurs = {}; location.hash = type === 'enseignant' ? '#/enseignant' : '#/ecole';
       } else { S.erreurs = {}; S.erreurs[type] = true; rendre(); }
     } else if (type === 'admin') {
-      if (hAdm('id', val('id').toLowerCase()) === ADM.id && hAdm('mdp', f.elements.mdp.value) === ADM.mdp && hAdm('code', val('code')) === ADM.code) {
+      if (hAdm('id', val('id').toLowerCase()) === ADM.id && hAdm('mdp', f.elements.mdp.value.trim()) === ADM.mdp && hAdm('code', val('code')) === ADM.code) {
         setRole('admin'); S.erreurs = {}; S.adminOuvert = false; location.hash = '#/admin';
       } else { S.erreurs = { admin: true }; rendre(); }
     } else if (type === 'inscription') {
@@ -1377,7 +1378,7 @@ tfoot td{border-top:1px solid var(--bord);background:#FAFBFD}
         f.elements.ident.focus(); return;
       }
       I.ident = id2;
-      I.data = { mdpH: hacher(f.elements.mdp.value), tel: val('tel'), nom: val('nom').toUpperCase(), prenoms: val('prenoms'), diplome: val('diplome'), matiere: val('matiere'), ville: val('ville'), commune: val('commune'), ecole: val('ecole'), directeur: val('directeur'), numero: val('numero'), photo: S.insc.photo || '' };
+      I.data = { mdpH: hacher(f.elements.mdp.value.trim()), tel: val('tel'), nom: val('nom').toUpperCase(), prenoms: val('prenoms'), diplome: val('diplome'), matiere: val('matiere'), ville: val('ville'), commune: val('commune'), ecole: val('ecole'), directeur: val('directeur'), numero: val('numero'), photo: S.insc.photo || '' };
       fin.setFullYear(fin.getFullYear() + 1); fin.setDate(fin.getDate() - 1);
       I.recu = {
         num: 'EP-' + now.getFullYear() + '-' + String(now.getTime()).slice(-6),
