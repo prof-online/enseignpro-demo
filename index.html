@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EnseignPro · Démo</title>
 <meta name="description" content="Démonstration du portail EnseignPro : enseignants et écoles privées.">
-<meta name="theme-color" content="#123B63">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@700&display=swap">
+<meta name="theme-color" content="#0369A1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,31 +15,27 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
-  --vert:#1D5D91;--vert-fonce:#123B63;--vert-clair:#E4EEF7;
-  --nuit:#123B63;--nuit-2:#1D5D91;--nuit-3:#7FA3C4;--nuit-txt:#D3E0EE;
-  --or:#13A58B;--orange-clair:#FFF1DC;--orange-txt:#7A4510;--orange-bord:#E9B878;
+  --vert:#0369A1;--vert-fonce:#075985;--vert-clair:#E0F2FE;
+  --nuit:#075985;--nuit-2:#0B5C8A;--nuit-3:#5FA3CF;--nuit-txt:#D6EEFB;
+  --or:#7DD3FC;--orange-clair:#FFF1DC;--orange-txt:#7A4510;--orange-bord:#E9B878;
   --rouge:#B42318;--rouge-clair:#FDE8E7;--rouge-txt:#8A1C12;
-  --fond:#F3F6FA;--carte:#FFFFFF;--bord:#D5DEE9;--bord-2:#98A9BE;--ligne:#E6ECF3;
-  --texte:#344054;--texte-2:#5B6B80;
-  --titres:'Manrope','Inter',system-ui,sans-serif;--corps:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fond:#F0F9FF;--carte:#FFFFFF;--bord:#CFE8F7;--bord-2:#5FA3CF;--ligne:#E3F2FC;
+  --texte:#0C3B5C;--texte-2:#3D5A73;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:var(--corps);font-weight:400;font-size:16px;color:var(--texte);background:var(--fond);line-height:1.45}
-h1,h2,h3{margin:0;line-height:1.2;font-family:var(--titres);font-weight:700;color:var(--nuit)}
-.recu-tete .titre,.entete.sombre h1{color:#fff}
-.titre{font-family:var(--titres)}
+body{font-family:'Times New Roman',Times,serif;font-size:16px;color:var(--texte);background:var(--fond);line-height:1.45}
+h1,h2,h3{margin:0;line-height:1.2}
+.titre{font-family:'Times New Roman',Times,serif}
 a{color:var(--vert)}a:hover{color:var(--vert-fonce)}
 button,input,select{font:inherit}
-button,.btn{font-family:var(--corps);font-weight:600}
-strong,b,th{font-weight:600}
 :focus-visible{outline:3px solid var(--vert);outline-offset:2px}
 .demo-bandeau{background:var(--or);color:var(--nuit);text-align:center;font-size:14px;font-weight:600;padding:8px 16px}
 .entete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--bord)}
 .entete.sombre{background:var(--nuit);color:#fff;border-bottom:none}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:var(--titres);font-weight:700;font-size:19px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:'Times New Roman',Times,serif;font-weight:700;font-size:19px}
 .logo:hover{color:inherit}
-.etiquette{font-family:var(--titres);font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--or);color:var(--nuit)}
+.etiquette{font-family:'Times New Roman',Times,serif;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--or);color:var(--nuit)}
 .entete nav{display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:15px}
 .entete.sombre a{color:#fff}
 .conteneur{max-width:1180px;margin:0 auto;padding:32px 20px 56px}
@@ -62,15 +56,15 @@ strong,b,th{font-weight:600}
 .btn.neutre:hover{background:var(--fond);color:var(--texte)}
 .btn.danger{background:#fff;color:var(--rouge);border-color:var(--rouge)}
 .btn.danger:hover{background:var(--rouge-clair);color:var(--rouge-txt)}
-.btn.or{background:var(--or);border-color:var(--or);color:#fff}
-.btn.or:hover{background:#13A58B;border-color:#13A58B;color:var(--nuit)}
+.btn.or{background:var(--or);border-color:var(--or);color:var(--nuit)}
+.btn.or:hover{background:#38BDF8;border-color:#38BDF8;color:var(--nuit)}
 .btn.nuit{background:var(--nuit);border-color:var(--nuit)}
 .btn.plein{width:100%}
 .lien-btn{background:none;border:none;color:var(--vert);font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline;font-size:14px}
 .erreur{margin:0;padding:10px 12px;border-radius:10px;background:var(--rouge-clair);color:var(--rouge-txt);font-size:14px}
 .info{margin:0;padding:12px 14px;border-radius:10px;background:var(--vert-clair);color:var(--vert-fonce);font-size:14px}
 .badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;border:1px solid transparent}
-.b-ok{background:var(--vert-clair);color:var(--vert-fonce);border-color:#7FA3C4}
+.b-ok{background:var(--vert-clair);color:var(--vert-fonce);border-color:#7DD3FC}
 .b-att{background:var(--orange-clair);color:var(--orange-txt);border-color:var(--orange-bord)}
 .b-ko{background:var(--rouge-clair);color:var(--rouge-txt);border-color:#F0A9A3}
 .puce{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid var(--bord-2);font-size:13px}
@@ -95,12 +89,12 @@ strong,b,th{font-weight:600}
 .icone-boite{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
 .demo-comptes{border:2px dashed var(--bord-2);background:#fff;border-radius:16px;padding:20px 24px}
 .demo-comptes code{background:var(--fond);padding:2px 6px;border-radius:6px;font-size:14px}
-.etapes .num{font-family:var(--titres);font-weight:700;font-size:28px;color:var(--vert)}
+.etapes .num{font-family:'Times New Roman',Times,serif;font-weight:700;font-size:28px;color:var(--vert)}
 .pied{border-top:1px solid var(--bord);padding:18px 24px;font-size:13px;color:var(--texte-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .choix{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .choix button{text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;cursor:pointer;background:#fff;border:2px solid var(--bord);color:var(--texte)}
 .choix button[aria-pressed="true"]{background:var(--vert-clair);border-color:var(--vert)}
-.prix{font-family:var(--titres);font-size:28px;font-weight:700}
+.prix{font-family:'Times New Roman',Times,serif;font-size:28px;font-weight:700}
 .moyens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .moyens button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;cursor:pointer;font-weight:600;background:#fff;color:var(--texte);border:2px solid var(--bord-2)}
 .moyens button[aria-pressed="true"]{background:var(--vert-clair);border-color:var(--vert)}
@@ -137,14 +131,14 @@ strong,b,th{font-weight:600}
 .kpis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .kpi{background:#fff;border-radius:16px;padding:20px;border-top:5px solid var(--vert);display:flex;flex-direction:column;gap:6px}
 .kpi .lbl{font-size:15px;font-weight:600;color:var(--texte-2)}
-.kpi .val{font-family:var(--titres);font-size:38px;font-weight:700;line-height:1.1}
+.kpi .val{font-family:'Times New Roman',Times,serif;font-size:38px;font-weight:700;line-height:1.1}
 .kpi .det{font-size:14px;color:var(--texte-2)}
 .onglets{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .onglets button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:14px;cursor:pointer;background:var(--fond);color:var(--texte);border:2px solid var(--bord)}
 .onglets button[aria-selected="true"]{background:var(--nuit);color:#fff;border-color:var(--nuit)}
-.onglets .n{font-family:var(--titres);font-size:30px;font-weight:700}
+.onglets .n{font-family:'Times New Roman',Times,serif;font-size:30px;font-weight:700}
 .tache{border:2px solid var(--orange-bord);border-radius:14px;padding:18px 20px;background:#fff}
-.tache.ok{border-color:#7FA3C4}.tache.ko{border-color:#F0A9A3}
+.tache.ok{border-color:#7DD3FC}.tache.ko{border-color:#F0A9A3}
 .tableau-boite{overflow-x:auto}
 table{width:100%;min-width:600px;border-collapse:collapse;font-size:15px}
 th{text-align:left;color:var(--texte-2);font-weight:600;padding:10px 12px;border-bottom:2px solid var(--bord)}
@@ -161,23 +155,6 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
 @media (display-mode: standalone){.demo-bandeau{padding-top:max(8px,env(safe-area-inset-top))}}
 .admin-zone{background:var(--nuit);padding:32px 20px 48px;display:flex;justify-content:center}
 .aucun-remb{margin:0;padding:12px 14px;border-radius:10px;background:var(--orange-clair);color:var(--orange-txt);border:1px solid var(--orange-bord);font-size:14px;line-height:1.5}
-.avatar img,img.avatar{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.photo-champ{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.photo-champ .apercu{width:84px;height:84px;border-radius:50%;background:var(--vert-clair);color:var(--vert-fonce);display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:700;flex:none}
-.photo-champ .apercu img{width:100%;height:100%;object-fit:cover}
-.photo-champ input[type=file]{height:auto;padding:8px;border:1px dashed var(--bord-2);max-width:100%}
-.groupe-ville{background:#fff;border:1px solid var(--bord);border-radius:16px;overflow:hidden}
-.groupe-ville>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--vert-clair);font-family:var(--titres);font-weight:700;font-size:18px;color:var(--nuit);min-height:52px}
-.groupe-ville>summary::-webkit-details-marker{display:none}
-.groupe-mat{padding:14px 20px 6px;font-weight:600;color:var(--vert);font-size:14px;text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--ligne)}
-.ens-ligne{display:flex;align-items:center;gap:12px;padding:10px 20px;border-top:1px solid var(--ligne);flex-wrap:wrap}
-.ens-ligne a.nom{font-weight:600;text-decoration:none;flex:1 1 200px;min-width:0}
-.ens-ligne a.nom:hover{text-decoration:underline}
-.ens-ligne .avatar{width:40px;height:40px;font-size:14px}
-.caisse-total{font-family:var(--titres);font-weight:700;font-size:26px;color:var(--nuit)}
-.rapide{display:flex;flex-wrap:wrap;gap:8px}
-.rapide button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--bord-2);background:#fff;color:var(--texte);cursor:pointer}
-.rapide button:hover{background:var(--vert-clair)}
 .langues{display:flex;align-items:center;gap:4px}
 .drapeau{width:44px;height:44px;border-radius:10px;border:2px solid transparent;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .drapeau svg{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15);display:block}
@@ -247,7 +224,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
   var DIP_EN = { 'BAC': 'Baccalaureate', 'Licence': 'Bachelor’s degree', 'CAPES': 'CAPES (teaching certificate)', 'Master': 'Master’s degree', 'Doctorat': 'PhD' };
   var RANG = { 'BAC': 1, 'Licence': 2, 'CAPES': 3, 'Master': 3, 'Doctorat': 4 };
   var DISPO = {
-    immediat: { fr: 'Disponible immédiatement', en: 'Available now', couleur: '#13A58B', ordre: 0 },
+    immediat: { fr: 'Disponible immédiatement', en: 'Available now', couleur: '#0284C7', ordre: 0 },
     bientot: { fr: 'Disponible à la rentrée', en: 'Available next school year', couleur: '#D98A1F', ordre: 1 },
     poste: { fr: 'En poste, pas disponible', en: 'Employed, not available', couleur: '#8A8F9C', ordre: 2 }
   };
@@ -334,9 +311,9 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
   ];
 
   var ecolesAValider = [
-    { id: 'e1', numero: 'ETAB-00412', nom: 'Groupe scolaire Les Bambins', lieu: 'Abidjan, Marcory', directeur: 'M. Assi', tel: '07 XX XX XX XX', moyen: 'Wave', ref: 'WV-48213', st: 'attente' },
-    { id: 'e2', numero: 'ETAB-00287', nom: 'Collège privé La Réussite', lieu: 'Bouaké', directeur: 'Mme Touré', tel: '05 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90577', st: 'attente' },
-    { id: 'e3', numero: 'ETAB-00155', nom: 'Institut Saint-Michel', lieu: 'Daloa', directeur: 'M. Kouamé', tel: '01 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90612', st: 'attente' }
+    { id: 'e1', nom: 'Groupe scolaire Les Bambins', lieu: 'Abidjan, Marcory', directeur: 'M. Assi', tel: '07 XX XX XX XX', moyen: 'Wave', ref: 'WV-48213', st: 'attente' },
+    { id: 'e2', nom: 'Collège privé La Réussite', lieu: 'Bouaké', directeur: 'Mme Touré', tel: '05 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90577', st: 'attente' },
+    { id: 'e3', nom: 'Institut Saint-Michel', lieu: 'Daloa', directeur: 'M. Kouamé', tel: '01 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90612', st: 'attente' }
   ];
   var diplomesAVerifier = [
     { id: 'd1', ini: 'KE', nom: 'Koné Emmanuel', diplome: 'Master', matiere: 'SVT', matricule: 'DEMO-0004', st: 'attente' },
@@ -358,11 +335,11 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
     erreurs: {},
     adminOuvert: false,
     renouv: { moyen: 'orange', etape: 1, momo: '' },
-    insc: { role: 'enseignant', moyen: 'orange', etape: 1, recu: null, photo: '' },
+    insc: { role: 'enseignant', moyen: 'orange', etape: 1, recu: null },
     ens: { interets: {} },
     filtres: { mot: '', matiere: '', diplome: '', exp: 0, ville: '', commune: '', dispoSeul: true },
     favoris: {},
-    admMot: '', admLim: 30, admOuvert: '', caisse: { du: '', au: '', type: '', moyen: '' }
+    admMot: '', admLim: 30
   };
   try { S.role = sessionStorage.getItem('ep_role'); } catch (e) {}
 
@@ -411,7 +388,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
       profils.push(p);
       diplomesAVerifier.unshift({ id: id, ini: initiales(p), nom: p.prenoms + ' ' + p.nom, diplome: p.diplome, matiere: p.matieres[0] || '', matricule: p.matricule || '', st: c.dipSt || 'attente' });
     } else if (c.role === 'ecole' && c.ecole) {
-      ecolesAValider.unshift({ id: id, numero: c.ecole.numero || '', nom: c.ecole.nom, lieu: c.ecole.ville, directeur: c.ecole.directeur, tel: c.tel, moyen: c.recu ? c.recu.moyen : '', ref: c.recu ? c.recu.ref : '', st: c.ecole.st || 'attente' });
+      ecolesAValider.unshift({ id: id, nom: c.ecole.nom, lieu: c.ecole.ville, directeur: c.ecole.directeur, tel: c.tel, moyen: c.recu ? c.recu.moyen : '', ref: c.recu ? c.recu.ref : '', st: c.ecole.st || 'attente' });
     }
   }
   function frVersIso(d) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
@@ -445,8 +422,8 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
     return (tous != null ? '<option value="">' + esc(tous) + '</option>' : '') + list.map(function (x) { return '<option value="' + esc(x) + '"' + (x === val ? ' selected' : '') + '>' + esc(trad ? trad(x) : x) + '</option>'; }).join('');
   }
 
-  var LOGO = '<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#123B63"></rect><path d="M8 12l8-4 8 4-8 4-8-4z M11 14v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>';
-  var ICO_PERSONNE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#123B63" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>';
+  var LOGO = '<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0369A1"></rect><path d="M8 12l8-4 8 4-8 4-8-4z M11 14v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>';
+  var ICO_PERSONNE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>';
   var ICO_ECOLE = function (c) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M5 21V10l7-5 7 5v11 M10 21v-5h4v5"></path></svg>'; };
   var DRAPEAU_FR = '<svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"></rect><rect x="1" width="1" height="2" fill="#FFFFFF"></rect><rect x="2" width="1" height="2" fill="#EF4135"></rect></svg>';
   var DRAPEAU_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"></path></clipPath><g clip-path="url(#uk-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>';
@@ -455,29 +432,6 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
     return '<div class="langues" role="group" aria-label="' + L('Langue', 'Language') + '">' +
       '<button type="button" class="drapeau" data-action="langue" data-v="fr" aria-pressed="' + (LANG === 'fr') + '" aria-label="Français" title="Français">' + DRAPEAU_FR + '</button>' +
       '<button type="button" class="drapeau" data-action="langue" data-v="en" aria-pressed="' + (LANG === 'en') + '" aria-label="English" title="English">' + DRAPEAU_UK + '</button></div>';
-  }
-  function avatar(p, st) {
-    return '<span class="avatar"' + (st ? ' style="' + st + '"' : '') + '>' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : esc(initiales(p))) + '</span>';
-  }
-  function lirePhoto(fichier, fin) {
-    if (!fichier || !/^image\//.test(fichier.type)) { toast(L('Choisissez une image (JPG ou PNG).', 'Please choose an image (JPG or PNG).')); return; }
-    var fr = new FileReader();
-    fr.onload = function () {
-      var im = new Image();
-      im.onload = function () {
-        var t = 240, cv = document.createElement('canvas'); cv.width = t; cv.height = t;
-        var c = cv.getContext('2d'), m = Math.min(im.width, im.height);
-        c.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, t, t);
-        fin(cv.toDataURL('image/jpeg', 0.8));
-      };
-      im.onerror = function () { toast(L('Image illisible.', 'Unreadable image.')); };
-      im.src = fr.result;
-    };
-    fr.readAsDataURL(fichier);
-  }
-  function champPhoto(photo, ini) {
-    return '<div class="champ" style="grid-column:1/-1"><label for="i-photo">' + L('Photo de profil', 'Profile photo') + '</label><div class="photo-champ"><span class="apercu" id="photo-apercu">' + (photo ? '<img src="' + esc(photo) + '" alt="">' : esc(ini || '👤')) + '</span>' +
-      '<input id="i-photo" name="photo" type="file" accept="image/*"></div><p class="aide">' + L('Facultatif. Elle s’affichera sur votre profil.', 'Optional. It will appear on your profile.') + '</p></div>';
   }
   function nomEcole() { var c = compteActuel(); return c && c.ecole ? c.ecole.nom : ''; }
 
@@ -489,7 +443,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
     }
     if (type === 'enseignant') {
       return '<header class="entete"><a class="logo" href="#/enseignant">' + LOGO + 'EnseignPro</a>' +
-        '<nav aria-label="' + L('Compte', 'Account') + '"><span class="sous" style="margin:0">' + L('Portail enseignant', 'Teacher portal') + '</span>' + avatar(profilActuel(), 'width:38px;height:38px;font-size:14px') + '' + langues() + '<button class="lien-btn" data-action="deconnexion">' + sortir + '</button></nav></header>';
+        '<nav aria-label="' + L('Compte', 'Account') + '"><span class="sous" style="margin:0">' + L('Portail enseignant', 'Teacher portal') + '</span><span class="avatar" style="width:38px;height:38px;font-size:14px">' + esc(initiales(profilActuel())) + '</span>' + langues() + '<button class="lien-btn" data-action="deconnexion">' + sortir + '</button></nav></header>';
     }
     if (type === 'ecole') {
       return '<header class="entete sombre"><a class="logo" href="#/ecole">' + LOGO + 'EnseignPro <span class="etiquette">' + L('École', 'School') + '</span></a>' +
@@ -587,13 +541,12 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
         '<form class="ligne-flex" style="align-items:flex-start;gap:24px" data-form="inscription">' +
         '<section class="carte pile" style="flex:999 1 460px;min-width:0;gap:18px"><h2>' + L('1. Vos informations', '1. Your details') + '</h2><div class="champs">' +
         (ens ?
-          champPhoto(S.insc.photo) + '<div class="champ"><label for="i-nom">' + L('Nom', 'Surname') + '</label><input id="i-nom" name="nom" required></div><div class="champ"><label for="i-prenoms">' + L('Prénoms', 'First names') + '</label><input id="i-prenoms" name="prenoms" required></div>' +
+          '<div class="champ"><label for="i-nom">' + L('Nom', 'Surname') + '</label><input id="i-nom" name="nom" required></div><div class="champ"><label for="i-prenoms">' + L('Prénoms', 'First names') + '</label><input id="i-prenoms" name="prenoms" required></div>' +
           '<div class="champ"><label for="i-dip">' + L('Diplôme le plus élevé', 'Highest diploma') + '</label><select id="i-dip" name="diplome">' + optT(DIPLOMES, '', null, dip) + '</select></div>' +
           '<div class="champ"><label for="i-mat">' + L('Matière principale', 'Main subject') + '</label><select id="i-mat" name="matiere">' + optT(MATIERES, '', null, mat) + '</select></div>' +
           selVille +
           '<div class="champ"><label for="i-com">' + L('Commune (si Abidjan)', 'District (if Abidjan)') + '</label><select id="i-com" name="commune"><option value="">—</option>' + optT(COMMUNES, '', null) + '</select></div>' :
           '<div class="champ"><label for="i-ecole">' + L('Nom de l’école', 'School name') + '</label><input id="i-ecole" name="ecole" required></div><div class="champ"><label for="i-dir">' + L('Nom du directeur', 'Director’s name') + '</label><input id="i-dir" name="directeur" required></div>' +
-          '<div class="champ"><label for="i-num">' + L('Numéro de l’établissement', 'School registration number') + '</label><input id="i-num" name="numero" required maxlength="30" placeholder="' + L('Ex. ETAB-00123', 'e.g. ETAB-00123') + '"></div>' +
           selVille) +
         '<div class="champ"><label for="i-tel">' + L('Téléphone', 'Phone') + '</label><input id="i-tel" name="tel" type="tel" placeholder="07 00 00 00 00" required></div>' +
         '<div class="champ"><label for="i-id">' + L('Identifiant choisi', 'Choose a username') + '</label><input id="i-id" name="ident" autocomplete="username" pattern="[A-Za-z0-9._\\-]{3,30}" title="' + L('3 à 30 caractères : lettres, chiffres, point, tiret', '3 to 30 characters: letters, digits, dot, dash') + '" required><p id="i-id-err" class="erreur" role="alert" hidden></p></div>' +
@@ -610,13 +563,13 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
         '<button class="btn plein" type="submit" style="min-height:52px;font-size:16px">' + L('Payer ', 'Pay ') + fcfa(prix) + '</button>' +
         '<p class="sous" style="font-size:13px;margin:0">' + L('Vous recevrez une demande de confirmation sur votre téléphone. Démo : aucun argent n’est prélevé.', 'You will get a confirmation request on your phone. Demo: no money is taken.') + '</p>' + noRefund() + '</section></form>';
     } else if (I.etape === 2) {
-      h += '<section class="carte centre"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#123B63" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>' +
+      h += '<section class="carte centre"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>' +
         '<h2 class="titre" style="font-size:24px">' + L('Confirmez sur votre téléphone', 'Confirm on your phone') + '</h2>' +
         '<p class="sous" style="margin:0;line-height:1.6">' + L('Une demande de paiement de <strong>' + fcfa(prix) + '</strong> a été envoyée sur votre compte ' + moyen + '. Validez-la avec votre code secret.', 'A payment request of <strong>' + fcfa(prix) + '</strong> was sent to your ' + moyen + ' account. Approve it with your PIN.') + '</p>' +
         '<button class="btn" data-action="insc-confirmer">' + L('J’ai validé le paiement', 'I have approved the payment') + '</button><button class="btn neutre" data-action="insc-retour">' + L('Changer de moyen de paiement', 'Change payment method') + '</button></section>';
     } else {
       var r = I.recu;
-      h += '<section class="carte centre"><span style="width:64px;height:64px;border-radius:50%;background:var(--vert-clair);display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#123B63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>' +
+      h += '<section class="carte centre"><span style="width:64px;height:64px;border-radius:50%;background:var(--vert-clair);display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>' +
         '<h2 class="titre" style="font-size:24px">' + L('Paiement reçu', 'Payment received') + '</h2>' +
         '<p class="sous" style="margin:0;line-height:1.6">' + (ens ? L('Votre compte enseignant est actif. Complétez votre profil et envoyez la copie de votre diplôme.', 'Your teacher account is active. Complete your profile and send a copy of your diploma.') : L('Votre école sera activée dès que l’administrateur aura vérifié vos informations.', 'Your school will be activated once the administrator has checked your details.')) + '</p>' +
         '<p style="margin:0;padding:14px 16px;border-radius:12px;background:var(--fond);width:100%;text-align:left">' + L('Votre identifiant : ', 'Your username: ') + '<strong>' + esc(I.ident) + '</strong><br>' + L('Votre mot de passe : celui que vous avez choisi.', 'Your password: the one you chose.') + '</p>' +
@@ -754,7 +707,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
     var p = profilActuel();
     return menuEns('#/enseignant/profil',
       tete(L('Mon profil', 'My profile'), L('Vos informations sont visibles uniquement par les écoles vérifiées.', 'Your details are only visible to verified schools.'), badgeVerif(p)) +
-      '<form class="carte pile" style="gap:18px" data-form="profil"><h2>' + L('Identité', 'Identity') + '</h2><div class="champs">' + champPhoto(p.photo, initiales(p)) +
+      '<form class="carte pile" style="gap:18px" data-form="profil"><h2>' + L('Identité', 'Identity') + '</h2><div class="champs">' +
       '<div class="champ"><label for="p-nom">' + L('Nom', 'Surname') + '</label><input id="p-nom" name="nom" value="' + esc(p.nom) + '" required></div>' +
       '<div class="champ"><label for="p-prenoms">' + L('Prénoms', 'First names') + '</label><input id="p-prenoms" name="prenoms" value="' + esc(p.prenoms) + '" required></div>' +
       '<div class="champ"><label for="p-naiss">' + L('Date de naissance', 'Date of birth') + '</label><input id="p-naiss" name="naissance" type="date" value="' + esc(frVersIso(p.naissance)) + '"></div>' +
@@ -819,7 +772,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
   }
   function carteProfil(p) {
     var d = DISPO[p.dispo];
-    return '<article class="carte profil-carte"><div class="ligne-flex" style="gap:12px">' + avatar(p) + '<div style="min-width:0;flex:1"><h3 style="font-size:17px">' + esc(p.nom + ' ' + p.prenoms) + '</h3><p class="sous" style="font-size:14px">' + esc(lieu(p)) + '</p></div>' +
+    return '<article class="carte profil-carte"><div class="ligne-flex" style="gap:12px"><span class="avatar">' + initiales(p) + '</span><div style="min-width:0;flex:1"><h3 style="font-size:17px">' + esc(p.nom + ' ' + p.prenoms) + '</h3><p class="sous" style="font-size:14px">' + esc(lieu(p)) + '</p></div>' +
       (p.verifie ? '<span class="badge b-ok">' + L('Vérifié', 'Verified') + '</span>' : '<span class="badge b-att">' + L('Non vérifié', 'Not verified') + '</span>') + '</div>' +
       '<dl class="mini-dl"><div><dt>' + L('Diplôme', 'Diploma') + '</dt><dd>' + esc(dip(p.diplome)) + '</dd></div><div><dt>' + L('Expérience', 'Experience') + '</dt><dd>' + p.exp + L(' ans', ' yrs') + '</dd></div></dl>' +
       '<p style="margin:0;font-size:14px"><span class="sous" style="font-size:14px">' + L('Matières : ', 'Subjects: ') + '</span>' + esc(mats(p.matieres)) + '</p>' +
@@ -880,7 +833,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
     var fav = !!S.favoris[id];
     return menuEco('#/ecole/recherche',
       '<a href="#/ecole/recherche" style="font-weight:600;text-decoration:none">← ' + L('Retour aux résultats', 'Back to results') + '</a>' +
-      '<section class="carte ligne-flex" style="gap:22px">' + avatar(p, 'width:92px;height:92px;font-size:30px') + '' +
+      '<section class="carte ligne-flex" style="gap:22px"><span class="avatar titre" style="width:92px;height:92px;font-size:30px">' + initiales(p) + '</span>' +
       '<div style="flex:1 1 260px" class="pile"><div class="ligne-flex" style="gap:10px"><h1 class="titre" style="font-size:30px">' + esc(p.nom + ' ' + p.prenoms) + '</h1>' + (p.verifie ? '<span class="badge b-ok">' + L('Profil vérifié', 'Verified profile') + '</span>' : '<span class="badge b-att">' + L('Diplôme non vérifié', 'Diploma not verified') + '</span>') + '</div>' +
       '<p class="sous" style="font-size:16px">' + esc(mats(p.matieres, L(' et ', ' and '))) + ' · ' + esc(lieu(p)) + '</p>' +
       '<p class="ligne-flex" style="margin:6px 0 0;gap:8px;font-weight:600"><span class="point" style="background:' + DISPO[p.dispo].couleur + '"></span>' + dispoLabel(p.dispo) + '</p></div>' +
@@ -916,7 +869,6 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
       ['#/admin/ecoles', L('Écoles à valider', 'Schools to approve'), c.nbE],
       ['#/admin/diplomes', L('Diplômes à vérifier', 'Diplomas to check'), c.nbD],
       ['#/admin/paiements', L('Paiements', 'Payments'), c.probs.length],
-      ['#/admin/caisse', L('Caisse', 'Cash desk')],
       ['#/admin/enseignants', L('Enseignants', 'Teachers')],
       ['#/admin/villes', L('Villes', 'Cities')],
       ['#/admin/matieres', L('Matières', 'Subjects')]
@@ -931,14 +883,13 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
       '<section class="pile" style="gap:14px" aria-labelledby="t-chiffres"><h2 id="t-chiffres" style="font-size:20px">' + L('Les chiffres clés', 'Key figures') + '</h2><div class="kpis">' +
       '<div class="kpi"><span class="lbl">' + L('Enseignants inscrits', 'Registered teachers') + '</span><span class="val">' + profils.length + '</span><span class="det">' + L('dont vérifiés : ', 'verified: ') + profils.filter(function (p) { return p.verifie; }).length + '</span></div>' +
       '<div class="kpi" style="border-top-color:var(--nuit)"><span class="lbl">' + L('Écoles inscrites', 'Registered schools') + '</span><span class="val">' + ecolesAValider.length + '</span><span class="det">' + L('dont validées : ', 'approved: ') + ecolesValidees + '</span></div>' +
-      '<div class="kpi" style="border-top-color:#1D5D91"><span class="lbl">' + L('Encaissé', 'Collected') + '</span><span class="val" style="font-size:30px">' + fcfa(c.total) + '</span><span class="det">' + c.payes.length + L(' paiements confirmés', ' confirmed payments') + '</span></div>' +
+      '<div class="kpi" style="border-top-color:#0EA5E9"><span class="lbl">' + L('Encaissé', 'Collected') + '</span><span class="val" style="font-size:30px">' + fcfa(c.total) + '</span><span class="det">' + c.payes.length + L(' paiements confirmés', ' confirmed payments') + '</span></div>' +
       '<div class="kpi" style="border-top-color:#B35C00;background:#FFF6EA"><span class="lbl" style="color:var(--orange-txt)">' + L('Expirent dans 30 jours', 'Expiring within 30 days') + '</span><span class="val" style="color:var(--orange-txt)">2</span><button class="lien-btn" style="color:var(--orange-txt);text-align:left" data-action="toast" data-v="' + L('Démo : rappel envoyé par SMS aux 2 comptes concernés.', 'Demo: SMS reminder sent to the 2 accounts.') + '">' + L('Envoyer un rappel', 'Send a reminder') + '</button></div>' +
       '</div></section>' +
       '<section class="pile" style="gap:14px"><h2 style="font-size:20px">' + L('Ouvrir une rubrique', 'Open a section') + '</h2><div class="tuiles">' +
       tuile('#/admin/ecoles', L('Écoles à valider', 'Schools to approve'), c.nbE, L('école(s) en attente', 'school(s) waiting'), L('Traiter', 'Review'), c.nbE > 0) +
       tuile('#/admin/diplomes', L('Diplômes à vérifier', 'Diplomas to check'), c.nbD, L('diplôme(s) en attente', 'diploma(s) waiting'), L('Traiter', 'Review'), c.nbD > 0) +
       tuile('#/admin/paiements', L('Paiements', 'Payments'), c.probs.length, L('paiement(s) à surveiller', 'payment(s) to watch'), L('Voir les paiements', 'See payments'), c.probs.length > 0) +
-      tuile('#/admin/caisse', L('Caisse', 'Cash desk'), fcfa(c.total), L('encaissé, détail par période', 'collected, detail by period'), L('Ouvrir la caisse', 'Open the cash desk')) +
       tuile('#/admin/enseignants', L('Enseignants', 'Teachers'), profils.length, L('profils inscrits', 'registered profiles'), L('Voir la liste', 'See the list')) +
       tuile('#/admin/villes', L('Villes', 'Cities'), VILLES.length, L('villes proposées', 'cities offered'), L('Ajouter une ville', 'Add a city')) +
       tuile('#/admin/matieres', L('Matières', 'Subjects'), MATIERES.length, L('matières proposées', 'subjects offered'), L('Ajouter une matière', 'Add a subject')) +
@@ -950,7 +901,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
       tete(L('Écoles à valider', 'Schools to approve'), c.nbE + L(' école(s) en attente de validation', ' school(s) waiting for approval')) +
       '<div class="pile" style="gap:12px">' + (ecolesAValider.length === 0 ? '<p class="carte sous" style="margin:0">' + L('Aucune école.', 'No schools.') + '</p>' : '') +
       ecolesAValider.map(function (e) {
-        return '<article class="tache ligne-flex ' + (e.st === 'ok' ? 'ok' : e.st === 'ko' ? 'ko' : '') + '"><div style="flex:1 1 280px;min-width:0"><h3 style="font-size:18px">' + esc(e.nom) + '</h3><p class="sous"><strong>' + L('N° établissement : ', 'School no.: ') + esc(e.numero || '—') + '</strong></p><p class="sous">' + esc(e.lieu) + L(' · Directeur : ', ' · Director: ') + esc(e.directeur) + ' · ' + esc(e.tel) + '</p><p class="sous">' + L('Payé ', 'Paid ') + fcfa(PRIX_ECO) + L(' par ', ' with ') + esc(e.moyen) + L(' · réf. ', ' · ref. ') + esc(e.ref) + '</p></div>' +
+        return '<article class="tache ligne-flex ' + (e.st === 'ok' ? 'ok' : e.st === 'ko' ? 'ko' : '') + '"><div style="flex:1 1 280px;min-width:0"><h3 style="font-size:18px">' + esc(e.nom) + '</h3><p class="sous">' + esc(e.lieu) + L(' · Directeur : ', ' · Director: ') + esc(e.directeur) + ' · ' + esc(e.tel) + '</p><p class="sous">' + L('Payé ', 'Paid ') + fcfa(PRIX_ECO) + L(' par ', ' with ') + esc(e.moyen) + L(' · réf. ', ' · ref. ') + esc(e.ref) + '</p></div>' +
           badge(e.st, lab) + (e.st === 'attente' ? '<div class="ligne-flex" style="gap:10px"><button class="btn danger" data-action="ecole-st" data-id="' + e.id + '" data-v="ko">' + L('Refuser', 'Reject') + '</button><button class="btn" data-action="ecole-st" data-id="' + e.id + '" data-v="ok">' + L('Valider l’école', 'Approve school') + '</button></div>' : '') + '</article>';
       }).join('') + '</div>');
   }
@@ -967,7 +918,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
   function vueAdmPaiements() {
     var c = compteurs(), lab = labP();
     var somme = function (f) { return c.payes.filter(f).reduce(function (a, p) { return a + p.m; }, 0); };
-    var parts = [[L('Abonnements écoles', 'School subscriptions'), somme(function (p) { return p.type === 'École'; }), '#123B63'], [L('Abonnements enseignants', 'Teacher subscriptions'), somme(function (p) { return p.type === 'Enseignant'; }), '#13A58B'], ['Orange Money', somme(function (p) { return p.moyen === 'Orange Money'; }), '#13A58B'], ['Wave', somme(function (p) { return p.moyen === 'Wave'; }), '#7FA3C4']];
+    var parts = [[L('Abonnements écoles', 'School subscriptions'), somme(function (p) { return p.type === 'École'; }), '#075985'], [L('Abonnements enseignants', 'Teacher subscriptions'), somme(function (p) { return p.type === 'Enseignant'; }), '#38BDF8'], ['Orange Money', somme(function (p) { return p.moyen === 'Orange Money'; }), '#0284C7'], ['Wave', somme(function (p) { return p.moyen === 'Wave'; }), '#7DD3FC']];
     return menuAdm('#/admin/paiements',
       tete(L('Paiements', 'Payments'), L('Encaissé : ', 'Collected: ') + fcfa(c.total) + ' · ' + c.payes.length + L(' paiements confirmés', ' confirmed payments')) +
       (c.probs.length ? '<section class="carte pile" style="gap:12px"><h2 style="font-size:20px">' + L('À surveiller', 'To watch') + ' (' + c.probs.length + ')</h2>' +
@@ -985,91 +936,18 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
   function listeAdmEns() {
     var mot = S.admMot.trim().toLowerCase();
     var l = profils.filter(function (p) { return !mot || (p.nom + ' ' + p.prenoms + ' ' + p.matricule + ' ' + p.v + ' ' + p.c + ' ' + p.matieres.join(' ') + ' ' + mats(p.matieres, ' ')).toLowerCase().indexOf(mot) !== -1; });
-    var villes = VILLES.slice(); l.forEach(function (p) { if (villes.indexOf(p.v) === -1) villes.push(p.v); });
-    var h = '<p class="sous" style="margin:0" aria-live="polite">' + l.length + L(' enseignant(s), rangés par ville puis par matière', ' teacher(s), sorted by city then subject') + '</p>';
-    villes.forEach(function (v) {
-      var dedans = l.filter(function (p) { return p.v === v; });
-      if (!dedans.length) return;
-      var ms = []; dedans.forEach(function (p) { var m = p.matieres[0] || ''; if (ms.indexOf(m) === -1) ms.push(m); });
-      ms.sort(function (a, b) { return mat(a).localeCompare(mat(b), LANG); });
-      h += '<details class="groupe-ville"' + (mot || S.admOuvert === v ? ' open' : '') + '><summary><span>' + esc(v) + '</span><span class="badge b-ok">' + dedans.length + '</span></summary>' +
-        ms.map(function (m) {
-          var gr = dedans.filter(function (p) { return (p.matieres[0] || '') === m; }).sort(function (a, b) { return (a.nom + a.prenoms).localeCompare(b.nom + b.prenoms); });
-          return '<div class="groupe-mat">' + esc(m ? mat(m) : L('Sans matière', 'No subject')) + ' (' + gr.length + ')</div>' +
-            gr.map(function (p) {
-              return '<div class="ens-ligne">' + avatar(p) + '<a class="nom" href="#/admin/enseignant/' + esc(p.id) + '">' + esc(p.nom + ' ' + p.prenoms) + '</a><span class="sous" style="margin:0;font-size:14px">' + esc(p.c || '') + '</span><span class="sous" style="margin:0;font-size:14px">' + esc(dip(p.diplome)) + '</span>' +
-                (p.verifie ? '<span class="badge b-ok">' + L('Vérifié', 'Verified') + '</span>' : '<span class="badge b-att">' + L('À vérifier', 'To check') + '</span>') + '</div>';
-            }).join('');
-        }).join('') + '</details>';
-    });
-    return h;
+    var r = l.slice(0, S.admLim);
+    return '<p class="sous" style="margin:0" aria-live="polite">' + l.length + L(' enseignant(s)', ' teacher(s)') + '</p>' +
+      '<div class="tableau-boite"><table><thead><tr><th>' + L('Nom', 'Name') + '</th><th>' + L('Matières', 'Subjects') + '</th><th>' + L('Lieu', 'Location') + '</th><th>' + L('Diplôme', 'Diploma') + '</th><th>' + L('Statut', 'Status') + '</th></tr></thead><tbody>' +
+      r.map(function (p) { return '<tr><td><strong>' + esc(p.nom + ' ' + p.prenoms) + '</strong><br><span class="sous" style="font-size:14px">' + esc(p.matricule || '') + '</span></td><td>' + esc(mats(p.matieres)) + '</td><td>' + esc(lieu(p)) + '</td><td>' + esc(dip(p.diplome)) + '</td><td>' + (p.verifie ? '<span class="badge b-ok">' + L('Vérifié', 'Verified') + '</span>' : '<span class="badge b-att">' + L('À vérifier', 'To check') + '</span>') + '</td></tr>'; }).join('') +
+      '</tbody></table></div>' +
+      (l.length > r.length ? '<div style="display:flex;justify-content:center"><button class="btn neutre" data-action="adm-plus">' + L('Afficher plus (', 'Show more (') + (l.length - r.length) + L(' restants)', ' left)') + '</button></div>' : '');
   }
   function vueAdmEnseignants() {
     return menuAdm('#/admin/enseignants',
-      tete(L('Enseignants', 'Teachers'), profils.length + L(' profils inscrits. Touchez un nom pour ouvrir son profil.', ' registered profiles. Tap a name to open the profile.')) +
+      tete(L('Enseignants', 'Teachers'), profils.length + L(' profils inscrits', ' registered profiles')) +
       '<form class="carte" data-form="adm-ens" role="search" style="padding:20px"><div class="champ"><label for="a-mot">' + L('Rechercher (nom, matricule, ville, matière)', 'Search (name, reg. no., city, subject)') + '</label><input id="a-mot" name="amot" type="search" value="' + esc(S.admMot) + '"></div></form>' +
       '<div id="adm-liste" class="pile" style="gap:14px">' + listeAdmEns() + '</div>');
-  }
-  function vueAdmFiche(id) {
-    var p = profils.filter(function (x) { return x.id === id; })[0];
-    if (!p) return vueAdmEnseignants();
-    S.admOuvert = p.v;
-    var d = diplomesAVerifier.filter(function (x) { return x.id === id; })[0];
-    return menuAdm('#/admin/enseignants',
-      '<a href="#/admin/enseignants" style="font-weight:600;text-decoration:none">← ' + L('Retour à la liste des enseignants', 'Back to the teacher list') + '</a>' +
-      '<section class="carte ligne-flex" style="gap:22px">' + avatar(p, 'width:104px;height:104px;font-size:34px') +
-      '<div style="flex:1 1 260px" class="pile"><div class="ligne-flex" style="gap:10px"><h1 style="font-size:28px">' + esc(p.nom + ' ' + p.prenoms) + '</h1>' + (p.verifie ? '<span class="badge b-ok">' + L('Profil vérifié', 'Verified profile') + '</span>' : '<span class="badge b-att">' + L('Diplôme à vérifier', 'Diploma to check') + '</span>') + '</div>' +
-      '<p class="sous" style="font-size:16px">' + esc(mats(p.matieres, L(' et ', ' and '))) + ' · ' + esc(lieu(p)) + '</p>' +
-      '<p class="ligne-flex" style="margin:6px 0 0;gap:8px;font-weight:600"><span class="point" style="background:' + DISPO[p.dispo].couleur + '"></span>' + dispoLabel(p.dispo) + (p.visible === false ? ' · ' + L('profil masqué', 'profile hidden') : '') + '</p></div></section>' +
-      '<div class="grille" style="gap:24px"><section class="carte pile" style="gap:14px"><h2>' + L('Informations personnelles', 'Personal details') + '</h2><dl class="liste-dl">' +
-      '<div><dt>' + L('Nom', 'Surname') + '</dt><dd>' + esc(p.nom) + '</dd></div><div><dt>' + L('Prénoms', 'First names') + '</dt><dd>' + esc(p.prenoms) + '</dd></div><div><dt>' + L('Date de naissance', 'Date of birth') + '</dt><dd>' + esc(p.naissance || L('Non renseignée', 'Not given')) + '</dd></div><div><dt>' + L('Matricule', 'Registration no.') + '</dt><dd>' + esc(p.matricule || L('Non renseigné', 'Not given')) + '</dd></div></dl></section>' +
-      '<section class="carte pile" style="gap:14px"><h2>' + L('Parcours professionnel', 'Professional background') + '</h2><dl class="liste-dl"><div><dt>' + L('Expérience', 'Experience') + '</dt><dd>' + p.exp + L(' ans', ' yrs') + '</dd></div><div><dt>' + L('Diplôme le plus élevé', 'Highest diploma') + '</dt><dd>' + esc(dip(p.diplome)) + '</dd></div><div><dt>' + L('Spécialité', 'Specialisation') + '</dt><dd>' + esc(p.specialite || '—') + '</dd></div></dl>' +
-      '<h3 style="font-size:15px">' + L('Diplômes', 'Diplomas') + '</h3><ul style="margin:0;padding:0;list-style:none" class="pile">' +
-      p.diplomes.map(function (x) { return '<li style="padding:10px 14px;border:1px solid var(--ligne);border-radius:10px"><strong>' + esc(dip(x[0])) + '</strong> · ' + esc(x[1]) + '</li>'; }).join('') + '</ul>' +
-      (d && d.st === 'attente' ? '<div class="ligne-flex" style="gap:10px"><button class="btn danger" data-action="dip-st" data-id="' + d.id + '" data-v="ko">' + L('Rejeter', 'Reject') + '</button><button class="btn" data-action="dip-st" data-id="' + d.id + '" data-v="ok">' + L('Diplôme vérifié', 'Diploma verified') + '</button></div>' : '') + '</section></div>');
-  }
-
-  /* ---------- Caisse : transactions sur une période ---------- */
-  function isoJ(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  function periodeDefaut() { var f = new Date(), d = new Date(); d.setDate(d.getDate() - 29); return { du: isoJ(d), au: isoJ(f) }; }
-  function txPeriode() {
-    var C = S.caisse, du = C.du ? new Date(C.du + 'T00:00:00') : null, au = C.au ? new Date(C.au + 'T23:59:59') : null;
-    return paiements.filter(function (p) {
-      var d = parseFr(p.date); if (!d) return false;
-      return (!du || d >= du) && (!au || d <= au) && (!C.moyen || p.moyen === C.moyen) && (!C.type || p.type === C.type);
-    }).sort(function (a, b) { return parseFr(b.date) - parseFr(a.date); });
-  }
-  function caisseHTML() {
-    var l = txPeriode(), lab = labP(), ok = l.filter(function (p) { return p.st === 'ok'; });
-    var tot = function (f) { return ok.filter(f).reduce(function (a, p) { return a + p.m; }, 0); };
-    var nb = function (f) { return ok.filter(f).length; };
-    var total = tot(function () { return true; });
-    var kp = function (t, v, sub) { return '<div class="kpi"><span class="lbl">' + t + '</span><span class="val" style="font-size:26px">' + v + '</span><span class="det">' + sub + '</span></div>'; };
-    var eco = function (p) { return p.type === 'École'; }, ens = function (p) { return p.type === 'Enseignant'; }, om = function (p) { return p.moyen === 'Orange Money'; }, wv = function (p) { return p.moyen === 'Wave'; };
-    return '<div class="kpis">' +
-      '<div class="kpi" style="border-top-color:var(--or)"><span class="lbl">' + L('Total encaissé', 'Total collected') + '</span><span class="caisse-total">' + fcfa(total) + '</span><span class="det">' + ok.length + L(' paiement(s) confirmé(s)', ' confirmed payment(s)') + '</span></div>' +
-      kp(L('Écoles', 'Schools'), fcfa(tot(eco)), nb(eco) + L(' abonnement(s)', ' subscription(s)')) +
-      kp(L('Enseignants', 'Teachers'), fcfa(tot(ens)), nb(ens) + L(' abonnement(s)', ' subscription(s)')) +
-      kp('Orange Money', fcfa(tot(om)), nb(om) + L(' transaction(s)', ' transaction(s)')) +
-      kp('Wave', fcfa(tot(wv)), nb(wv) + L(' transaction(s)', ' transaction(s)')) + '</div>' +
-      '<p class="sous" style="margin:0" aria-live="polite">' + l.length + L(' transaction(s) sur la période. Les paiements en attente ou échoués ne sont pas comptés dans les totaux.', ' transaction(s) in the period. Pending or failed payments are not counted in the totals.') + '</p>' +
-      (l.length ? '<div class="tableau-boite"><table><thead><tr><th>Date</th><th>' + L('Qui', 'Who') + '</th><th>' + L('Moyen', 'Method') + '</th><th class="droite">' + L('Montant', 'Amount') + '</th><th>' + L('Statut', 'Status') + '</th></tr></thead><tbody>' +
-        l.map(function (p) { return '<tr><td style="white-space:nowrap">' + esc(p.date) + '</td><td><strong>' + esc(p.compte) + '</strong><br><span class="sous" style="font-size:14px">' + typeTxt(p.type) + L(' · réf. ', ' · ref. ') + esc(p.ref) + '</span></td><td>' + esc(p.moyen) + '</td><td class="droite" style="font-weight:700;white-space:nowrap">' + fcfa(p.m) + '</td><td>' + badge(p.st, lab) + '</td></tr>'; }).join('') +
-        '</tbody><tfoot><tr><td colspan="3" style="font-weight:700;padding:12px 14px">' + L('Total confirmé', 'Confirmed total') + '</td><td class="droite" style="font-weight:700;padding:12px 14px;white-space:nowrap">' + fcfa(total) + '</td><td></td></tr></tfoot></table></div>' :
-        '<p class="carte" style="margin:0;text-align:center;color:var(--texte-2)">' + L('Aucune transaction sur cette période.', 'No transactions in this period.') + '</p>');
-  }
-  function vueAdmCaisse() {
-    var C = S.caisse;
-    return menuAdm('#/admin/caisse',
-      tete(L('Caisse', 'Cash desk'), L('Choisissez une période pour voir toutes les transactions et vos totaux.', 'Pick a period to see all transactions and your totals.'),
-        '<button class="btn sec" data-action="caisse-csv">' + L('Exporter en CSV', 'Export to CSV') + '</button>') +
-      '<form class="carte pile" style="gap:14px" data-form="caisse"><h2>' + L('Période', 'Period') + '</h2><div class="champs">' +
-      '<div class="champ"><label for="c-du">' + L('Du', 'From') + '</label><input id="c-du" name="du" type="date" value="' + esc(C.du) + '"></div>' +
-      '<div class="champ"><label for="c-au">' + L('Au', 'To') + '</label><input id="c-au" name="au" type="date" value="' + esc(C.au) + '"></div>' +
-      '<div class="champ"><label for="c-type">' + L('Type', 'Type') + '</label><select id="c-type" name="type">' + optT(['École', 'Enseignant'], C.type, L('Tous', 'All'), typeTxt) + '</select></div>' +
-      '<div class="champ"><label for="c-moy">' + L('Moyen', 'Method') + '</label><select id="c-moy" name="moyen">' + optT(['Orange Money', 'Wave'], C.moyen, L('Tous', 'All')) + '</select></div></div>' +
-      '<div class="rapide"><button type="button" data-action="caisse-rapide" data-v="0">' + L('Aujourd’hui', 'Today') + '</button><button type="button" data-action="caisse-rapide" data-v="6">' + L('7 jours', '7 days') + '</button><button type="button" data-action="caisse-rapide" data-v="29">' + L('30 jours', '30 days') + '</button><button type="button" data-action="caisse-rapide" data-v="mois">' + L('Ce mois', 'This month') + '</button><button type="button" data-action="caisse-rapide" data-v="tout">' + L('Tout', 'All') + '</button></div></form>' +
-      '<div id="caisse-res" class="pile" style="gap:16px">' + caisseHTML() + '</div>');
   }
   function vueAdmVilles() {
     var ajout = lireParams().villes;
@@ -1102,13 +980,13 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
   /* ---------- Routage : chaque option a sa propre adresse ---------- */
   var VUES_ENS = { '': vueEnsAccueil, offres: vueEnsOffres, disponibilite: vueEnsDispo, abonnement: vueEnsAbo, profil: vueEnsProfil };
   var VUES_ECO = { '': vueEcoAccueil, recherche: vueEcoRecherche, besoins: vueEcoBesoins, favoris: vueEcoFavoris, abonnement: vueEcoAbo };
-  var VUES_ADM = { '': vueAdmAccueil, caisse: vueAdmCaisse, ecoles: vueAdmEcoles, diplomes: vueAdmDiplomes, paiements: vueAdmPaiements, enseignants: vueAdmEnseignants, villes: vueAdmVilles, matieres: vueAdmMatieres };
+  var VUES_ADM = { '': vueAdmAccueil, ecoles: vueAdmEcoles, diplomes: vueAdmDiplomes, paiements: vueAdmPaiements, enseignants: vueAdmEnseignants, villes: vueAdmVilles, matieres: vueAdmMatieres };
 
   function textesFixes() {
     document.documentElement.lang = LANG;
     document.title = L('EnseignPro · Démo', 'EnseignPro · Demo');
     var b = document.querySelector('.demo-bandeau');
-    if (b) b.textContent = L('Version de démonstration (v9) : aucune donnée réelle, aucun paiement réel.', 'Demo version (v9): no real data, no real payments.');
+    if (b) b.textContent = L('Version de démonstration : aucune donnée réelle, aucun paiement réel.', 'Demo version: no real data, no real payments.');
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     document.getElementById('installer-txt').textContent = ios ? L('Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».', 'On iPhone: tap Share, then “Add to Home Screen”.') : L('Installez EnseignPro sur votre téléphone.', 'Install EnseignPro on your phone.');
     document.getElementById('installer-btn').textContent = L('Installer l’application', 'Install the app');
@@ -1130,7 +1008,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
       case 'renouvellement': html = (S.role === 'enseignant' || S.role === 'ecole') ? vueRenouv() : (location.hash = '#/', null); break;
       case 'enseignant': html = garde('enseignant', function () { return (VUES_ENS[seg[1] || ''] || vueEnsAccueil)(); }); break;
       case 'ecole': html = garde('ecole', function () { return seg[1] === 'profil' ? vueFiche(seg[2]) : (VUES_ECO[seg[1] || ''] || vueEcoAccueil)(); }); break;
-      case 'admin': html = garde('admin', function () { if (!S.caisse.du) { var pd = periodeDefaut(); S.caisse.du = pd.du; S.caisse.au = pd.au; } return seg[1] === 'enseignant' ? vueAdmFiche(seg[2]) : (VUES_ADM[seg[1] || ''] || vueAdmAccueil)(); }); break;
+      case 'admin': html = garde('admin', function () { return (VUES_ADM[seg[1] || ''] || vueAdmAccueil)(); }); break;
       default: html = vueAccueil();
     }
     if (html !== null) { app.innerHTML = html; ajouterYeux(app); window.scrollTo(0, 0); }
@@ -1138,7 +1016,6 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
   function rendre() { var y = window.scrollY; route(); window.scrollTo(0, y); }
 
   window.addEventListener('hashchange', function () {
-    if ((location.hash || '').indexOf('#/inscription') === 0) S.insc = { role: S.insc.role, moyen: S.insc.moyen, etape: 1, recu: null, photo: '' };
     if ((location.hash || '').indexOf('#/renouvellement') !== 0 && S.renouv.etape === 3) S.renouv = { moyen: 'orange', etape: 1, momo: '' };
     if ((location.hash || '#/').indexOf('#/') === 0) { S.erreurs = {}; S.recuVisible = false; route(); }
   });
@@ -1174,7 +1051,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
         f.elements.ident.focus(); return;
       }
       I.ident = id2;
-      I.data = { mdpH: hacher(f.elements.mdp.value), tel: val('tel'), nom: val('nom').toUpperCase(), prenoms: val('prenoms'), diplome: val('diplome'), matiere: val('matiere'), ville: val('ville'), commune: val('commune'), ecole: val('ecole'), directeur: val('directeur'), numero: val('numero'), photo: S.insc.photo || '' };
+      I.data = { mdpH: hacher(f.elements.mdp.value), tel: val('tel'), nom: val('nom').toUpperCase(), prenoms: val('prenoms'), diplome: val('diplome'), matiere: val('matiere'), ville: val('ville'), commune: val('commune'), ecole: val('ecole'), directeur: val('directeur') };
       fin.setFullYear(fin.getFullYear() + 1); fin.setDate(fin.getDate() - 1);
       I.recu = {
         num: 'EP-' + now.getFullYear() + '-' + String(now.getTime()).slice(-6),
@@ -1224,22 +1101,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
   });
 
   document.addEventListener('change', function (ev) {
-    if (ev.target.type === 'file' && ev.target.name === 'photo') {
-      var tf = ev.target.form && ev.target.form.getAttribute('data-form');
-      lirePhoto(ev.target.files[0], function (data) {
-        var ap = document.getElementById('photo-apercu'); if (ap) ap.innerHTML = '<img src="' + data + '" alt="">';
-        if (tf === 'profil') {
-          var pp = profilActuel(); pp.photo = data;
-          if (S.user) majCompte(S.user, function (c) { if (c.ens) c.ens.photo = data; });
-          toast(L('Photo mise à jour.', 'Photo updated.'));
-        } else S.insc.photo = data;
-      });
-      return;
-    }
     var f = ev.target.form;
-    if (f && f.getAttribute('data-form') === 'caisse') {
-      S.caisse[ev.target.name] = ev.target.value; document.getElementById('caisse-res').innerHTML = caisseHTML(); return;
-    }
     if (!f || f.getAttribute('data-form') !== 'filtres') return;
     var F = S.filtres, n = ev.target.name;
     if (n === 'dispoSeul') F.dispoSeul = ev.target.checked;
@@ -1272,24 +1134,12 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
       case 'insc-role': S.insc.role = v; rendre(); break;
       case 'insc-moyen': S.insc.moyen = v; rendre(); break;
       case 'insc-confirmer': creerCompte(); S.insc.etape = 3; rendre(); window.scrollTo(0, 0); break;
-      case 'insc-connexion': setRole(S.insc.role); setUser(S.insc.ident); S.insc = { role: 'enseignant', moyen: 'orange', etape: 1, recu: null, photo: '' }; location.hash = S.role === 'ecole' ? '#/ecole' : '#/enseignant'; toast(L('Bienvenue sur EnseignPro !', 'Welcome to EnseignPro!')); break;
+      case 'insc-connexion': setRole(S.insc.role); setUser(S.insc.ident); S.insc = { role: 'enseignant', moyen: 'orange', etape: 1, recu: null }; location.hash = S.role === 'ecole' ? '#/ecole' : '#/enseignant'; toast(L('Bienvenue sur EnseignPro !', 'Welcome to EnseignPro!')); break;
       case 'renouv-moyen': S.renouv.moyen = v; rendre(); break;
       case 'renouv-retour': S.renouv.etape = 1; rendre(); break;
       case 'renouv-valider': renouveler(); S.renouv.etape = 3; rendre(); window.scrollTo(0, 0); toast(L('Paiement confirmé. Reçu généré.', 'Payment confirmed. Receipt issued.')); break;
       case 'insc-retour': S.insc.etape = 1; rendre(); break;
       case 'plus': S.limite = (S.limite || 24) + 24; document.getElementById('resultats').innerHTML = resultatsHTML(); break;
-      case 'caisse-rapide': (function () {
-        var f = new Date(), d = new Date();
-        if (v === 'tout') { S.caisse.du = ''; S.caisse.au = ''; }
-        else if (v === 'mois') { S.caisse.du = isoJ(new Date(f.getFullYear(), f.getMonth(), 1)); S.caisse.au = isoJ(f); }
-        else { d.setDate(d.getDate() - parseInt(v, 10)); S.caisse.du = isoJ(d); S.caisse.au = isoJ(f); }
-      })(); rendre(); break;
-      case 'caisse-csv': (function () {
-        var q = function (x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; };
-        var lignes = [['Date', 'Qui', 'Type', 'Moyen', 'Reference', 'Montant (F CFA)', 'Statut'].map(q).join(';')].concat(txPeriode().map(function (p) { return [p.date, p.compte, p.type, p.moyen, p.ref, p.m, p.st].map(q).join(';'); }));
-        var blob = new Blob(['\ufeff' + lignes.join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = 'caisse-enseignpro.csv'; document.body.appendChild(a); a.click(); a.remove();
-      })(); break;
       case 'adm-plus': S.admLim += 30; document.getElementById('adm-liste').innerHTML = listeAdmEns(); break;
       case 'voir-recu': S.recuVisible = !S.recuVisible; rendre(); break;
       case 'imprimer': window.print(); break;
@@ -1351,10 +1201,10 @@ td{padding:13px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
     if (!I.ident || trouverCompte(I.ident)) return;
     var c = { ident: I.ident, mdpH: d.mdpH, role: I.role, tel: d.tel, cree: new Date().toISOString(), recu: I.recu };
     if (ens) {
-      c.ens = { nom: d.nom, prenoms: d.prenoms, v: d.ville, c: d.ville === 'Abidjan' ? d.commune : '', diplome: d.diplome, specialite: '', exp: 0, matieres: d.matiere ? [d.matiere] : [], verifie: false, dispo: 'immediat', visible: true, naissance: '', matricule: '', photo: d.photo || '', diplomes: [[d.diplome, d.matiere || '']] };
+      c.ens = { nom: d.nom, prenoms: d.prenoms, v: d.ville, c: d.ville === 'Abidjan' ? d.commune : '', diplome: d.diplome, specialite: '', exp: 0, matieres: d.matiere ? [d.matiere] : [], verifie: false, dispo: 'immediat', visible: true, naissance: '', matricule: '', diplomes: [[d.diplome, d.matiere || '']] };
       c.dipSt = 'attente';
     } else {
-      c.ecole = { nom: d.ecole, directeur: d.directeur, numero: d.numero, ville: d.ville, st: 'attente' };
+      c.ecole = { nom: d.ecole, directeur: d.directeur, ville: d.ville, st: 'attente' };
     }
     var l = lireComptes(); l.push(c);
     I.sauve = ecrireComptes(l);
