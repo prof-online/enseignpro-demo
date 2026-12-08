@@ -339,6 +339,66 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
 :root[data-theme="dark"] .drapeau.theme .i-soleil{display:block}
 :root[data-theme="dark"] .drapeau.theme .i-lune{display:none}
 
+
+/* Pilotage administrateur */
+.lat-rech input{width:100%;height:40px;border-radius:var(--r-s);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;padding:0 12px;font-size:14.5px}
+.lat-rech input::placeholder{color:#9FB6CD}
+.lat-rech input:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.12)}
+.kpi.lien{text-decoration:none;color:inherit;border-radius:var(--r-s);margin:-8px;padding:8px;transition:background .15s}
+.kpi.lien:hover{background:var(--hov)}
+.kpi.lien:hover .lbl{text-decoration:underline;text-underline-offset:3px}
+.kpis .val{font-size:clamp(22px,2.1vw,30px);overflow-wrap:anywhere}
+.kpi.ok .val{color:var(--or-txt)}
+.kpi.att .val{color:var(--orange-txt)}
+.kpi.ko .val{color:var(--rouge)}
+.groupe-kpi{display:flex;flex-direction:column;gap:10px}
+.groupe-kpi h3{color:var(--texte-2);font-weight:600;font-size:15px}
+.sep{border:none;border-top:1px solid var(--bord);margin:8px 0}
+.petit{min-height:34px !important;padding:0 12px !important;font-size:13.5px !important}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.rapide button[aria-pressed="true"]{background:var(--vert-clair);border-color:var(--vert);color:var(--lien-f)}
+label.inline{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--h)}
+label.inline input{height:38px;padding:0 10px;border:1px solid var(--bord-2);border-radius:var(--r-s);background:var(--carte);color:var(--texte);font-size:15px}
+.pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--texte-2)}
+.sous-menu{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--bord)}
+.sous-menu a{padding:10px 14px;text-decoration:none;font-weight:600;font-size:14.5px;color:var(--texte-2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.sous-menu a:hover{color:var(--h)}
+.sous-menu a.actif{color:var(--h);border-bottom-color:var(--or)}
+.rang{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr minmax(60px,auto);gap:12px;align-items:center;font-size:14.5px}
+.tableau-boite td.actions{white-space:nowrap}
+.tableau-boite .ligne-flex{flex-wrap:nowrap}
+.grille.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.grille.deux{grid-template-columns:1fr}}
+.rang-l{min-width:0;overflow-wrap:anywhere}
+.rang-l a{text-decoration:none;color:var(--texte)}
+.rang-l a:hover{text-decoration:underline}
+.rang-v{font-weight:600;color:var(--h);text-align:right;white-space:nowrap}
+.barre div{background:var(--nuit-3)}
+.barre div.v{background:var(--or)}
+.gr{width:100%;height:auto;display:block}
+.gr text{fill:var(--texte-2);font-size:12px;font-family:var(--corps)}
+.gr .vide{fill:var(--texte-2);font-size:13px}
+.gr .ax{stroke:var(--ligne);stroke-width:1}
+.gr .col{fill:var(--vert);transition:opacity .15s}
+.gr .col.v{fill:var(--or)}
+.gr .col:hover{opacity:.75}
+.gr .lig{fill:none;stroke:var(--or);stroke-width:2.5;stroke-linejoin:round}
+.gr .pt{fill:var(--carte);stroke:var(--or);stroke-width:2}
+.histo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.histo li{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--ligne);font-size:14.5px}
+.histo li:last-child{border-bottom:none}
+.histo-d{min-width:140px;color:var(--texte-2);font-weight:600}
+.barre-txt{color:var(--texte-2);text-decoration:line-through}
+.param-affichage{display:flex}
+.param-affichage .langues{background:var(--nuit);padding:4px 8px;border-radius:var(--r-s)}
+.param-affichage .drapeau.theme{color:#fff}
+#zone-impression{display:none}
+@media (max-width:860px){
+  .lat-rech{order:3;width:100%;padding:8px 0 0}
+  .menu{order:4}
+  .rang{grid-template-columns:1fr 2fr auto}
+}
+
 /* Notifications */
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--nuit);color:#fff;padding:12px 18px;border-radius:var(--r-s);font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(13,47,80,.25);z-index:10;max-width:calc(100% - 32px);animation:monte .2s ease-out}
 @keyframes monte{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -398,11 +458,164 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
-  body *{visibility:hidden}
-  .recu,.recu *{visibility:visible}
-  .recu{position:absolute;left:0;top:0;width:100%;border:none}
+  body:not(.impr-liste) *{visibility:hidden}
+  body:not(.impr-liste) .recu,body:not(.impr-liste) .recu *{visibility:visible}
+  body:not(.impr-liste) .recu{position:absolute;left:0;top:0;width:100%;border:none}
   .recu-pied{display:none}
+  body.impr-liste #app,body.impr-liste .demo-bandeau,body.impr-liste #installer,body.impr-liste #toast{display:none !important}
+  body.impr-liste{background:#fff}
+  body.impr-liste #zone-impression{display:block;color:#000;background:#fff;font-family:var(--corps)}
+  #zone-impression h1{color:#000;font-size:20px;margin:0 0 4px}
+  #zone-impression table{min-width:0;width:100%;font-size:10.5px;border-collapse:collapse}
+  #zone-impression th,#zone-impression td{border:1px solid #999;padding:4px 6px;color:#000;background:#fff}
 }
+/* ===== Parcours d'inscription (palette dédiée, Inter) ===== */
+.insc{--n:#142B4A;--p:#2563EB;--p-h:#1D4ED8;--pl:#EFF6FF;--bl:#FFFFFF;--fd:#F7F9FC;--t:#172B4D;--t2:#64748B;--ok:#16A34A;--okl:#F0FDF4;--okt:#166534;--wr:#F59E0B;--wrl:#FFFBEB;--wrt:#92400E;--er:#DC2626;--erl:#FEF2F2;--ert:#B91C1C;--bd:#E2E8F0;--bd2:#CBD5E1;
+ font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--t);background:var(--fd);padding:32px 16px 64px}
+.insc h1,.insc h2,.insc h3,.insc legend,.insc .prix-g{font-family:'Inter',system-ui,sans-serif;color:var(--n);letter-spacing:-.015em}
+.insc-wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.insc-tete h1{font-size:clamp(24px,4.4vw,32px);font-weight:700;line-height:1.2}
+.insc-tete p{margin-top:8px;color:var(--t2);font-size:16px;line-height:1.55;max-width:60ch}
+.insc-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#E8EEF6;border-radius:12px}
+.insc-seg button{border:0;background:transparent;min-height:44px;border-radius:9px;font:600 15px/1.2 'Inter',sans-serif;color:var(--t2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 8px}
+.insc-seg button small{font-weight:500;font-size:12px}
+.insc-seg button[aria-pressed=true]{background:var(--bl);color:var(--n);box-shadow:0 1px 2px rgba(20,43,74,.12)}
+/* progression */
+.etapes-p{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.etapes-p::before,.etapes-p::after{content:"";position:absolute;top:17px;left:calc(100%/6);height:2px;border-radius:2px}
+.etapes-p::before{right:calc(100%/6);background:var(--bd2)}
+.etapes-p::after{width:calc((100% - 100%/3) * var(--prog,0));background:var(--p);transition:width .45s ease}
+.etapes-p li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;font-weight:600;color:var(--t2)}
+.etapes-p .pt{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bl);border:2px solid var(--bd2);color:var(--t2);font-weight:700;font-size:15px;transition:background .3s,border-color .3s,color .3s}
+.etapes-p li[data-etat=cours]{color:var(--n)}
+.etapes-p li[data-etat=cours] .pt{border-color:var(--p);color:var(--p);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.etapes-p li[data-etat=fait] .pt{background:var(--p);border-color:var(--p);color:#fff}
+.etapes-p li[data-etat=fait]{color:var(--n)}
+.etapes-p .et-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.insc-carte{background:var(--bl);border:1px solid var(--bd);border-radius:14px;box-shadow:0 1px 2px rgba(20,43,74,.05);padding:28px;display:flex;flex-direction:column;gap:28px}
+.insc fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.insc legend{padding:0;font-size:17px;font-weight:700;margin-bottom:2px;float:left;width:100%}
+.insc legend+*{clear:both}
+.insc .grp-sous{font-size:14px;color:var(--t2);margin:-10px 0 0}
+.insc .gr2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.insc .f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.insc .f label{font-size:14px;font-weight:600;color:var(--t)}
+.insc .req{color:var(--er);margin-left:3px}
+.insc .fac{margin-left:8px;font-size:12px;font-weight:500;color:var(--t2)}
+.insc .f input[type=text],.insc .f input[type=tel],.insc .f input[type=password],.insc .f select{height:48px;padding:0 14px;border:1px solid var(--bd2);border-radius:10px;font:400 16px 'Inter',sans-serif;color:var(--t);background:var(--bl);width:100%;transition:border-color .15s,box-shadow .15s}
+.insc .f select{appearance:none;-webkit-appearance:none;padding-right:40px;background:var(--bl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.insc .f input::placeholder{color:#94A3B8}
+.insc .f input:focus,.insc .f select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+.insc .f .invalide{border-color:var(--er)}
+.insc .f .invalide:focus{box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+.insc .hint{font-size:13px;color:var(--t2);line-height:1.45}
+.insc .err{font-size:13px;font-weight:500;color:var(--ert);line-height:1.45;display:flex;gap:6px}
+.insc .err[hidden],.insc .oki[hidden]{display:none}
+.insc .oki{font-size:13px;font-weight:600;color:var(--okt)}
+.insc .mdp-boite{position:relative}
+.insc .mdp-boite input{padding-right:52px!important}
+.insc .mdp-boite .oeil{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:var(--t2);cursor:pointer;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.insc .mdp-boite .oeil:hover{color:var(--n)}
+.force{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t2)}
+.force .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:1;max-width:220px}
+.force .seg i{height:5px;border-radius:3px;background:var(--bd);transition:background .25s}
+.force[data-n="1"] .seg i:nth-child(-n+1){background:var(--er)}
+.force[data-n="2"] .seg i:nth-child(-n+2){background:var(--wr)}
+.force[data-n="3"] .seg i:nth-child(-n+3){background:#65A30D}
+.force[data-n="4"] .seg i{background:var(--ok)}
+.force b{font-weight:600;color:var(--t)}
+/* photo */
+.photo-zone{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px;border:1.5px dashed var(--bd2);border-radius:12px;background:var(--fd)}
+.photo-zone .apercu{width:72px;height:72px;border-radius:50%;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;font-weight:700;border:1px solid var(--bd)}
+.photo-zone .apercu img{width:100%;height:100%;object-fit:cover}
+.photo-zone .pz-txt{flex:1 1 180px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--t2)}
+.photo-zone .pz-txt strong{color:var(--n);font-size:15px}
+.photo-zone .pz-act{display:flex;gap:8px;flex-wrap:wrap}
+.insc .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.insc .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--p);background:var(--p);color:#fff;font:600 16px 'Inter',sans-serif;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+.insc .bt:hover{background:var(--p-h);border-color:var(--p-h)}
+.insc .bt:active{transform:translateY(1px)}
+.insc .bt.sec{background:var(--bl);color:var(--n);border-color:var(--bd2)}
+.insc .bt.sec:hover{background:var(--fd);border-color:var(--t2)}
+.insc .bt.pt{min-height:40px;padding:0 14px;font-size:14px}
+.insc .bt.dg{color:var(--ert)}
+.insc .bt[disabled]{opacity:.6;cursor:wait}
+.insc .bt:focus-visible,.insc .sr:focus-visible+label,.insc a:focus-visible,.insc-seg button:focus-visible,.insc .moy button:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.insc-act{display:flex;justify-content:space-between;gap:12px;padding-top:4px;border-top:1px solid var(--bd);margin-top:-4px;padding-top:20px}
+.insc-act .bt.plein{flex:1;max-width:320px;margin-left:auto}
+.insc .legende{font-size:13px;color:var(--t2)}
+.insc .alerte{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5;border:1px solid}
+.insc .alerte.warn{background:var(--wrl);color:var(--wrt);border-color:#FDE68A}
+.insc .alerte.err{background:var(--erl);color:var(--ert);border-color:#FECACA}
+.insc .alerte.ok{background:var(--okl);color:var(--okt);border-color:#BBF7D0}
+.insc .alerte.info{background:var(--pl);color:#1E3A8A;border-color:#BFDBFE}
+/* paiement */
+.offre{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:20px;border-radius:12px;background:var(--n);color:#fff}
+.offre .prix-g{color:#fff;font-size:34px;font-weight:700;line-height:1}
+.offre .prix-g small{font-size:15px;font-weight:500;color:#BFD0E6;margin-left:4px}
+.offre p{font-size:14px;color:#BFD0E6;margin-top:6px}
+.offre ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#E2EAF5}
+.offre li{display:flex;gap:8px;align-items:flex-start}
+.offre li svg{flex:none;margin-top:3px;color:#7DD3A0}
+.moy{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.moy button{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--bd2);background:var(--bl);cursor:pointer;font:600 16px 'Inter',sans-serif;color:var(--n);text-align:left;transition:border-color .15s,background .15s}
+.moy button:hover{border-color:var(--t2)}
+.moy button[aria-pressed=true]{border-color:var(--p);background:var(--pl);box-shadow:0 0 0 1px var(--p) inset}
+.moy .logo-m{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;font-weight:800;font-size:15px}
+.moy .logo-m.om{background:#FF7900;color:#000}
+.moy .logo-m.wv{background:#1DC8FF;color:#07243A}
+.moy small{display:block;font-weight:500;font-size:12px;color:var(--t2)}
+.instr{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.instr li{display:flex;gap:12px;font-size:15px;line-height:1.5;counter-increment:s}
+.instr li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--pl);color:var(--p);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rcp{margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.rcp div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:15px;border-top:1px solid var(--bd)}
+.rcp div:first-child{border-top:0}
+.rcp dt{color:var(--t2)}
+.rcp dd{margin:0;font-weight:600;color:var(--n);text-align:right;overflow-wrap:anywhere}
+.rcp .tot{background:var(--fd)}
+.rcp .tot dd{font-size:18px}
+.case-i{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer}
+.case-i input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--p)}
+/* confirmation */
+.conf{display:flex;flex-direction:column;gap:24px}
+.conf-tete{display:flex;gap:16px;align-items:flex-start}
+.conf-ic{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.conf-ic.ok{background:var(--okl);color:var(--ok)}.conf-ic.wr{background:var(--wrl);color:#B45309}.conf-ic.er{background:var(--erl);color:var(--er)}
+.etiq{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.etiq.ok{background:var(--okl);color:var(--okt)}.etiq.wr{background:var(--wrl);color:var(--wrt)}.etiq.er{background:var(--erl);color:var(--ert)}.etiq.mu{background:#EEF2F7;color:var(--t2)}
+.etiqs{display:flex;gap:8px;flex-wrap:wrap}
+.suite{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.suite li{display:flex;gap:12px;font-size:15px;line-height:1.5}
+.suite .pp{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--t2);margin-top:1px}
+.suite li.fait .pp{background:var(--ok);border-color:var(--ok);color:#fff}
+.suite li.cours .pp{border-color:var(--p);color:var(--p)}
+.suite li.mu{color:var(--t2)}
+.insc-acts{display:flex;gap:12px;flex-wrap:wrap}
+.insc .oui-anim{animation:inscIn .3s ease both}
+@keyframes inscIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.etapes-p::after,.insc .oui-anim{transition:none;animation:none}}
+@media (max-width:620px){
+ .insc{padding:20px 12px 48px}
+ .insc-carte{padding:20px 16px;gap:24px;border-radius:12px}
+ .insc .gr2{grid-template-columns:1fr}
+ .insc-act{flex-direction:column-reverse}
+ .insc-act .bt.plein{max-width:none;margin:0;width:100%}
+ .insc-act .bt{width:100%}
+ .etapes-p li{font-size:12px}
+ .moy{grid-template-columns:1fr}
+ .offre .prix-g{font-size:30px}
+}
+:root[data-theme="dark"] .insc{--bl:#142033;--fd:#0D1522;--t:#E2E8F0;--t2:#94A3B8;--n:#F1F5F9;--pl:#172A4A;--bd:#243349;--bd2:#33465F;--okl:#0F2A1B;--okt:#86EFAC;--wrl:#2B2108;--wrt:#FCD34D;--erl:#2E1417;--ert:#FCA5A5;--p:#3B82F6;--p-h:#60A5FA}
+:root[data-theme="dark"] .insc-seg{background:#0D1522}
+:root[data-theme="dark"] .insc .alerte.info{color:#BFDBFE;border-color:#1E3A8A}
+:root[data-theme="dark"] .insc .alerte.warn{border-color:#78350F}
+:root[data-theme="dark"] .insc .alerte.err{border-color:#7F1D1D}
+:root[data-theme="dark"] .insc .alerte.ok{border-color:#14532D}
+:root[data-theme="dark"] .offre{background:#0A1426;border:1px solid #243349}
+:root[data-theme="dark"] .etiq.mu{background:#1C2A40}
+:root[data-theme="dark"] .insc .bt{color:#fff}
+:root[data-theme="dark"] .insc .bt.sec{color:var(--n)}
 </style>
 </head>
 <body>
@@ -599,7 +812,7 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
     erreurs: {},
     adminOuvert: false,
     renouv: { moyen: 'orange', etape: 1, momo: '' },
-    insc: { role: 'enseignant', moyen: 'orange', etape: 1, recu: null, photo: '' },
+    insc: { role: 'enseignant', moyen: 'orange', etape: 1, f: {}, t: {}, photo: '', ident: '', verrou: false, retry: false },
     ens: { interets: {} },
     filtres: { mot: '', matiere: '', diplome: '', exp: 0, ville: '', commune: '', dispoSeul: true },
     favoris: {},
@@ -617,7 +830,7 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
   // Anciens comptes de test (version précédente) : supprimés, ils ne peuvent plus se connecter
   try {
     ['ep_comptes_v1', 'ep_besoins_v1'].forEach(function (k) { localStorage.removeItem(k); });
-    Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ep_fav_') === 0 || k.indexOf('ep_int_') === 0) localStorage.removeItem(k); });
+    if (!localStorage.getItem('ep_purge_v11')) { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ep_fav_') === 0 || k.indexOf('ep_int_') === 0) localStorage.removeItem(k); }); localStorage.setItem('ep_purge_v11', '1'); }
     sessionStorage.removeItem('ep_user'); if (sessionStorage.getItem('ep_role') !== 'admin') sessionStorage.removeItem('ep_role');
   } catch (e) {}
   S.user = null;
@@ -652,13 +865,14 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
   }
   function integrerCompte(c) {
     var id = 'u_' + c.ident;
-    if (c.recu) paiements.unshift({ date: c.recu.date.split(' ')[0], compte: c.recu.client, type: c.role === 'ecole' ? 'École' : 'Enseignant', moyen: c.recu.moyen, m: c.recu.montant, ref: c.recu.ref, st: 'ok' });
+    if (c.pay) paiements.unshift({ date: (c.recu ? c.recu.date : c.pay.date).split(' ')[0], compte: c.pay.client, type: c.role === 'ecole' ? 'École' : 'Enseignant', moyen: c.pay.moyen, m: c.pay.montant, ref: c.pay.ref, st: c.pay.st, ident: c.ident });
+    else if (c.recu) paiements.unshift({ date: c.recu.date.split(' ')[0], compte: c.recu.client, type: c.role === 'ecole' ? 'École' : 'Enseignant', moyen: c.recu.moyen, m: c.recu.montant, ref: c.recu.ref, st: 'ok' });
     if (c.role === 'enseignant' && c.ens) {
       var p = JSON.parse(JSON.stringify(c.ens)); p.id = id;
       profils.push(p);
       diplomesAVerifier.unshift({ id: id, ini: initiales(p), nom: p.prenoms + ' ' + p.nom, diplome: p.diplome, matiere: p.matieres[0] || '', matricule: p.matricule || '', st: c.dipSt || 'attente' });
     } else if (c.role === 'ecole' && c.ecole) {
-      ecolesAValider.unshift({ id: id, numero: c.ecole.numero || '', nom: c.ecole.nom, lieu: c.ecole.ville, directeur: c.ecole.directeur, tel: c.tel, moyen: c.recu ? c.recu.moyen : '', ref: c.recu ? c.recu.ref : '', st: c.ecole.st || 'attente' });
+      ecolesAValider.unshift({ id: id, numero: c.ecole.numero || '', nom: c.ecole.nom, lieu: c.ecole.ville, directeur: c.ecole.directeur, tel: c.tel, moyen: (c.pay || c.recu || {}).moyen || '', ref: (c.pay || c.recu || {}).ref || '', st: c.ecole.st || 'attente' });
     }
   }
   function frVersIso(d) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
@@ -712,13 +926,19 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
     enseignants: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.5-3.2 2.8-4.8 5.5-4.8s5 1.6 5.5 4.8"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.8c1.8.5 3 1.9 3.3 4.2"/>',
     villes: '<path d="M12 20.5s6-5.2 6-10a6 6 0 0 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="10.5" r="2.2"/>',
     matieres: '<path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H18"/>',
-    sortie: '<path d="M10 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H10"/><path d="M14 8.5 18 12l-4 3.5M18 12H9.5"/>'
+    sortie: '<path d="M10 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H10"/><path d="M14 8.5 18 12l-4 3.5M18 12H9.5"/>',
+    finances: '<path d="M4 19V5"/><path d="M4 19h16"/><path d="m7.5 14 3.5-4 3 2.5 4.5-6"/>',
+    statistiques: '<path d="M5 19v-8M12 19V5M19 19v-9"/>',
+    candidatures: '<path d="M4 6.5h16V17a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17z"/><path d="m4 7 8 6 8-6"/>',
+    verifications: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>',
+    historique: '<path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4L4.5 8.5"/><path d="M4.5 4.5v4h4"/><path d="M12 8v4l2.5 1.5"/>',
+    parametres: '<path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'
   };
   function ico(n, t, plein) {
     return '<svg class="ico" width="' + (t || 20) + '" height="' + (t || 20) + '" viewBox="0 0 24 24" fill="' + (plein ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[n] || '') + '</svg>';
   }
   function icoLien(href, admin) {
-    var seg = href.replace('#/', '').split('/'), k = seg[1] || '';
+    var seg = href.split('?')[0].replace('#/', '').split('/'), k = seg[1] || '';
     return ico(k ? (ICONES[k] ? k : 'accueil') : (admin ? 'tableau' : 'accueil'));
   }
   var DRAPEAU_FR = '<svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"></rect><rect x="1" width="1" height="2" fill="#FFFFFF"></rect><rect x="2" width="1" height="2" fill="#EF4135"></rect></svg>';
@@ -789,7 +1009,7 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       '<button class="sortie" data-action="deconnexion">' + ico('sortie') + '<span class="lbl">' + L('Se déconnecter', 'Sign out') + '</span></button></nav>';
     var tag = type === 'ecole' ? ' <span class="etiquette">' + L('École', 'School') + '</span>' : adm ? ' <span class="etiquette">Admin</span>' : '';
     return '<div class="app ' + type + '"><aside class="lateral"><div class="lat-in">' +
-      '<div class="lat-tete"><a class="logo" href="#/' + (type === 'enseignant' ? 'enseignant' : type) + '">' + LOGO + 'EnseignPro' + tag + '</a></div>' + nav +
+      '<div class="lat-tete"><a class="logo" href="#/' + (type === 'enseignant' ? 'enseignant' : type) + '">' + LOGO + 'EnseignPro' + tag + '</a></div>' + (adm ? '<form class="lat-rech" data-form="adm-global" role="search"><input type="search" name="q" placeholder="' + L('Rechercher…', 'Search…') + '" aria-label="' + L('Recherche globale : enseignant, école, transaction, candidature', 'Global search: teacher, school, transaction, application') + '"></form>' : '') + nav +
       '<div class="lat-pied"><div class="lat-compte"><b>' + esc(nom) + '</b>' + role + '</div>' + langues() + '</div></div></aside>' +
       '<main class="contenu">' + contenu + '</main></div>';
   }
@@ -830,7 +1050,7 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       '<div class="champ"><label for="ens-id">' + L('Identifiant', 'Username') + '</label><input id="ens-id" name="id" autocomplete="username" placeholder="' + L('Votre identifiant', 'Your username') + '" required></div>' +
       '<div class="champ"><label for="ens-mdp">' + L('Mot de passe', 'Password') + '</label><input id="ens-mdp" name="mdp" type="password" autocomplete="current-password" required></div>' +
       '<button class="btn plein" type="submit">' + L('Se connecter', 'Sign in') + '</button>' +
-      (E.enseignant ? '<p class="erreur" role="alert">' + faux + '</p>' : '') +
+      messageConnexion('enseignant', faux, E) +
       '<div class="ligne-flex entre" style="font-size:14px"><a href="#/" data-action="oubli">' + oubli + '</a><a href="#/inscription?role=enseignant" style="font-weight:600">' + L('Créer mon compte enseignant', 'Create my teacher account') + '</a></div>' +
       '<p class="sous" style="font-size:13px;margin:0">' + L('Inscription : ', 'Registration: ') + fcfa(PRIX_ENS) + L(' / an · Orange Money ou Wave', ' / year · Orange Money or Wave') + '</p></form>' +
 
@@ -839,7 +1059,7 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       '<div class="champ"><label for="eco-id">' + L('Identifiant de l’école', 'School username') + '</label><input id="eco-id" name="id" autocomplete="username" required></div>' +
       '<div class="champ"><label for="eco-mdp">' + L('Mot de passe', 'Password') + '</label><input id="eco-mdp" name="mdp" type="password" autocomplete="current-password" required></div>' +
       '<button class="btn plein" type="submit">' + L('Accéder au portail école', 'Open the school portal') + '</button>' +
-      (E.ecole ? '<p class="erreur" role="alert">' + faux + '</p>' : '') +
+      messageConnexion('ecole', faux, E) +
       '<div class="ligne-flex entre" style="font-size:14px"><a href="#/" data-action="oubli">' + oubli + '</a><a href="#/inscription?role=ecole" style="font-weight:600">' + L('Inscrire mon école', 'Register my school') + '</a></div>' +
       '<p class="sous" style="font-size:13px;margin:0">' + L('Inscription : ', 'Registration: ') + fcfa(PRIX_ECO) + L(' / an · Orange Money ou Wave. Chaque école est vérifiée avant d’accéder aux profils.', ' / year · Orange Money or Wave. Every school is checked before it can see profiles.') + '</p></form>' +
       '</section>' +
@@ -854,62 +1074,207 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       adminZone;
   }
 
-  /* ---------- Vue : inscription ---------- */
-  function vueInscription() {
-    var I = S.insc, ens = I.role === 'enseignant', orange = I.moyen === 'orange';
-    var prix = ens ? PRIX_ENS : PRIX_ECO, moyen = orange ? 'Orange Money' : 'Wave';
-    var an = L(' / an', ' / year');
-    var selVille = '<div class="champ"><label for="i-ville">' + L('Ville', 'City') + '</label><select id="i-ville" name="ville">' + optT(VILLES, '', null) + '</select></div>';
-    var h = entete('public') + '<main class="conteneur pile">' +
-      '<div><h1 class="titre" style="font-size:32px">' + (I.verrou && I.etape === 1 ? (ens ? L('Inscription enseignant', 'Teacher registration') : L('Inscription école', 'School registration')) : L('Créer un compte', 'Create an account')) + '</h1><p class="sous">' + L('Abonnement annuel, renouvelable, payé par Mobile Money.', 'Yearly renewable subscription, paid by Mobile Money.') + '</p></div>';
-
-    if (I.etape === 1) {
-      h += (I.verrou ? '' : '<div class="choix" role="group" aria-label="' + L('Type de compte', 'Account type') + '">') +
-        (I.verrou ? '' : 
-        '<button type="button" data-action="insc-role" data-v="enseignant" aria-pressed="' + ens + '"><span style="font-weight:600">' + L('Je suis enseignant', 'I am a teacher') + '</span><span class="prix">' + fcfa(PRIX_ENS) + ' <small style="font-size:14px;font-weight:500">' + an + '</small></span><span class="sous" style="margin:0">' + L('Profil visible par les écoles vérifiées', 'Profile visible to verified schools') + '</span></button>' +
-        '<button type="button" data-action="insc-role" data-v="ecole" aria-pressed="' + !ens + '"><span style="font-weight:600">' + L('Je représente une école', 'I represent a school') + '</span><span class="prix">' + fcfa(PRIX_ECO) + ' <small style="font-size:14px;font-weight:500">' + an + '</small></span><span class="sous" style="margin:0">' + L('Recherche et contact des enseignants', 'Find and contact teachers') + '</span></button></div>') +
-        '<form class="ligne-flex" style="align-items:flex-start;gap:24px" data-form="inscription">' +
-        '<section class="carte pile" style="flex:999 1 460px;min-width:0;gap:18px"><h2>' + L('1. Vos informations', '1. Your details') + '</h2><div class="champs">' +
-        (ens ?
-          champPhoto(S.insc.photo) + '<div class="champ"><label for="i-nom">' + L('Nom', 'Surname') + '</label><input id="i-nom" name="nom" required></div><div class="champ"><label for="i-prenoms">' + L('Prénoms', 'First names') + '</label><input id="i-prenoms" name="prenoms" required></div>' +
-          '<div class="champ"><label for="i-dip">' + L('Diplôme le plus élevé', 'Highest diploma') + '</label><select id="i-dip" name="diplome">' + optT(DIPLOMES, '', null, dip) + '</select></div>' +
-          '<div class="champ"><label for="i-mat">' + L('Matière principale', 'Main subject') + '</label><select id="i-mat" name="matiere">' + optT(MATIERES, '', null, mat) + '</select></div>' +
-          selVille +
-          '<div class="champ"><label for="i-com">' + L('Commune (si Abidjan)', 'District (if Abidjan)') + '</label><select id="i-com" name="commune"><option value="">—</option>' + optT(COMMUNES, '', null) + '</select></div>' :
-          '<div class="champ"><label for="i-ecole">' + L('Nom de l’école', 'School name') + '</label><input id="i-ecole" name="ecole" required></div><div class="champ"><label for="i-dir">' + L('Nom du directeur', 'Director’s name') + '</label><input id="i-dir" name="directeur" required></div>' +
-          '<div class="champ"><label for="i-num">' + L('Numéro de l’établissement', 'School registration number') + '</label><input id="i-num" name="numero" required maxlength="30" placeholder="' + L('Ex. ETAB-00123', 'e.g. ETAB-00123') + '"></div>' +
-          selVille) +
-        '<div class="champ"><label for="i-tel">' + L('Téléphone', 'Phone') + '</label><input id="i-tel" name="tel" type="tel" placeholder="07 00 00 00 00" required></div>' +
-        '<div class="champ"><label for="i-id">' + L('Identifiant choisi', 'Choose a username') + '</label><input id="i-id" name="ident" autocomplete="username" pattern="[A-Za-z0-9._\\-]{3,30}" title="' + L('3 à 30 caractères : lettres, chiffres, point, tiret', '3 to 30 characters: letters, digits, dot, dash') + '" required><p id="i-id-err" class="erreur" role="alert" hidden></p></div>' +
-        '<div class="champ"><label for="i-mdp">' + L('Mot de passe', 'Password') + '</label><input id="i-mdp" name="mdp" type="password" autocomplete="new-password" minlength="8" required aria-describedby="i-mdp-aide"><p id="i-mdp-aide" class="aide">' + L('8 caractères minimum', 'At least 8 characters') + '</p></div>' +
-        '<div class="champ"><label for="i-mdp2">' + L('Confirmer le mot de passe', 'Confirm password') + '</label><input id="i-mdp2" name="mdp2" type="password" autocomplete="new-password" minlength="8" required><p id="i-mdp-err" class="erreur" role="alert" hidden></p><p id="i-mdp-ok" class="ok-txt" hidden>✓ ' + L('Les mots de passe correspondent', 'Passwords match') + '</p></div>' +
-        '</div><label class="case" style="font-weight:500"><input type="checkbox" required> ' + L('J’accepte les conditions d’utilisation et la politique de confidentialité.', 'I accept the terms of use and the privacy policy.') + '</label></section>' +
-        '<section class="carte pile" style="flex:1 1 300px;gap:18px"><h2>' + L('2. Paiement Mobile Money', '2. Mobile Money payment') + '</h2>' +
-        '<div class="moyens" role="group" aria-label="' + L('Moyen de paiement', 'Payment method') + '">' +
-        '<button type="button" data-action="insc-moyen" data-v="orange" aria-pressed="' + orange + '"><span class="point" style="background:#FF7900"></span>Orange Money</button>' +
-        '<button type="button" data-action="insc-moyen" data-v="wave" aria-pressed="' + !orange + '"><span class="point" style="background:#1DC8FF"></span>Wave</button></div>' +
-        '<div class="champ"><label for="i-momo">' + L('Numéro ', 'Number ') + moyen + '</label><input id="i-momo" name="momo" type="tel" placeholder="07 00 00 00 00" required></div>' +
-        '<dl class="recap"><div><dt>' + L('Abonnement', 'Subscription') + '</dt><dd>' + (ens ? L('Enseignant', 'Teacher') : L('École', 'School')) + '</dd></div><div><dt>' + L('Durée', 'Length') + '</dt><dd>' + L('1 an, renouvelable', '1 year, renewable') + '</dd></div>' +
-        '<div style="padding-top:10px;border-top:1px solid var(--bord)"><dt style="font-weight:600;color:var(--texte)">Total</dt><dd class="titre" style="font-size:22px">' + fcfa(prix) + '</dd></div></dl>' +
-        '<button class="btn plein" type="submit" style="min-height:52px;font-size:16px">' + L('Payer ', 'Pay ') + fcfa(prix) + '</button>' +
-        '<p class="sous" style="font-size:13px;margin:0">' + L('Vous recevrez une demande de confirmation sur votre téléphone. Démo : aucun argent n’est prélevé.', 'You will get a confirmation request on your phone. Demo: no money is taken.') + '</p>' + noRefund() + '</section></form>';
-    } else if (I.etape === 2) {
-      h += '<section class="carte centre"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>' +
-        '<h2 class="titre" style="font-size:24px">' + L('Confirmez sur votre téléphone', 'Confirm on your phone') + '</h2>' +
-        '<p class="sous" style="margin:0;line-height:1.6">' + L('Une demande de paiement de <strong>' + fcfa(prix) + '</strong> a été envoyée sur votre compte ' + moyen + '. Validez-la avec votre code secret.', 'A payment request of <strong>' + fcfa(prix) + '</strong> was sent to your ' + moyen + ' account. Approve it with your PIN.') + '</p>' +
-        '<button class="btn" data-action="insc-confirmer">' + L('J’ai validé le paiement', 'I have approved the payment') + '</button><button class="btn neutre" data-action="insc-retour">' + L('Changer de moyen de paiement', 'Change payment method') + '</button></section>';
-    } else {
-      var r = I.recu;
-      h += '<section class="carte centre"><span style="width:64px;height:64px;border-radius:50%;background:var(--vert-clair);display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>' +
-        '<h2 class="titre" style="font-size:24px">' + L('Paiement reçu', 'Payment received') + '</h2>' +
-        '<p class="sous" style="margin:0;line-height:1.6">' + (ens ? L('Votre compte enseignant est actif. Complétez votre profil et envoyez la copie de votre diplôme.', 'Your teacher account is active. Complete your profile and send a copy of your diploma.') : L('Votre école sera activée dès que l’administrateur aura vérifié vos informations.', 'Your school will be activated once the administrator has checked your details.')) + '</p>' +
-        '<p style="margin:0;padding:14px 16px;border-radius:12px;background:var(--fond);width:100%;text-align:left">' + L('Votre identifiant : ', 'Your username: ') + '<strong>' + esc(I.ident) + '</strong><br>' + L('Votre mot de passe : celui que vous avez choisi.', 'Your password: the one you chose.') + '</p>' +
-        recuHTML(r) +
-        '<p class="info">' + L('Une copie du reçu a été envoyée par SMS et par e-mail. Vous la retrouvez aussi dans « Mon abonnement ». Un rappel vous sera envoyé 30 jours avant l’expiration.', 'A copy of the receipt was sent by SMS and e-mail. You can also find it under “My subscription”. A reminder will be sent 30 days before expiry.') + '</p>' +
-        (I.sauve ? '' : '<p class="erreur">' + L('Ce navigateur bloque l’enregistrement : le compte ne pourra pas être réutilisé après fermeture de la page.', 'This browser blocks saving: the account cannot be reused after closing the page.') + '</p>') +
-        '<button class="btn" data-action="insc-connexion">' + L('Me connecter maintenant', 'Sign in now') + '</button></section>';
+  /* ---------- Vue : inscription (parcours en 3 étapes) ---------- */
+  var BROUILLON = 'ep_insc_brouillon';
+  var IC_OK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>';
+  function fi(n) { var v = S.insc.f[n]; return v === undefined || v === null ? '' : v; }
+  function normTel(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.indexOf('00225') === 0) d = d.slice(5); else if (d.indexOf('225') === 0 && d.length === 13) d = d.slice(3);
+    return d;
+  }
+  function telValide(v) { var d = normTel(v); return d.length === 10 && /^(01|05|07)/.test(d); }
+  function telFmt(v) { var d = normTel(v); return d.length === 10 ? d.replace(/(\d{2})(?=\d)/g, '$1 ') : String(v || '').trim(); }
+  var MSG_TEL = function () { return L('Numéro invalide. Saisissez 10 chiffres commençant par 01, 05 ou 07, par exemple 07 08 09 10 11.', 'Invalid number. Enter 10 digits starting with 01, 05 or 07, for example 07 08 09 10 11.'); };
+  function champsEtape(n) {
+    var ens = S.insc.role === 'enseignant';
+    if (n === 1) return ens ? ['nom', 'prenoms', 'tel', 'diplome', 'matiere', 'ville'].concat(fi('ville') === 'Abidjan' ? ['commune'] : []) : ['ecole', 'directeur', 'numero', 'tel', 'ville'];
+    if (n === 2) return ['ident', 'mdp', 'mdp2', 'cgu'];
+    return ['momo', 'consent'];
+  }
+  function verifier(n) {
+    var v = fi(n), s = typeof v === 'string' ? v.trim() : v;
+    switch (n) {
+      case 'nom': case 'prenoms':
+        if (s.length < 2) return n === 'nom' ? L('Saisissez votre nom (2 lettres minimum).', 'Enter your surname (2 letters minimum).') : L('Saisissez vos prénoms (2 lettres minimum).', 'Enter your first names (2 letters minimum).');
+        if (/\d/.test(s)) return L('Ce champ ne doit pas contenir de chiffres.', 'This field must not contain digits.');
+        return '';
+      case 'tel': case 'momo': return telValide(s) ? '' : (s ? MSG_TEL() : L('Saisissez votre numéro de téléphone.', 'Enter your phone number.'));
+      case 'diplome': return s ? '' : L('Choisissez votre diplôme le plus élevé.', 'Choose your highest diploma.');
+      case 'matiere': return s ? '' : L('Choisissez votre matière principale.', 'Choose your main subject.');
+      case 'ville': return s ? '' : L('Choisissez votre ville.', 'Choose your city.');
+      case 'commune': return s ? '' : L('Choisissez votre commune.', 'Choose your district.');
+      case 'ecole': return s.length >= 3 ? '' : L('Saisissez le nom de l’école (3 caractères minimum).', 'Enter the school name (3 characters minimum).');
+      case 'directeur': return s.length >= 3 ? '' : L('Saisissez le nom du directeur.', 'Enter the director’s name.');
+      case 'numero': return /^[A-Za-z0-9][A-Za-z0-9\-\/ ]{2,29}$/.test(s) ? '' : L('Saisissez le numéro de l’établissement, par exemple ETAB-00123.', 'Enter the school registration number, for example ETAB-00123.');
+      case 'ident':
+        if (!s) return L('Choisissez un identifiant.', 'Choose a username.');
+        if (!/^[A-Za-z0-9._\-]{3,30}$/.test(s)) return L('3 à 30 caractères : lettres, chiffres, point, tiret ou tiret bas. Pas d’espaces.', '3 to 30 characters: letters, digits, dot, dash or underscore. No spaces.');
+        if (identPris(s)) return L('Cet identifiant est déjà utilisé. Choisissez-en un autre.', 'This username is already taken. Choose another one.');
+        return '';
+      case 'mdp':
+        if (!v) return L('Choisissez un mot de passe.', 'Choose a password.');
+        if (v.length < 8) return L('Le mot de passe doit contenir au moins 8 caractères.', 'The password must be at least 8 characters long.');
+        if (String(fi('ident')).trim().toLowerCase() === v.toLowerCase()) return L('Le mot de passe ne doit pas être identique à l’identifiant.', 'The password must not be the same as the username.');
+        return '';
+      case 'mdp2': return !v ? L('Confirmez votre mot de passe.', 'Confirm your password.') : (v !== fi('mdp') ? L('Les deux mots de passe ne sont pas identiques.', 'The two passwords do not match.') : '');
+      case 'cgu': return v === true ? '' : L('Acceptez les conditions d’utilisation pour continuer.', 'Accept the terms of use to continue.');
+      case 'consent': return v === true ? '' : L('Confirmez que vous avez pris connaissance de ces conditions.', 'Please confirm you have read these terms.');
     }
-    return h + '</main>';
+    return '';
+  }
+  function montrerErr(n, msg) {
+    var e = document.getElementById('e-' + n), inp = document.getElementById('i-' + n);
+    if (e) { e.textContent = msg; e.hidden = !msg; }
+    if (inp) { inp.classList.toggle('invalide', !!msg); if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
+  }
+  function force(v) {
+    var n = 0; if (v.length >= 8) n++; if (v.length >= 12) n++; if (/[a-z]/.test(v) && /[A-Z]/.test(v)) n++; if (/\d/.test(v)) n++; if (/[^A-Za-z0-9]/.test(v)) n++;
+    if (v.length < 8) return Math.min(n, 1) || (v ? 1 : 0);
+    return Math.max(1, Math.min(4, n - (v.length >= 8 ? 0 : 1)));
+  }
+  function forceHTML(v) {
+    var n = v ? force(v) : 0, lab = ['', L('Faible', 'Weak'), L('Moyen', 'Fair'), L('Bon', 'Good'), L('Excellent', 'Excellent')][n];
+    return '<div class="force" data-n="' + n + '" id="force" aria-live="polite"><span class="seg"><i></i><i></i><i></i><i></i></span><span>' + (n ? L('Robustesse : ', 'Strength: ') + '<b>' + lab + '</b>' : '') + '</span></div>';
+  }
+  function fld(o) {
+    var id = 'i-' + o.name, des = (o.hint ? 'h-' + o.name + ' ' : '') + 'e-' + o.name;
+    return '<div class="f ' + (o.cls || '') + '"><label for="' + id + '">' + o.label + (o.opt ? '<span class="fac">' + L('facultatif', 'optional') + '</span>' : '<span class="req" aria-hidden="true">*</span>') + '</label>' +
+      '<input id="' + id + '" name="' + o.name + '" type="' + (o.type || 'text') + '" value="' + esc(fi(o.name)) + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + (o.im ? ' inputmode="' + o.im + '"' : '') + (o.ac ? ' autocomplete="' + o.ac + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') + (o.opt ? '' : ' required aria-required="true"') + ' aria-describedby="' + des + '" autocapitalize="' + (o.cap || 'words') + '" spellcheck="false">' +
+      (o.hint ? '<p class="hint" id="h-' + o.name + '">' + o.hint + '</p>' : '') + (o.extra || '') + '<p class="err" id="e-' + o.name + '" role="alert" hidden></p></div>';
+  }
+  function sel(name, label, list, trad, ph) {
+    return '<div class="f"><label for="i-' + name + '">' + label + '<span class="req" aria-hidden="true">*</span></label><select id="i-' + name + '" name="' + name + '" required aria-required="true" aria-describedby="e-' + name + '">' + optT(list, fi(name), ph, trad) + '</select><p class="err" id="e-' + name + '" role="alert" hidden></p></div>';
+  }
+  function zonePhoto() {
+    var ph = S.insc.photo, ini = ((fi('prenoms') || '').charAt(0) + (fi('nom') || '').charAt(0)).toUpperCase();
+    return '<div class="photo-zone"><span class="apercu" id="photo-apercu">' + (ph ? '<img src="' + esc(ph) + '" alt="' + L('Aperçu de votre photo', 'Preview of your photo') + '">' : (ini ? esc(ini) : '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path></svg>')) + '</span>' +
+      '<div class="pz-txt"><strong>' + L('Photo de profil', 'Profile photo') + '<span class="fac">' + L('facultatif', 'optional') + '</span></strong><span>' + L('JPG ou PNG. Elle est recadrée en carré et réduite automatiquement.', 'JPG or PNG. It is cropped to a square and resized automatically.') + '</span></div>' +
+      '<div class="pz-act"><input class="sr" id="i-photo" name="photo" type="file" accept="image/*"><label class="bt sec pt" for="i-photo" id="photo-btn">' + (ph ? L('Remplacer la photo', 'Replace photo') : L('Choisir une photo', 'Choose a photo')) + '</label>' +
+      (ph ? '<button type="button" class="bt sec pt dg" data-action="insc-photo-suppr">' + L('Retirer', 'Remove') + '</button>' : '') + '</div></div>';
+  }
+  function majZonePhoto() {
+    var z = document.querySelector('.photo-zone'); if (!z) return;
+    var tmp = document.createElement('div'); tmp.innerHTML = zonePhoto(); z.parentNode.replaceChild(tmp.firstChild, z);
+  }
+  function stepper(n) {
+    var noms = [L('Informations', 'Information'), L('Compte', 'Account'), L('Activation', 'Activation')];
+    var etat = function (i) { return n > i ? 'fait' : (n === i ? 'cours' : 'todo'); };
+    return '<ol class="etapes-p" style="--prog:' + Math.min((n - 1) / 2, 1) + '" aria-label="' + L('Progression de l’inscription', 'Registration progress') + '">' + noms.map(function (nm, k) {
+      var e = etat(k + 1), lib = e === 'fait' ? L('terminée', 'completed') : (e === 'cours' ? L('en cours', 'in progress') : L('non commencée', 'not started'));
+      return '<li data-etat="' + e + '"' + (e === 'cours' ? ' aria-current="step"' : '') + '><span class="pt">' + (e === 'fait' ? IC_OK : (k + 1)) + '</span><span>' + nm + '</span><span class="et-sr">' + lib + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function barreAct(n, libSuite) {
+    return '<div class="insc-act">' + (n > 1 ? '<button type="button" class="bt sec" data-action="insc-retour">' + L('Précédent', 'Back') + '</button>' : '<a class="bt sec" href="#/">' + L('Annuler', 'Cancel') + '</a>') +
+      '<button type="submit" class="bt plein" id="insc-suite">' + libSuite + '</button></div>';
+  }
+  function etape1() {
+    var ens = S.insc.role === 'enseignant';
+    var tel = fld({ name: 'tel', label: L('Numéro de téléphone', 'Phone number'), type: 'tel', im: 'tel', ac: 'tel-national', ph: '07 08 09 10 11', hint: L('Le numéro sur lequel les écoles pourront vous joindre.', 'The number schools can reach you on.'), cap: 'none' });
+    if (ens) {
+      return '<fieldset><legend>' + L('Identité', 'Identity') + '</legend>' + zonePhoto() +
+        '<div class="gr2">' + fld({ name: 'nom', label: L('Nom', 'Surname'), ac: 'family-name', ph: 'Kouassi' }) + fld({ name: 'prenoms', label: L('Prénoms', 'First names'), ac: 'given-name', ph: 'Awa Marie' }) + '</div>' + tel + '</fieldset>' +
+        '<fieldset><legend>' + L('Parcours professionnel', 'Professional background') + '</legend><div class="gr2">' +
+        sel('diplome', L('Diplôme le plus élevé', 'Highest diploma'), DIPLOMES, dip, L('Choisir…', 'Choose…')) + sel('matiere', L('Matière principale', 'Main subject'), MATIERES, mat, L('Choisir…', 'Choose…')) +
+        sel('ville', L('Ville', 'City'), VILLES, null, L('Choisir…', 'Choose…')) +
+        (fi('ville') === 'Abidjan' ? sel('commune', L('Commune', 'District'), COMMUNES, null, L('Choisir…', 'Choose…')) : '') + '</div></fieldset>';
+    }
+    return '<fieldset><legend>' + L('Votre établissement', 'Your school') + '</legend><div class="gr2">' + fld({ name: 'ecole', label: L('Nom de l’école', 'School name'), ph: 'Groupe scolaire Les Bambins' }) +
+      fld({ name: 'directeur', label: L('Nom du directeur', 'Director’s name'), ph: 'M. Assi' }) + '</div>' +
+      fld({ name: 'numero', label: L('Numéro de l’établissement', 'School registration number'), ph: 'ETAB-00123', max: 30, cap: 'characters', hint: L('Il sert à vérifier votre école avant l’accès aux profils.', 'It is used to check your school before it can see profiles.') }) + '</fieldset>' +
+      '<fieldset><legend>' + L('Contact et localisation', 'Contact and location') + '</legend><div class="gr2">' + sel('ville', L('Ville', 'City'), VILLES, null, L('Choisir…', 'Choose…')) + '<div></div></div>' + tel + '</fieldset>';
+  }
+  function etape2() {
+    return '<fieldset><legend>' + L('Connexion', 'Sign-in details') + '</legend>' +
+      fld({ name: 'ident', label: L('Identifiant', 'Username'), ac: 'username', cap: 'none', max: 30, ph: 'awa.kouassi', hint: L('3 à 30 caractères : lettres, chiffres, point, tiret.', '3 to 30 characters: letters, digits, dot, dash.'), extra: '<p class="oki" id="ok-ident" role="status" hidden>✓ ' + L('Identifiant disponible', 'Username available') + '</p>' }) +
+      '<div class="f"><label for="i-mdp">' + L('Mot de passe', 'Password') + '<span class="req" aria-hidden="true">*</span></label><input id="i-mdp" name="mdp" type="password" value="' + esc(fi('mdp')) + '" autocomplete="new-password" required aria-required="true" aria-describedby="h-mdp e-mdp"><p class="hint" id="h-mdp">' + L('8 caractères minimum. Mélangez majuscules, chiffres et symboles pour le renforcer.', 'At least 8 characters. Mix capitals, digits and symbols to strengthen it.') + '</p>' + forceHTML(fi('mdp')) + '<p class="err" id="e-mdp" role="alert" hidden></p></div>' +
+      '<div class="f"><label for="i-mdp2">' + L('Confirmer le mot de passe', 'Confirm password') + '<span class="req" aria-hidden="true">*</span></label><input id="i-mdp2" name="mdp2" type="password" value="' + esc(fi('mdp2')) + '" autocomplete="new-password" required aria-required="true" aria-describedby="e-mdp2"><p class="oki" id="ok-mdp2" role="status" hidden>✓ ' + L('Les mots de passe correspondent', 'Passwords match') + '</p><p class="err" id="e-mdp2" role="alert" hidden></p></div></fieldset>' +
+      '<div class="f"><label class="case-i"><input type="checkbox" name="cgu" id="i-cgu"' + (fi('cgu') === true ? ' checked' : '') + ' aria-describedby="e-cgu"><span>' + L('J’accepte les conditions d’utilisation et la politique de confidentialité.', 'I accept the terms of use and the privacy policy.') + '<span class="req" aria-hidden="true">*</span></span></label><p class="err" id="e-cgu" role="alert" hidden></p></div>';
+  }
+  function nomClient() { var I = S.insc; return I.role === 'enseignant' ? ((fi('prenoms') + ' ' + String(fi('nom')).toUpperCase()).trim()) : fi('ecole'); }
+  function etape3() {
+    var I = S.insc, ens = I.role === 'enseignant', om = I.moyen === 'orange', prix = ens ? PRIX_ENS : PRIX_ECO, moyen = om ? 'Orange Money' : 'Wave';
+    var chk = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>';
+    return (I.retry ? '<div class="alerte err" role="alert">' + L('Votre dernier paiement a échoué. Vérifiez votre solde et votre numéro, puis relancez la demande.', 'Your last payment failed. Check your balance and number, then send the request again.') + '</div>' : '') +
+      '<div class="offre"><div><div class="prix-g">' + fcfa(prix) + '<small>' + L('par an', 'per year') + '</small></div><p>' + (ens ? L('Abonnement enseignant', 'Teacher subscription') : L('Abonnement école', 'School subscription')) + '</p></div>' +
+      '<ul><li>' + chk + L('Valable 12 mois à compter de la confirmation du paiement', 'Valid for 12 months from payment confirmation') + '</li><li>' + chk + L('Renouvelable chaque année depuis « Mon abonnement »', 'Renewable every year from “My subscription”') + '</li><li>' + chk + L('Rappel 30 jours avant l’expiration, sans prélèvement automatique', 'Reminder 30 days before expiry, no automatic charge') + '</li></ul></div>' +
+      '<fieldset><legend>' + L('Moyen de paiement', 'Payment method') + '</legend><div class="moy" role="group" aria-label="' + L('Moyen de paiement', 'Payment method') + '">' +
+      '<button type="button" data-action="insc-moyen" data-v="orange" aria-pressed="' + om + '"><span class="logo-m om" aria-hidden="true">OM</span><span>Orange Money<small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></button>' +
+      '<button type="button" data-action="insc-moyen" data-v="wave" aria-pressed="' + !om + '"><span class="logo-m wv" aria-hidden="true">W</span><span>Wave<small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></button></div>' +
+      fld({ name: 'momo', label: L('Numéro ', 'Number ') + moyen + L(' à débiter', ' to be charged'), type: 'tel', im: 'tel', ac: 'tel-national', ph: '07 08 09 10 11', cap: 'none', hint: L('Le numéro du compte qui paiera l’abonnement.', 'The number of the account that will pay the subscription.') }) + '</fieldset>' +
+      '<fieldset><legend>' + L('Comment ça se passe', 'How it works') + '</legend><ol class="instr"><li><span>' + L('Vous envoyez la demande de paiement avec le bouton ci-dessous.', 'You send the payment request with the button below.') + '</span></li>' +
+      '<li><span>' + L('Une demande de <strong>' + fcfa(prix) + '</strong> arrive sur votre compte ' + moyen + '. Validez-la avec votre code secret.', 'A request for <strong>' + fcfa(prix) + '</strong> arrives on your ' + moyen + ' account. Approve it with your PIN.') + '</span></li>' +
+      '<li><span>' + L('Votre compte n’est activé qu’après la confirmation du paiement par le système. Le statut est suivi sur la page suivante.', 'Your account is activated only after the system confirms the payment. You can follow the status on the next page.') + '</span></li></ol>' +
+      '<div class="alerte warn" role="note"><span><strong>' + L('Démonstration : ', 'Demo: ') + '</strong>' + L('aucun argent n’est prélevé. La confirmation est donnée par l’administrateur, depuis la page Paiements.', 'no money is taken. The confirmation is given by the administrator, from the Payments page.') + '</span></div></fieldset>' +
+      '<fieldset><legend>' + L('Récapitulatif', 'Summary') + '</legend><dl class="rcp">' +
+      '<div><dt>' + (ens ? L('Enseignant', 'Teacher') : L('École', 'School')) + '</dt><dd>' + esc(I.retry ? I.client : nomClient()) + '</dd></div>' +
+      '<div><dt>' + L('Identifiant', 'Username') + '</dt><dd>' + esc(I.ident || String(fi('ident')).trim().toLowerCase()) + '</dd></div>' +
+      '<div><dt>' + L('Abonnement', 'Subscription') + '</dt><dd>' + L('1 an, renouvelable', '1 year, renewable') + '</dd></div>' +
+      '<div><dt>' + L('Moyen de paiement', 'Payment method') + '</dt><dd>' + moyen + '</dd></div>' +
+      '<div class="tot"><dt>' + L('Total à payer', 'Total to pay') + '</dt><dd>' + fcfa(prix) + '</dd></div></dl>' +
+      '<div class="f"><label class="case-i"><input type="checkbox" name="consent" id="i-consent"' + (fi('consent') === true ? ' checked' : '') + ' aria-describedby="e-consent"><span>' + L('Je confirme ces informations et je comprends que le paiement n’est <strong>pas remboursable</strong> une fois confirmé.', 'I confirm this information and understand that the payment is <strong>non-refundable</strong> once confirmed.') + '</span></label><p class="err" id="e-consent" role="alert" hidden></p></div></fieldset>';
+  }
+  var TITRES = function (n, ens) {
+    if (n === 1) return ens ? [L('Construisons votre profil enseignant', 'Let’s build your teacher profile'), L('Présentez votre parcours et vos compétences pour accéder aux opportunités d’enseignement.', 'Present your background and skills to access teaching opportunities.')] : [L('Présentons votre établissement', 'Let’s introduce your school'), L('Renseignez votre école pour accéder aux profils d’enseignants vérifiés.', 'Fill in your school details to access verified teacher profiles.')];
+    if (n === 2) return [L('Créez votre espace personnel', 'Create your personal space'), L('Vos informations de connexion vous permettront d’accéder à votre espace ' + (ens ? 'enseignant' : 'école') + '.', 'Your sign-in details will give you access to your ' + (ens ? 'teacher' : 'school') + ' area.')];
+    return [L('Activez votre accès à EnseignPro', 'Activate your EnseignPro access'), L('Finalisez votre inscription pour accéder aux services de la plateforme.', 'Complete your registration to access the platform services.')];
+  };
+  function vueInscription() {
+    var I = S.insc, ens = I.role === 'enseignant', n = I.etape, h = entete('public');
+    if (n === 4) return h + '<div class="insc"><div class="insc-wrap">' + vueStatutInsc() + '</div></div>';
+    var t = TITRES(n, ens);
+    h += '<div class="insc"><div class="insc-wrap"><div class="insc-tete"><h1>' + t[0] + '</h1><p>' + t[1] + '</p></div>' + stepper(n);
+    if (n === 1 && !I.verrou) {
+      h += '<div class="insc-seg" role="group" aria-label="' + L('Type de compte', 'Account type') + '"><button type="button" data-action="insc-role" data-v="enseignant" aria-pressed="' + ens + '">' + L('Enseignant', 'Teacher') + '<small>' + fcfa(PRIX_ENS) + L(' / an', ' / year') + '</small></button>' +
+        '<button type="button" data-action="insc-role" data-v="ecole" aria-pressed="' + !ens + '">' + L('École', 'School') + '<small>' + fcfa(PRIX_ECO) + L(' / an', ' / year') + '</small></button></div>';
+    }
+    h += '<form class="insc-carte oui-anim" data-form="insc" novalidate aria-label="' + t[0] + '">' + (n === 1 ? etape1() : n === 2 ? etape2() : etape3()) +
+      (n < 3 ? '<p class="legende"><span class="req">*</span> ' + L('Champ obligatoire', 'Required field') + '</p>' : '') +
+      barreAct(n, n === 1 ? L('Continuer', 'Continue') : n === 2 ? L('Continuer', 'Continue') : L('Envoyer la demande de paiement', 'Send the payment request')) + '</form></div></div>';
+    return h;
+  }
+  /* Page de confirmation : le statut vient de l’état réel du compte */
+  function vueStatutInsc() {
+    var I = S.insc, c = trouverCompte(I.ident || ''), ens = I.role === 'enseignant';
+    if (!c || !c.pay) { return '<div class="insc-carte"><p>' + L('Aucune inscription en cours.', 'No registration in progress.') + '</p><a class="bt" href="#/inscription">' + L('Commencer', 'Start') + '</a></div>'; }
+    var st = c.pay.st, e = !ens ? ecolesAValider.filter(function (x) { return x.id === 'u_' + c.ident; })[0] : null, ecoSt = e ? statutEco(e) : '';
+    var attAdm = !ens && ecoSt === 'attente', moyen = c.pay.moyen;
+    var tete, icone, cls, etiqs = [], suite = [];
+    etiqs.push('<span class="etiq ok">' + IC_OK + L('Inscription reçue', 'Registration received') + '</span>');
+    if (st === 'attente') {
+      cls = 'wr'; icone = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
+      tete = [L('Paiement en attente', 'Payment pending'), L('Votre inscription est enregistrée. Votre accès sera activé dès que le paiement sera confirmé.', 'Your registration is saved. Your access will be activated as soon as the payment is confirmed.')];
+      etiqs.push('<span class="etiq wr">' + L('Paiement en attente', 'Payment pending') + '</span>');
+      suite = [['cours', L('Validez la demande de ' + fcfa(c.pay.montant) + ' reçue sur votre compte ' + moyen + '.', 'Approve the ' + fcfa(c.pay.montant) + ' request received on your ' + moyen + ' account.')], ['mu', L('Le système vérifie le paiement et confirme votre inscription.', 'The system checks the payment and confirms your registration.')], ['mu', L('Revenez sur cette page, puis connectez-vous.', 'Come back to this page, then sign in.')]];
+    } else if (st === 'ko') {
+      cls = 'er'; icone = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+      tete = [L('Paiement échoué', 'Payment failed'), L('Le paiement n’a pas abouti et aucun montant n’est compté. Votre inscription est conservée : vous pouvez réessayer.', 'The payment did not go through and nothing was charged. Your registration is kept: you can try again.')];
+      etiqs.push('<span class="etiq er">' + L('Paiement échoué', 'Payment failed') + '</span>');
+      suite = [['cours', L('Vérifiez le solde et le numéro de votre compte ' + moyen + '.', 'Check the balance and number of your ' + moyen + ' account.')], ['mu', L('Relancez la demande de paiement, avec le même moyen ou un autre.', 'Send the payment request again, with the same method or another one.')]];
+    } else {
+      cls = 'ok'; icone = IC_OK.replace('width="14" height="14"', 'width="24" height="24"');
+      etiqs.push('<span class="etiq ok">' + L('Paiement confirmé', 'Payment confirmed') + '</span>');
+      if (attAdm) {
+        tete = [L('Paiement confirmé', 'Payment confirmed'), L('Votre école est en attente de validation par l’administrateur.', 'Your school is waiting for the administrator’s approval.')];
+        etiqs.push('<span class="etiq wr">' + L('En attente de validation administrative', 'Awaiting administrative approval') + '</span>');
+        suite = [['fait', L('Paiement confirmé.', 'Payment confirmed.')], ['cours', L('L’administrateur vérifie le numéro de votre établissement.', 'The administrator checks your school number.')], ['mu', L('Une fois validée, votre école accède aux profils d’enseignants.', 'Once approved, your school can see teacher profiles.')]];
+      } else {
+        tete = [ens ? L('Compte activé', 'Account activated') : L('Compte activé', 'Account activated'), L('Votre accès est ouvert. Vous pouvez vous connecter à votre espace.', 'Your access is open. You can sign in to your area.')];
+        etiqs.push('<span class="etiq ok">' + L('Compte activé', 'Account activated') + '</span>');
+        suite = [['fait', L('Paiement confirmé et reçu émis.', 'Payment confirmed and receipt issued.')], ['cours', ens ? L('Complétez votre profil et envoyez la copie de votre diplôme.', 'Complete your profile and send a copy of your diploma.') : L('Recherchez des enseignants et publiez vos besoins.', 'Search for teachers and post your needs.')]].concat(ens ? [['mu', L('L’administrateur vérifie vos diplômes avant la publication de votre profil.', 'The administrator checks your diplomas before your profile is published.')]] : []);
+      }
+    }
+    var acts = st === 'ok' ? '<button class="bt" data-action="insc-connexion">' + L('Accéder à mon espace', 'Open my area') + '</button>' :
+      st === 'ko' ? '<button class="bt" data-action="insc-reessayer">' + L('Relancer le paiement', 'Send the payment again') + '</button>' : '<button class="bt" data-action="insc-statut" id="insc-maj">' + L('Actualiser le statut', 'Refresh status') + '</button>';
+    return '<div class="insc-carte conf oui-anim"><div class="conf-tete"><span class="conf-ic ' + cls + '">' + icone + '</span><div><h1 style="font-size:26px;font-weight:700">' + tete[0] + '</h1><p style="margin-top:6px;color:var(--t2)">' + tete[1] + '</p></div></div>' +
+      '<div class="etiqs" aria-label="' + L('Statuts', 'Statuses') + '">' + etiqs.join('') + '</div>' +
+      '<dl class="rcp"><div><dt>' + (ens ? L('Enseignant', 'Teacher') : L('École', 'School')) + '</dt><dd>' + esc(c.pay.client) + '</dd></div><div><dt>' + L('Identifiant', 'Username') + '</dt><dd>' + esc(c.ident) + '</dd></div><div><dt>' + L('Référence de paiement', 'Payment reference') + '</dt><dd>' + esc(c.pay.ref) + '</dd></div><div><dt>' + L('Moyen', 'Method') + '</dt><dd>' + esc(moyen) + '</dd></div><div class="tot"><dt>' + (st === 'ok' ? L('Montant payé', 'Amount paid') : L('Montant demandé', 'Amount requested')) + '</dt><dd>' + fcfa(c.pay.montant) + '</dd></div></dl>' +
+      '<div><h2 style="font-size:17px;font-weight:700;margin-bottom:12px">' + L('Prochaines étapes', 'Next steps') + '</h2><ol class="suite">' + suite.map(function (s, k) { return '<li class="' + s[0] + '"><span class="pp">' + (s[0] === 'fait' ? IC_OK : (k + 1)) + '</span><span>' + s[1] + '</span></li>'; }).join('') + '</ol></div>' +
+      (st === 'ok' && c.recu ? recuHTML(c.recu) : '') +
+      (st === 'attente' ? '<div class="alerte warn" role="note"><span><strong>' + L('Démonstration : ', 'Demo: ') + '</strong>' + L('aucun paiement réel n’a lieu. Le statut passe à « Confirmé » quand l’administrateur confirme la transaction dans Paiements. Votre connexion reste fermée tant que le paiement n’est pas confirmé.', 'no real payment takes place. The status becomes “Confirmed” when the administrator confirms the transaction in Payments. Sign-in stays closed until the payment is confirmed.') + '</span></div>' : '') +
+      (!I.sauve && st !== 'ok' ? '<div class="alerte err" role="alert">' + L('Ce navigateur bloque l’enregistrement : le compte ne pourra pas être retrouvé après fermeture de la page.', 'This browser blocks saving: the account cannot be found again after closing the page.') + '</div>' : '') +
+      '<div class="insc-acts">' + acts + '<a class="bt sec" href="#/">' + L('Retour à l’accueil', 'Back to home') + '</a></div></div>';
   }
 
   function noRefund() { return '<p class="aucun-remb" role="note"><strong>' + L('Paiement non remboursable.', 'Payments are non-refundable.') + '</strong> ' + L('Une fois le paiement confirmé, aucun remboursement n’est possible.', 'Once a payment is confirmed, it cannot be refunded.') + '</p>'; }
@@ -1183,65 +1548,9 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
   }
 
   /* ---------- Administration : une page par option ---------- */
-  function compteurs() {
-    var payes = paiements.filter(function (p) { return p.st === 'ok'; });
-    return {
-      nbE: ecolesAValider.filter(function (e) { return e.st === 'attente'; }).length,
-      nbD: diplomesAVerifier.filter(function (e) { return e.st === 'attente'; }).length,
-      probs: paiements.filter(function (p) { return p.st !== 'ok'; }),
-      payes: payes,
-      total: payes.reduce(function (a, p) { return a + p.m; }, 0)
-    };
-  }
-  function menuAdm(actif, contenu) {
-    var c = compteurs();
-    return portail('admin', [
-      ['#/admin', L('Tableau de bord', 'Dashboard')],
-      ['#/admin/ecoles', L('Écoles à valider', 'Schools to approve'), c.nbE],
-      ['#/admin/diplomes', L('Diplômes à vérifier', 'Diplomas to check'), c.nbD],
-      ['#/admin/paiements', L('Paiements', 'Payments'), c.probs.length],
-      ['#/admin/caisse', L('Caisse', 'Cash desk')],
-      ['#/admin/enseignants', L('Enseignants', 'Teachers')],
-      ['#/admin/villes', L('Villes', 'Cities')],
-      ['#/admin/matieres', L('Matières', 'Subjects')]
-    ], actif, contenu);
-  }
-  function vueAdmAccueil() {
-    var c = compteurs(), reste = c.nbE + c.nbD;
-    var ecolesValidees = ecolesAValider.filter(function (e) { return e.st === 'ok'; }).length;
-    return menuAdm('#/admin',
-      tete(L('Tableau de bord', 'Dashboard'), date(new Date()) + L(' · données de démonstration', ' · demo data'),
-        '<span class="badge ' + (reste ? 'b-att' : 'b-ok') + '" style="font-size:14px;padding:8px 14px">' + (reste ? reste + L(' action(s) à faire', ' action(s) to do') : L('Aucune action en attente', 'Nothing waiting')) + '</span>') +
-      '<section class="pile" style="gap:14px"><h2 style="font-size:20px">' + L('Ouvrir une rubrique', 'Open a section') + '</h2><div class="tuiles">' +
-      tuile('#/admin/ecoles', L('Écoles à valider', 'Schools to approve'), c.nbE, L('école(s) en attente', 'school(s) waiting'), L('Traiter', 'Review'), c.nbE > 0) +
-      tuile('#/admin/diplomes', L('Diplômes à vérifier', 'Diplomas to check'), c.nbD, L('diplôme(s) en attente', 'diploma(s) waiting'), L('Traiter', 'Review'), c.nbD > 0) +
-      tuile('#/admin/paiements', L('Paiements', 'Payments'), c.probs.length, L('paiement(s) à surveiller', 'payment(s) to watch'), L('Voir les paiements', 'See payments'), c.probs.length > 0) +
-      tuile('#/admin/caisse', L('Caisse', 'Cash desk'), fcfa(c.total), L('encaissé, détail par période', 'collected, detail by period'), L('Ouvrir la caisse', 'Open the cash desk')) +
-      tuile('#/admin/enseignants', L('Enseignants', 'Teachers'), profils.length, L('profils inscrits', 'registered profiles'), L('Voir la liste', 'See the list')) +
-      tuile('#/admin/villes', L('Villes', 'Cities'), VILLES.length, L('villes proposées', 'cities offered'), L('Ajouter une ville', 'Add a city')) +
-      tuile('#/admin/matieres', L('Matières', 'Subjects'), MATIERES.length, L('matières proposées', 'subjects offered'), L('Ajouter une matière', 'Add a subject')) +
-      '</div></section>' +
-      '<section class="pile" style="gap:14px" aria-labelledby="t-chiffres"><h2 id="t-chiffres" style="font-size:20px">' + L('Les chiffres clés', 'Key figures') + '</h2><div class="kpis">' +
-      '<div class="kpi"><span class="lbl">' + L('Enseignants inscrits', 'Registered teachers') + '</span><span class="val">' + profils.length + '</span><span class="det">' + L('dont vérifiés : ', 'verified: ') + profils.filter(function (p) { return p.verifie; }).length + '</span></div>' +
-      '<div class="kpi"><span class="lbl">' + L('Écoles inscrites', 'Registered schools') + '</span><span class="val">' + ecolesAValider.length + '</span><span class="det">' + L('dont validées : ', 'approved: ') + ecolesValidees + '</span></div>' +
-      '<div class="kpi"><span class="lbl">' + L('Encaissé', 'Collected') + '</span><span class="val" style="font-size:26px">' + fcfa(c.total) + '</span><span class="det">' + c.payes.length + L(' paiements confirmés', ' confirmed payments') + '</span></div>' +
-      '<div class="kpi"><span class="lbl" style="color:var(--orange-txt)">' + L('Expirent dans 30 jours', 'Expiring within 30 days') + '</span><span class="val" style="color:var(--orange-txt)">2</span><button class="lien-btn" style="color:var(--orange-txt);text-align:left" data-action="toast" data-v="' + L('Démo : rappel envoyé par SMS aux 2 comptes concernés.', 'Demo: SMS reminder sent to the 2 accounts.') + '">' + L('Envoyer un rappel', 'Send a reminder') + '</button></div>' +
-      '</div></section>');
-
-  }
-  function vueAdmEcoles() {
-    var c = compteurs(), lab = labE();
-    return menuAdm('#/admin/ecoles',
-      tete(L('Écoles à valider', 'Schools to approve'), c.nbE + L(' école(s) en attente de validation', ' school(s) waiting for approval')) +
-      '<div class="pile" style="gap:12px">' + (ecolesAValider.length === 0 ? '<p class="carte sous" style="margin:0">' + L('Aucune école.', 'No schools.') + '</p>' : '') +
-      ecolesAValider.map(function (e) {
-        return '<article class="tache ligne-flex ' + (e.st === 'ok' ? 'ok' : e.st === 'ko' ? 'ko' : '') + '"><div style="flex:1 1 280px;min-width:0"><h3 style="font-size:18px">' + esc(e.nom) + '</h3><p class="sous"><strong>' + L('N° établissement : ', 'School no.: ') + esc(e.numero || '—') + '</strong></p><p class="sous">' + esc(e.lieu) + L(' · Directeur : ', ' · Director: ') + esc(e.directeur) + ' · ' + esc(e.tel) + '</p><p class="sous">' + L('Payé ', 'Paid ') + fcfa(PRIX_ECO) + L(' par ', ' with ') + esc(e.moyen) + L(' · réf. ', ' · ref. ') + esc(e.ref) + '</p></div>' +
-          badge(e.st, lab) + (e.st === 'attente' ? '<div class="ligne-flex" style="gap:10px"><button class="btn danger" data-action="ecole-st" data-id="' + e.id + '" data-v="ko">' + L('Refuser', 'Reject') + '</button><button class="btn" data-action="ecole-st" data-id="' + e.id + '" data-v="ok">' + L('Valider l’école', 'Approve school') + '</button></div>' : '') + '</article>';
-      }).join('') + '</div>');
-  }
   function vueAdmDiplomes() {
     var c = compteurs(), lab = labD();
-    return menuAdm('#/admin/diplomes',
+    return menuAdm('#/admin/verifications',
       tete(L('Diplômes à vérifier', 'Diplomas to check'), c.nbD + L(' diplôme(s) en attente de vérification', ' diploma(s) waiting for a check')) +
       '<div class="pile" style="gap:12px">' +
       diplomesAVerifier.map(function (d) {
@@ -1249,26 +1558,8 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
           badge(d.st, lab) + (d.st === 'attente' ? '<div class="ligne-flex" style="gap:10px"><button class="btn danger" data-action="dip-st" data-id="' + d.id + '" data-v="ko">' + L('Rejeter', 'Reject') + '</button><button class="btn" data-action="dip-st" data-id="' + d.id + '" data-v="ok">' + L('Diplôme vérifié', 'Diploma verified') + '</button></div>' : '') + '</article>';
       }).join('') + '</div>');
   }
-  function vueAdmPaiements() {
-    var c = compteurs(), lab = labP();
-    var somme = function (f) { return c.payes.filter(f).reduce(function (a, p) { return a + p.m; }, 0); };
-    var parts = [[L('Abonnements écoles', 'School subscriptions'), somme(function (p) { return p.type === 'École'; }), '#3E7FB8'], [L('Abonnements enseignants', 'Teacher subscriptions'), somme(function (p) { return p.type === 'Enseignant'; }), '#13A58B'], ['Orange Money', somme(function (p) { return p.moyen === 'Orange Money'; }), '#13A58B'], ['Wave', somme(function (p) { return p.moyen === 'Wave'; }), '#7FA3C4']];
-    return menuAdm('#/admin/paiements',
-      tete(L('Paiements', 'Payments'), L('Encaissé : ', 'Collected: ') + fcfa(c.total) + ' · ' + c.payes.length + L(' paiements confirmés', ' confirmed payments')) +
-      (c.probs.length ? '<section class="carte pile" style="gap:12px"><h2 style="font-size:20px">' + L('À surveiller', 'To watch') + ' (' + c.probs.length + ')</h2>' +
-        c.probs.map(function (p) {
-          return '<article class="tache ligne-flex" style="background:var(--tache-att)"><div style="flex:1 1 280px;min-width:0"><h3 style="font-size:18px">' + esc(p.compte) + ' · ' + fcfa(p.m) + '</h3><p class="sous">' + esc(p.date) + ' · ' + esc(p.moyen) + L(' · réf. ', ' · ref. ') + esc(p.ref) + '</p><p style="margin:4px 0 0;color:var(--orange-txt)">' +
-            (p.st === 'attente' ? L('Pas encore confirmé par le service de paiement. Vérifier dans 24 h.', 'Not yet confirmed by the payment service. Check again in 24 h.') : L('Paiement refusé. Le compte reste inactif ; l’utilisateur peut réessayer.', 'Payment declined. The account stays inactive; the user can try again.')) + '</p></div>' + badge(p.st, lab) + '</article>';
-        }).join('') + '</section>' : '') +
-      '<section class="carte pile" style="gap:16px"><h2 style="font-size:20px">' + L('Tous les paiements', 'All payments') + '</h2><div class="tableau-boite"><table><thead><tr><th>Date</th><th>' + L('Qui', 'Who') + '</th><th>' + L('Moyen', 'Method') + '</th><th class="droite">' + L('Montant', 'Amount') + '</th><th>' + L('Statut', 'Status') + '</th></tr></thead><tbody>' +
-      paiements.map(function (p) { return '<tr><td style="white-space:nowrap">' + esc(p.date) + '</td><td><strong>' + esc(p.compte) + '</strong><br><span class="sous" style="font-size:14px">' + typeTxt(p.type) + L(' · réf. ', ' · ref. ') + esc(p.ref) + '</span></td><td>' + esc(p.moyen) + '</td><td class="droite" style="font-weight:700;white-space:nowrap">' + fcfa(p.m) + '</td><td>' + badge(p.st, lab) + '</td></tr>'; }).join('') +
-      '</tbody></table></div></section>' +
-      '<section class="carte pile" style="gap:18px"><h2 style="font-size:20px">' + L('Répartition des encaissements', 'Breakdown of payments') + '</h2>' +
-      parts.map(function (r) { var pc = c.total ? Math.round(r[1] * 100 / c.total) : 0; return '<div class="pile" style="gap:8px"><div class="ligne-flex entre" style="font-size:15px"><span style="font-weight:600">' + r[0] + '</span><span style="font-weight:700">' + fcfa(r[1]) + ' · ' + pc + ' %</span></div><div class="barre"><div style="width:' + pc + '%;background:' + r[2] + '"></div></div></div>'; }).join('') +
-      '<p class="sous" style="font-size:14px">' + L('Calculé sur les paiements confirmés.', 'Based on confirmed payments.') + '</p></section>');
-  }
   function enc(x) { return encodeURIComponent(x); }
-  function hEns(v, m) { return '#/admin/enseignants' + (v ? '/v/' + enc(v) + (m ? '/m/' + enc(m) : '') : ''); }
+  function hEns(v, m) { return v ? '#/admin/enseignants/v/' + enc(v) + (m ? '/m/' + enc(m) : '') : '#/admin/enseignants/parcours'; }
   function listeAdmEns() {
     var C = S.admCtx, mot = S.admMot.trim().toLowerCase();
     var cherche = function (p) { return (p.nom + ' ' + p.prenoms + ' ' + p.matricule + ' ' + p.v + ' ' + p.c + ' ' + mats(p.matieres, ' ') + ' ' + p.matieres.join(' ')).toLowerCase().indexOf(mot) !== -1; };
@@ -1316,7 +1607,7 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
     var sous = !ville ? L('Choisissez une ville.', 'Choose a city.') : !matiere ? L('Choisissez une matière.', 'Choose a subject.') : L('Touchez un nom pour ouvrir son profil.', 'Tap a name to open the profile.');
     var ph = matiere ? L('Chercher un nom dans cette matière', 'Search a name in this subject') : ville ? L('Chercher un nom dans cette ville', 'Search a name in this city') : L('Chercher un nom, un matricule…', 'Search a name, reg. number…');
     return menuAdm('#/admin/enseignants',
-      fil + tete(esc(titre), sous) +
+      fil + tete(esc(titre), sous, '<a class="btn sec" href="#/admin/enseignants">' + L('Liste complète avec filtres', 'Full list with filters') + '</a>') +
       '<form class="carte" data-form="adm-ens" role="search" style="padding:20px" onsubmit="return false"><div class="champ"><label for="a-mot">' + L('Barre de recherche', 'Search bar') + '</label><input id="a-mot" name="amot" type="search" value="' + esc(S.admMot) + '" placeholder="' + esc(ph) + '"></div></form>' +
       '<div id="adm-liste" class="pile" style="gap:14px">' + listeAdmEns() + '</div>');
   }
@@ -1336,7 +1627,10 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       '<section class="carte pile" style="gap:14px"><h2>' + L('Parcours professionnel', 'Professional background') + '</h2><dl class="liste-dl"><div><dt>' + L('Expérience', 'Experience') + '</dt><dd>' + p.exp + L(' ans', ' yrs') + '</dd></div><div><dt>' + L('Diplôme le plus élevé', 'Highest diploma') + '</dt><dd>' + esc(dip(p.diplome)) + '</dd></div><div><dt>' + L('Spécialité', 'Specialisation') + '</dt><dd>' + esc(p.specialite || '—') + '</dd></div></dl>' +
       '<h3 style="font-size:15px">' + L('Diplômes', 'Diplomas') + '</h3><ul style="margin:0;padding:0;list-style:none" class="pile">' +
       p.diplomes.map(function (x) { return '<li style="padding:10px 14px;border:1px solid var(--ligne);border-radius:10px"><strong>' + esc(dip(x[0])) + '</strong> · ' + esc(x[1]) + '</li>'; }).join('') + '</ul>' +
-      (d && d.st === 'attente' ? '<div class="ligne-flex" style="gap:10px"><button class="btn danger" data-action="dip-st" data-id="' + d.id + '" data-v="ko">' + L('Rejeter', 'Reject') + '</button><button class="btn" data-action="dip-st" data-id="' + d.id + '" data-v="ok">' + L('Diplôme vérifié', 'Diploma verified') + '</button></div>' : '') + '</section></div>');
+      (d && d.st === 'attente' ? '<div class="ligne-flex" style="gap:10px"><button class="btn danger" data-action="dip-st" data-id="' + d.id + '" data-v="ko">' + L('Rejeter', 'Reject') + '</button><button class="btn" data-action="dip-st" data-id="' + d.id + '" data-v="ok">' + L('Diplôme vérifié', 'Diploma verified') + '</button></div>' : '') + '</section></div>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Statut du compte', 'Account status') + '</h2><div class="ligne-flex entre" style="gap:16px">' + badgeSt(statutEns(p), labEns()) + actionsEns(p).replace('<a class="btn sec petit" href="#/admin/enseignant/' + esc(p.id) + '">' + L('Profil', 'Profile') + '</a>', '') + '</div>' +
+      '<dl class="liste-dl"><div><dt>' + L('Téléphone', 'Phone') + '</dt><dd>' + esc(telDe(p.id) || '—') + '</dd></div><div><dt>' + L('Région', 'Region') + '</dt><dd>' + esc(region(p.v)) + '</dd></div><div><dt>' + L('Date d’inscription', 'Sign-up date') + '</dt><dd>' + esc(dtxt(dateInscr(p.id))) + '</dd></div></dl></section>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Historique d’activité', 'Activity history') + '</h2>' + histo(p.id) + '</section>');
   }
 
   /* ---------- Caisse : transactions sur une période ---------- */
@@ -1370,9 +1664,9 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
   }
   function vueAdmCaisse() {
     var C = S.caisse;
-    return menuAdm('#/admin/caisse',
+    return menuAdm('#/admin/finances',
       tete(L('Caisse', 'Cash desk'), L('Choisissez une période pour voir toutes les transactions et vos totaux.', 'Pick a period to see all transactions and your totals.'),
-        '<button class="btn sec" data-action="caisse-csv">' + L('Exporter en CSV', 'Export to CSV') + '</button>') +
+        '<button class="btn sec" data-action="caisse-csv">' + L('Exporter en CSV', 'Export to CSV') + '</button>') + onglets2('c') +
       '<form class="carte pile" style="gap:14px" data-form="caisse"><h2>' + L('Période', 'Period') + '</h2><div class="champs">' +
       '<div class="champ"><label for="c-du">' + L('Du', 'From') + '</label><input id="c-du" name="du" type="date" value="' + esc(C.du) + '"></div>' +
       '<div class="champ"><label for="c-au">' + L('Au', 'To') + '</label><input id="c-au" name="au" type="date" value="' + esc(C.au) + '"></div>' +
@@ -1384,7 +1678,7 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
   function vueAdmVilles() {
     var ajout = lireParams().villes;
     return menuAdm('#/admin/villes',
-      tete(L('Villes', 'Cities'), L('Les villes proposées dans les inscriptions, les profils et la recherche des écoles.', 'Cities offered in sign-up, profiles and the school search.')) +
+      tete(L('Villes', 'Cities'), L('Les villes proposées dans les inscriptions, les profils et la recherche des écoles.', 'Cities offered in sign-up, profiles and the school search.')) + ongletsVM('v') +
       '<form class="carte pile" style="gap:16px" data-form="ville"><h2>' + L('Ajouter une ville', 'Add a city') + '</h2>' +
       '<div class="ligne-flex" style="align-items:flex-end;gap:12px"><div class="champ" style="flex:1 1 240px"><label for="v-nom">' + L('Nom de la ville', 'City name') + '</label><input id="v-nom" name="ville" placeholder="' + L('Ex. Abengourou', 'e.g. Abengourou') + '" required maxlength="40"></div>' +
       '<button class="btn" type="submit">' + L('Ajouter', 'Add') + '</button></div></form>' +
@@ -1396,8 +1690,8 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
   }
   function vueAdmMatieres() {
     var ajout = lireParams().matieres.map(function (m) { return m.fr; });
-    return menuAdm('#/admin/matieres',
-      tete(L('Matières', 'Subjects'), L('Les matières proposées aux enseignants, aux écoles et dans la recherche.', 'Subjects offered to teachers, schools and in the search.')) +
+    return menuAdm('#/admin/villes',
+      tete(L('Matières', 'Subjects'), L('Les matières proposées aux enseignants, aux écoles et dans la recherche.', 'Subjects offered to teachers, schools and in the search.')) + ongletsVM('m') +
       '<form class="carte pile" style="gap:16px" data-form="matiere"><h2>' + L('Ajouter une matière', 'Add a subject') + '</h2><div class="champs">' +
       '<div class="champ"><label for="m-fr">' + L('Nom en français', 'Name in French') + '</label><input id="m-fr" name="fr" placeholder="' + L('Ex. Comptabilité', 'e.g. Comptabilité') + '" required maxlength="40"></div>' +
       '<div class="champ"><label for="m-en">' + L('Nom en anglais (facultatif)', 'Name in English (optional)') + '</label><input id="m-en" name="en" placeholder="' + L('Ex. Accounting', 'e.g. Accounting') + '" maxlength="40"></div></div>' +
@@ -1409,16 +1703,664 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       }).join('') + '</tbody></table></div></section>');
   }
 
+  /* =====================================================================
+     Pilotage administrateur : toutes les valeurs sont calculées à partir
+     des données présentes dans l'application (profils, écoles, paiements,
+     candidatures, comptes créés). Rien n'est inventé.
+     ===================================================================== */
+  var ETATS = lireJSON('ep_adm_etats_v1', {});
+  ['ens', 'eco', 'ver', 'esc'].forEach(function (k) { if (!ETATS[k]) ETATS[k] = {}; });
+  function sauverEtats() { ecrireJSON('ep_adm_etats_v1', ETATS); }
+  function appliquerVerif(id, v) {
+    var p = profils.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    var d = diplomesAVerifier.filter(function (x) { return x.id === id; })[0];
+    if (!d) { d = { id: id, ini: initiales(p), nom: p.prenoms + ' ' + p.nom, diplome: p.diplome, matiere: p.matieres[0] || '', matricule: p.matricule || '', st: v }; diplomesAVerifier.push(d); }
+    d.st = v; p.verifie = v === 'ok';
+  }
+  function appliquerEtats() {
+    Object.keys(ETATS.ver).forEach(function (id) { appliquerVerif(id, ETATS.ver[id]); });
+    Object.keys(ETATS.esc).forEach(function (id) { ecolesAValider.forEach(function (e) { if (e.id === id) e.st = ETATS.esc[id]; }); });
+    profils.forEach(function (p) { p.suspendu = !!ETATS.ens[p.id]; });
+    ecolesAValider.forEach(function (e) { e.suspendu = !!ETATS.eco[e.id]; });
+  }
+
+  /* ---------- Journal d'activité ---------- */
+  var JOURNAL_CLE = 'ep_journal_v1';
+  function journal(type, txt, cible) {
+    var l = lireJSON(JOURNAL_CLE, []) || [];
+    l.unshift({ t: new Date().toISOString(), par: S.role === 'admin' ? 'admin' : (S.user || '—'), type: type, txt: txt, cible: cible || '' });
+    ecrireJSON(JOURNAL_CLE, l.slice(0, 500));
+  }
+  function typesJournal() {
+    return { connexion: L('Connexion', 'Sign-in'), ens_ok: L('Validation d’un enseignant', 'Teacher approved'), ens_ko: L('Refus d’un enseignant', 'Teacher rejected'), eco_ok: L('Validation d’une école', 'School approved'),
+      eco_ko: L('Refus d’une école', 'School rejected'), susp: L('Suspension d’un compte', 'Account suspended'), react: L('Réactivation d’un compte', 'Account reactivated'), profil: L('Modification d’un profil', 'Profile edited'),
+      parametre: L('Modification des paramètres', 'Settings changed'), finance: L('Opération financière', 'Financial operation'), export: L('Exportation de données', 'Data export') };
+  }
+  function nomCible(id) {
+    var p = profils.filter(function (x) { return x.id === id; })[0]; if (p) return p.prenoms + ' ' + p.nom;
+    var e = ecolesAValider.filter(function (x) { return x.id === id; })[0]; return e ? e.nom : id;
+  }
+  function majDiplome(id, v) {
+    appliquerVerif(id, v); ETATS.ver[id] = v; sauverEtats();
+    if (id.indexOf('u_') === 0) majCompte(id.slice(2), function (c) { c.dipSt = v; if (c.ens) c.ens.verifie = v === 'ok'; });
+    journal(v === 'ok' ? 'ens_ok' : 'ens_ko', (v === 'ok' ? L('Enseignant validé : ', 'Teacher approved: ') : L('Enseignant refusé : ', 'Teacher rejected: ')) + nomCible(id), id);
+  }
+  function majEcole(id, v) {
+    ecolesAValider.forEach(function (e) { if (e.id === id) e.st = v; });
+    ETATS.esc[id] = v; sauverEtats();
+    if (id.indexOf('u_') === 0) majCompte(id.slice(2), function (c) { if (c.ecole) c.ecole.st = v; });
+    journal(v === 'ok' ? 'eco_ok' : 'eco_ko', (v === 'ok' ? L('École validée : ', 'School approved: ') : L('École refusée : ', 'School rejected: ')) + nomCible(id), id);
+  }
+  function suspendre(t, id, on) {
+    if (on) ETATS[t][id] = 1; else delete ETATS[t][id];
+    sauverEtats(); appliquerEtats();
+    journal(on ? 'susp' : 'react', (on ? L('Compte suspendu : ', 'Account suspended: ') : L('Compte réactivé : ', 'Account reactivated: ')) + nomCible(id), id);
+  }
+
+  /* ---------- Statuts ---------- */
+  function statutEns(p) {
+    if (p.suspendu) return 'suspendu';
+    var d = diplomesAVerifier.filter(function (x) { return x.id === p.id; })[0];
+    if (d && d.st === 'ko') return 'refuse';
+    return p.verifie ? 'actif' : 'attente';
+  }
+  function labEns() { return { actif: L('Actif', 'Active'), attente: L('En attente', 'Pending'), refuse: L('Refusé', 'Rejected'), suspendu: L('Suspendu', 'Suspended') }; }
+  function statutEco(e) { return e.suspendu ? 'suspendu' : e.st; }
+  function labEco() { return { ok: L('Validée', 'Approved'), attente: L('En attente', 'Pending'), ko: L('Refusée', 'Rejected'), suspendu: L('Suspendue', 'Suspended') }; }
+  function badgeSt(st, lab) {
+    var cls = (st === 'actif' || st === 'ok') ? 'b-ok' : (st === 'attente') ? 'b-att' : 'b-ko';
+    return '<span class="badge ' + cls + '">' + esc(lab[st]) + '</span>';
+  }
+
+  /* ---------- Géographie (découpage administratif de la Côte d'Ivoire) ---------- */
+  var REGIONS = { 'Abidjan': 'District d’Abidjan', 'Aboisso': 'Sud-Comoé', 'Abengourou': 'Indénié-Djuablin', 'Adzopé': 'La Mé', 'Agboville': 'Agnéby-Tiassa', 'Bangolo': 'Guémon', 'Biankouma': 'Tonkpi', 'Bondoukou': 'Gontougo', 'Bouaflé': 'Marahoué', 'Bouaké': 'Gbêkê', 'Boundiali': 'Bagoué', 'Dabou': 'Grands-Ponts', 'Daloa': 'Haut-Sassandra', 'Danané': 'Tonkpi', 'Daoukro': 'Iffou', 'Dimbokro': 'N’Zi', 'Divo': 'Lôh-Djiboua', 'Duékoué': 'Guémon', 'Ferkessédougou': 'Tchologo', 'Gagnoa': 'Gôh', 'Grand-Bassam': 'Sud-Comoé', 'Guiglo': 'Cavally', 'Issia': 'Haut-Sassandra', 'Katiola': 'Hambol', 'Korhogo': 'Poro', 'Lakota': 'Lôh-Djiboua', 'Man': 'Tonkpi', 'Mankono': 'Béré', 'Odienné': 'Kabadougou', 'Oumé': 'Gôh', 'San-Pédro': 'San-Pédro', 'Sassandra': 'Gbôklé', 'Séguéla': 'Worodougou', 'Sinfra': 'Marahoué', 'Soubré': 'Nawa', 'Tabou': 'San-Pédro', 'Tanda': 'Gontougo', 'Tiassalé': 'Agnéby-Tiassa', 'Toumodi': 'Bélier', 'Touba': 'Bafing', 'Vavoua': 'Haut-Sassandra', 'Yamoussoukro': 'District de Yamoussoukro', 'Zuénoula': 'Marahoué' };
+  function region(v) { return REGIONS[v] || L('Non renseignée', 'Not specified'); }
+  function villeDe(l) { return String(l || '').split(',')[0].trim(); }
+
+  /* ---------- Dates ---------- */
+  var MOIS = { fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+  function dtxt(d) { return d ? date(d) : '—'; }
+  function dhtxt(d) { return date(d) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function dateInscr(id) { if (String(id).indexOf('u_') !== 0) return null; var c = trouverCompte(id.slice(2)); return c && c.cree ? new Date(c.cree) : null; }
+  function telDe(id) { if (String(id).indexOf('u_') !== 0) return ''; var c = trouverCompte(id.slice(2)); return c && c.tel ? c.tel : ''; }
+  function bornes(P) {
+    var n = new Date(), j = new Date(n.getFullYear(), n.getMonth(), n.getDate()), du = null, au = new Date(j.getFullYear(), j.getMonth(), j.getDate(), 23, 59, 59);
+    if (P.p === 'jour') du = j;
+    else if (P.p === 'semaine') { du = new Date(j); du.setDate(j.getDate() - ((j.getDay() + 6) % 7)); }
+    else if (P.p === 'mois') du = new Date(j.getFullYear(), j.getMonth(), 1);
+    else if (P.p === 'annee') du = new Date(j.getFullYear(), 0, 1);
+    else if (P.p === 'perso') { du = P.du ? new Date(P.du + 'T00:00:00') : null; au = P.au ? new Date(P.au + 'T23:59:59') : null; }
+    else au = null;
+    return [du, au];
+  }
+  function dansPer(d, P) { if (!d) return false; var b = bornes(P); return (!b[0] || d >= b[0]) && (!b[1] || d <= b[1]); }
+
+  /* ---------- Données dérivées ---------- */
+  function txOk() { return paiements.filter(function (p) { return p.st === 'ok'; }); }
+  function somme(l) { return l.reduce(function (a, p) { return a + p.m; }, 0); }
+  function datePaiement(p) { return parseFr(p.date); }
+  function inscriptionsDatees() {
+    return lireComptes().filter(function (c) { return c.cree && !isNaN(new Date(c.cree)); }).map(function (c) {
+      return { d: new Date(c.cree), role: c.role, ville: c.ens ? c.ens.v : (c.ecole ? c.ecole.ville : '') };
+    });
+  }
+  function candidatures() {
+    var out = [];
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf('ep_int_') !== 0) return;
+        var u = k.slice(7), m = lireJSON(k, {}) || {};
+        Object.keys(m).forEach(function (oid) {
+          if (!m[oid]) return;
+          var o = offres.filter(function (x) { return x.id === oid; })[0]; if (!o) return;
+          var p = profils.filter(function (x) { return x.id === 'u_' + u; })[0];
+          out.push({ user: u, ensId: 'u_' + u, nom: p ? p.prenoms + ' ' + p.nom : u, offre: o, date: typeof m[oid] === 'number' ? new Date(m[oid]) : null });
+        });
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compteurs() {
+    return {
+      nbE: ecolesAValider.filter(function (e) { return e.st === 'attente'; }).length,
+      nbD: diplomesAVerifier.filter(function (e) { return e.st === 'attente'; }).length,
+      probs: paiements.filter(function (p) { return p.st !== 'ok'; }),
+      payes: txOk(), total: somme(txOk())
+    };
+  }
+  function stats() {
+    var ens = { total: profils.length, actif: 0, attente: 0, refuse: 0, suspendu: 0 }, eco = { total: ecolesAValider.length, ok: 0, attente: 0, ko: 0, suspendu: 0 };
+    profils.forEach(function (p) { ens[statutEns(p)]++; });
+    ecolesAValider.forEach(function (e) { eco[statutEco(e)]++; });
+    var ins = inscriptionsDatees(), n = function (P) { return ins.filter(function (x) { return dansPer(x.d, P); }).length; };
+    return { ens: ens, eco: eco, cand: candidatures(), insc: { jour: n({ p: 'jour' }), semaine: n({ p: 'semaine' }), mois: n({ p: 'mois' }) } };
+  }
+  function synthFin() {
+    var ok = txOk(), per = function (p) { return somme(ok.filter(function (x) { return dansPer(datePaiement(x), { p: p }); })); };
+    var att = paiements.filter(function (p) { return p.st === 'attente'; }), ko = paiements.filter(function (p) { return p.st === 'ko'; });
+    return { total: somme(ok), jour: per('jour'), semaine: per('semaine'), mois: per('mois'), annee: per('annee'), nb: paiements.length, okN: ok.length, attN: att.length, attM: somme(att), koN: ko.length, koM: somme(ko), rembN: 0, rembM: 0 };
+  }
+
+  /* ---------- Filtres, pagination, exports ---------- */
+  S.flt = { ens: { mot: '', ville: '', matiere: '', diplome: '', statut: '', du: '', au: '' }, eco: { mot: '', statut: '' }, tx: { mot: '', statut: '', moyen: '', type: '', du: '', au: '' }, cand: { mot: '', ecole: '', matiere: '' }, jr: { type: '', du: '', au: '' } };
+  S.pg = {}; S.per = { fin: { p: 'mois', du: '', au: '' }, sta: { p: 'annee', du: '', au: '' } }; S.qOk = null; S.rq = '';
+  var TAILLE = 15;
+  function appliquerRequete(s1, q, hash) {
+    if (S.qOk === hash) return; S.qOk = hash;
+    var k = { enseignants: 'ens', ecoles: 'eco', paiements: 'tx', candidatures: 'cand', historique: 'jr' }[s1];
+    if (s1 === 'recherche') { var m = /(?:^|&)q=([^&]*)/.exec(q || ''); S.rq = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; return; }
+    if (!k) return;
+    Object.keys(S.flt[k]).forEach(function (n) { S.flt[k][n] = ''; });
+    (q || '').split('&').forEach(function (kv) { var a = kv.split('='); if (a[0] in S.flt[k]) S.flt[k][a[0]] = decodeURIComponent((a[1] || '').replace(/\+/g, ' ')); });
+    S.pg[k] = 1;
+  }
+  window.addEventListener('hashchange', function () { S.qOk = null; });
+  function pagin(k, total) {
+    var pages = Math.max(1, Math.ceil(total / TAILLE)), p = Math.min(Math.max(1, S.pg[k] || 1), pages); S.pg[k] = p;
+    if (total <= TAILLE) return '';
+    return '<div class="pagination"><span>' + L('Page ', 'Page ') + p + ' / ' + pages + ' · ' + total + L(' résultats', ' results') + '</span><span class="ligne-flex" style="gap:8px">' +
+      '<button class="btn neutre petit" data-action="pg" data-k="' + k + '" data-v="-1"' + (p <= 1 ? ' disabled' : '') + '>' + L('Précédent', 'Previous') + '</button>' +
+      '<button class="btn neutre petit" data-action="pg" data-k="' + k + '" data-v="1"' + (p >= pages ? ' disabled' : '') + '>' + L('Suivant', 'Next') + '</button></span></div>';
+  }
+  function tranche(k, l) { var p = S.pg[k] || 1; return l.slice((p - 1) * TAILLE, p * TAILLE); }
+  function boutonsExport(k, pdf) {
+    return '<div class="ligne-flex" style="gap:8px"><span class="aide" style="margin:0">' + L('Exporter :', 'Export:') + '</span>' +
+      '<button class="btn neutre petit" data-action="export" data-k="' + k + '" data-f="csv">CSV</button>' +
+      '<button class="btn neutre petit" data-action="export" data-k="' + k + '" data-f="xls">Excel</button>' +
+      '<button class="btn neutre petit" data-action="export" data-k="' + k + '" data-f="pdf">PDF</button></div>';
+  }
+  function exporter(k, f) {
+    var D = DONNEES[k](), nom = D.nom + '-enseignpro-' + isoJ(new Date());
+    var q = function (x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; };
+    var tel = function (blob, ext) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom + '.' + ext; document.body.appendChild(a); a.click(); a.remove(); };
+    if (f === 'csv') tel(new Blob(['﻿' + [D.cols.map(q).join(';')].concat(D.rows.map(function (r) { return r.map(q).join(';'); })).join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'csv');
+    else {
+      var tab = '<table border="1"><thead><tr>' + D.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + D.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      if (f === 'xls') tel(new Blob(['﻿<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>' + tab + '</body></html>'], { type: 'application/vnd.ms-excel' }), 'xls');
+      else {
+        var z = document.getElementById('zone-impression'); if (!z) { z = document.createElement('div'); z.id = 'zone-impression'; document.body.appendChild(z); }
+        z.innerHTML = '<h1>EnseignPro : ' + esc(D.titre) + '</h1><p>' + esc(dhtxt(new Date())) + ' · ' + D.rows.length + L(' ligne(s)', ' row(s)') + '</p>' + tab;
+        document.body.classList.add('impr-liste'); window.print();
+        setTimeout(function () { document.body.classList.remove('impr-liste'); z.innerHTML = ''; }, 500);
+      }
+    }
+    journal('export', L('Export ', 'Export ') + D.titre + ' (' + f.toUpperCase() + ', ' + D.rows.length + L(' lignes)', ' rows)'));
+    toast(L('Export prêt : ', 'Export ready: ') + D.rows.length + L(' ligne(s).', ' row(s).'));
+  }
+
+  /* ---------- Graphiques (SVG, sans bibliothèque) ---------- */
+  function abbr(n) { return n >= 1000000 ? (n / 1000000).toFixed(1).replace('.0', '') + ' M' : n >= 1000 ? Math.round(n / 1000) + ' k' : String(n); }
+  function pas(max) { var p = Math.pow(10, Math.floor(Math.log(max) / Math.LN10)), m = [1, 2, 2.5, 5, 10]; for (var i = 0; i < m.length; i++) if (m[i] * p >= max / 4) return m[i] * p; return p * 10; }
+  function grille(lab, val, mode, cls, fmt, Wd) {
+    var W = Wd || 640, H = 230, pl = 48, pr = 12, pt = 14, pb = 30, max = Math.max.apply(null, val.concat([1])), st = pas(max), top = Math.ceil(max / st) * st, n = lab.length;
+    var bw = (W - pl - pr) / n, ih = H - pt - pb, y = function (v) { return pt + ih - ih * v / top; }, s = '';
+    for (var g = 0; g <= top + 0.001; g += st) s += '<line class="ax" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (pl - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + abbr(g) + '</text>';
+    var saut = Math.ceil(n / (W > 600 ? 12 : 6)), pts = [];
+    lab.forEach(function (l, i) {
+      var cx = pl + bw * i + bw / 2, t = '<title>' + esc(l) + ' : ' + esc(fmt ? fmt(val[i]) : val[i]) + '</title>';
+      if (mode === 'col') { var w = Math.min(bw * 0.62, 46); s += '<rect class="col ' + cls + '" x="' + (cx - w / 2) + '" y="' + y(val[i]) + '" width="' + w + '" height="' + Math.max(0, ih * val[i] / top) + '" rx="3">' + t + '</rect>'; }
+      else { pts.push(cx + ',' + y(val[i])); }
+      if (i % saut === 0) s += '<text x="' + cx + '" y="' + (H - 9) + '" text-anchor="middle">' + esc(l) + '</text>';
+    });
+    if (mode === 'lig') {
+      s += '<polyline class="lig ' + cls + '" points="' + pts.join(' ') + '"/>';
+      lab.forEach(function (l, i) { var cx = pl + bw * i + bw / 2; s += '<circle class="pt ' + cls + '" cx="' + cx + '" cy="' + y(val[i]) + '" r="4"><title>' + esc(l) + ' : ' + esc(fmt ? fmt(val[i]) : val[i]) + '</title></circle>'; });
+    }
+    var rien = val.every(function (v) { return !v; }) ? '<text class="vide" x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle">' + L('Aucune donnée sur cette période', 'No data for this period') + '</text>' : '';
+    return '<svg class="gr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + L('Graphique', 'Chart') + '">' + s + rien + '</svg>';
+  }
+  function serie(l, P, getD, getV) {
+    var b = bornes(P), dmax = b[1] || new Date(), dmin = b[0];
+    if (!dmin) { var ds = l.map(getD).filter(Boolean); dmin = ds.length ? new Date(Math.min.apply(null, ds)) : new Date(dmax.getFullYear(), dmax.getMonth(), 1); }
+    var d0 = new Date(dmin.getFullYear(), dmin.getMonth(), dmin.getDate()), mensuel = Math.round((dmax - d0) / 86400000) + 1 > 62, bk = [], idx = {}, d, key, yy;
+    var m = MOIS[LANG];
+    if (!mensuel) { for (d = new Date(d0); d <= dmax; d.setDate(d.getDate() + 1)) { key = isoJ(d); idx[key] = bk.length; bk.push({ l: ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2), v: 0 }); } }
+    else { for (d = new Date(d0.getFullYear(), d0.getMonth(), 1); d <= dmax; d.setMonth(d.getMonth() + 1)) { key = d.getFullYear() + '-' + d.getMonth(); idx[key] = bk.length; yy = String(d.getFullYear()).slice(-2); bk.push({ l: m[d.getMonth()] + ' ' + yy, v: 0 }); } }
+    l.forEach(function (x) {
+      var dt = getD(x); if (!dt || dt < d0 || dt > dmax) return;
+      key = mensuel ? dt.getFullYear() + '-' + dt.getMonth() : isoJ(dt); if (key in idx) bk[idx[key]].v += getV(x);
+    });
+    return { lab: bk.map(function (x) { return x.l; }), val: bk.map(function (x) { return x.v; }) };
+  }
+  function an12() { var f = new Date(), d = new Date(f.getFullYear(), f.getMonth() - 11, 1); return { p: 'perso', du: isoJ(d), au: isoJ(f) }; }
+  function classement(items, cls, fmt) {
+    if (!items.length) return '<p class="sous">' + L('Aucune donnée pour le moment.', 'No data yet.') + '</p>';
+    var max = Math.max.apply(null, items.map(function (x) { return x[1]; }).concat([1]));
+    return '<div class="pile" style="gap:10px">' + items.map(function (x) {
+      return '<div class="rang"><span class="rang-l">' + (x[2] ? '<a href="' + x[2] + '">' + esc(x[0]) + '</a>' : esc(x[0])) + '</span><div class="barre"><div class="' + (cls || '') + '" style="width:' + Math.max(2, Math.round(x[1] * 100 / max)) + '%"></div></div><span class="rang-v">' + (fmt ? fmt(x[1]) : x[1]) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function compte(l, f) { var o = {}; l.forEach(function (x) { var k = f(x); if (k) o[k] = (o[k] || 0) + 1; }); return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }); }
+
+  /* ---------- Composants ---------- */
+  function kpiL(href, lbl, val, det, ton) { return '<a class="kpi lien ' + (ton || '') + '" href="' + href + '"><span class="lbl">' + lbl + '</span><span class="val">' + val + '</span>' + (det ? '<span class="det">' + det + '</span>' : '') + '</a>'; }
+  function kpiN(lbl, val, det, ton) { return '<div class="kpi ' + (ton || '') + '"><span class="lbl">' + lbl + '</span><span class="val">' + val + '</span>' + (det ? '<span class="det">' + det + '</span>' : '') + '</div>'; }
+  function bloc(titre, sous, corps, droite) {
+    return '<section class="pile" style="gap:16px"><div class="ligne-flex entre" style="align-items:flex-end"><div><h2>' + titre + '</h2>' + (sous ? '<p class="sous">' + sous + '</p>' : '') + '</div>' + (droite || '') + '</div>' + corps + '</section>';
+  }
+  function perSel(k) {
+    var P = S.per[k], o = [['jour', L('Aujourd’hui', 'Today')], ['semaine', L('Cette semaine', 'This week')], ['mois', L('Ce mois', 'This month')], ['annee', L('Cette année', 'This year')], ['tout', L('Tout', 'All time')], ['perso', L('Période personnalisée', 'Custom period')]];
+    return '<div class="ligne-flex" style="gap:14px"><div class="rapide" role="group" aria-label="' + L('Période', 'Period') + '">' + o.map(function (x) { return '<button type="button" data-action="per" data-k="' + k + '" data-v="' + x[0] + '" aria-pressed="' + (P.p === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      (P.p === 'perso' ? '<form class="ligne-flex" data-form="per" data-k="' + k + '" style="gap:10px"><label class="inline">' + L('Du', 'From') + ' <input type="date" name="du" value="' + esc(P.du) + '"></label><label class="inline">' + L('au', 'to') + ' <input type="date" name="au" value="' + esc(P.au) + '"></label></form>' : '') + '</div>';
+  }
+  function libPer(k) { var P = S.per[k], b = bornes(P); return P.p === 'tout' ? L('toute la période', 'all time') : (b[0] ? dtxt(b[0]) : '…') + ' – ' + (b[1] ? dtxt(b[1]) : '…'); }
+  function vide(txt) { return '<p class="carte" style="text-align:center;color:var(--texte-2)">' + txt + '</p>'; }
+  function histo(id) {
+    var l = (lireJSON(JOURNAL_CLE, []) || []).filter(function (x) { return x.cible === id; }), T = typesJournal();
+    return l.length ? '<ul class="histo">' + l.map(function (x) { return '<li><span class="histo-d">' + esc(dhtxt(new Date(x.t))) + '</span><span>' + esc(T[x.type] || x.type) + ' — ' + esc(x.txt) + '</span></li>'; }).join('') + '</ul>' :
+      '<p class="sous">' + L('Aucune opération enregistrée pour ce dossier.', 'No operation recorded for this record.') + '</p>';
+  }
+
+  /* ---------- Barre latérale ---------- */
+  function menuAdm(actif, contenu) {
+    var c = compteurs(), aVerif = c.nbE + c.nbD + paiements.filter(function (p) { return p.st === 'attente'; }).length;
+    return portail('admin', [
+      ['#/admin', L('Vue d’ensemble', 'Overview')],
+      ['#/admin/enseignants', L('Enseignants', 'Teachers')],
+      ['#/admin/ecoles', L('Écoles', 'Schools')],
+      ['#/admin/candidatures', L('Candidatures', 'Applications')],
+      ['#/admin/paiements', L('Paiements', 'Payments')],
+      ['#/admin/finances', L('Gestion financière', 'Finance')],
+      ['#/admin/statistiques', L('Statistiques et analyses', 'Statistics and analysis')],
+      ['#/admin/villes', L('Villes et matières', 'Cities and subjects')],
+      ['#/admin/verifications', L('Vérifications et validations', 'Checks and approvals'), aVerif],
+      ['#/admin/historique', L('Historique des activités', 'Activity log')],
+      ['#/admin/parametres', L('Paramètres', 'Settings')]
+    ], actif, contenu);
+  }
+
+  /* ================= 1. Vue d'ensemble ================= */
+  function vueAdmAccueil() {
+    var st = stats(), f = synthFin(), c = compteurs(), E = st.ens, O = st.eco, cd = st.cand;
+    var aTraiter = c.nbE + c.nbD + paiements.filter(function (p) { return p.st === 'attente'; }).length;
+    var incompl = profils.filter(function (p) { return !p.matricule || !p.naissance; }).length;
+    var admin = bloc(L('Pilotage administratif', 'Administrative overview'), L('Enseignants, écoles, candidatures, inscriptions et validations.', 'Teachers, schools, applications, sign-ups and approvals.'),
+      '<div class="groupe-kpi"><h3>' + L('Enseignants', 'Teachers') + '</h3><div class="kpis">' +
+      kpiL('#/admin/enseignants', L('Inscrits', 'Registered'), E.total, L('Voir la liste', 'See the list')) +
+      kpiL('#/admin/enseignants?statut=actif', L('Actifs', 'Active'), E.actif, L('diplôme vérifié', 'diploma verified'), 'ok') +
+      kpiL('#/admin/enseignants?statut=attente', L('En attente de validation', 'Waiting for approval'), E.attente, '', E.attente ? 'att' : '') +
+      kpiL('#/admin/enseignants?statut=bloque', L('Refusés ou suspendus', 'Rejected or suspended'), E.refuse + E.suspendu, E.refuse + ' ' + L('refusé(s)', 'rejected') + ', ' + E.suspendu + ' ' + L('suspendu(s)', 'suspended'), (E.refuse + E.suspendu) ? 'ko' : '') + '</div></div>' +
+      '<div class="groupe-kpi"><h3>' + L('Écoles', 'Schools') + '</h3><div class="kpis">' +
+      kpiL('#/admin/ecoles', L('Inscrites', 'Registered'), O.total, L('Voir la liste', 'See the list')) +
+      kpiL('#/admin/ecoles?statut=ok', L('Validées', 'Approved'), O.ok, '', 'ok') +
+      kpiL('#/admin/ecoles?statut=attente', L('En attente de validation', 'Waiting for approval'), O.attente, '', O.attente ? 'att' : '') +
+      kpiL('#/admin/ecoles?statut=bloque', L('Refusées ou suspendues', 'Rejected or suspended'), O.ko + O.suspendu, O.ko + ' ' + L('refusée(s)', 'rejected') + ', ' + O.suspendu + ' ' + L('suspendue(s)', 'suspended'), (O.ko + O.suspendu) ? 'ko' : '') + '</div></div>' +
+      '<div class="groupe-kpi"><h3>' + L('Candidatures', 'Applications') + '</h3><div class="kpis">' +
+      kpiL('#/admin/candidatures', L('Enregistrées', 'Recorded'), cd.length, L('intérêts envoyés aux écoles', 'interest sent to schools')) +
+      kpiL('#/admin/candidatures', L('En cours de traitement', 'In progress'), cd.length, '', cd.length ? 'att' : '') +
+      kpiL('#/admin/candidatures', L('Acceptées', 'Accepted'), 0, L('pas encore gérées', 'not tracked yet'), '') +
+      kpiL('#/admin/candidatures', L('Rejetées', 'Rejected'), 0, L('pas encore gérées', 'not tracked yet'), '') + '</div></div>' +
+      '<div class="groupe-kpi"><h3>' + L('Nouveaux inscrits', 'New sign-ups') + '</h3><div class="kpis">' +
+      kpiL('#/admin/statistiques', L('Aujourd’hui', 'Today'), st.insc.jour, '') +
+      kpiL('#/admin/statistiques', L('Cette semaine', 'This week'), st.insc.semaine, '') +
+      kpiL('#/admin/statistiques', L('Ce mois', 'This month'), st.insc.mois, '') + '</div>' +
+      '<p class="aide">' + L('Comptabilise les comptes créés sur ce site (enseignants et écoles) : seuls eux ont une date d’inscription. Les profils de démonstration n’en ont pas.', 'Counts accounts created on this site (teachers and schools): only these have a sign-up date. Demo profiles have none.') + '</p></div>');
+    var todo = bloc(L('Opérations à traiter', 'Needs your attention'), '',
+      '<div class="tuiles">' +
+      tuile('#/admin/ecoles?statut=attente', L('Nouvelles écoles à valider', 'New schools to approve'), c.nbE, L('école(s) en attente', 'school(s) waiting'), L('Traiter', 'Review'), c.nbE > 0) +
+      tuile('#/admin/enseignants?statut=attente', L('Nouveaux enseignants à valider', 'New teachers to approve'), E.attente, L('compte(s) en attente', 'account(s) waiting'), L('Traiter', 'Review'), E.attente > 0) +
+      tuile('#/admin/diplomes', L('Diplômes à vérifier', 'Diplomas to check'), c.nbD, L('diplôme(s) en attente', 'diploma(s) waiting'), L('Traiter', 'Review'), c.nbD > 0) +
+      tuile('#/admin/paiements?statut=attente', L('Paiements à contrôler', 'Payments to check'), f.attN, L('en attente de confirmation', 'waiting for confirmation'), L('Contrôler', 'Check'), f.attN > 0) +
+      tuile('#/admin/verifications', L('Dossiers incomplets', 'Incomplete records'), incompl, L('matricule ou date de naissance manquant', 'missing registration number or birth date'), L('Voir', 'See'), incompl > 0) +
+      tuile('#/admin/verifications', L('Réclamations', 'Complaints'), 0, L('aucune fonction de réclamation dans l’application', 'no complaint feature in the app yet'), L('Voir', 'See')) + '</div>');
+    var m12 = serie(txOk(), an12(), function (p) { return datePaiement(p); }, function (p) { return p.m; });
+    var fin = bloc(L('Pilotage financier', 'Financial overview'), L('Argent réellement encaissé, séparé des paiements en attente, échoués et remboursés.', 'Money actually collected, kept apart from pending, failed and refunded payments.'),
+      '<div class="kpis">' +
+      kpiL('#/admin/finances', L('Total encaissé', 'Total collected'), fcfa(f.total), f.okN + L(' paiement(s) réussi(s)', ' successful payment(s)'), 'ok') +
+      kpiL('#/admin/finances', L('Revenus du mois', 'This month'), fcfa(f.mois), '', 'ok') +
+      kpiL('#/admin/finances', L('Revenus du jour', 'Today'), fcfa(f.jour), '', 'ok') +
+      kpiL('#/admin/paiements?statut=attente', L('En attente', 'Pending'), fcfa(f.attM), f.attN + L(' paiement(s), non comptés', ' payment(s), not counted'), f.attN ? 'att' : '') +
+      kpiL('#/admin/paiements?statut=ko', L('Échoués', 'Failed'), f.koN, fcfa(f.koM) + L(' non encaissés', ' not collected'), f.koN ? 'ko' : '') +
+      kpiL('#/admin/finances', L('Remboursements', 'Refunds'), fcfa(f.rembM), L('paiements non remboursables', 'payments are non-refundable')) + '</div>' +
+      '<div class="carte"><h3>' + L('Revenus encaissés par mois', 'Collected revenue by month') + '</h3>' + grille(m12.lab, m12.val, 'col', 'v', fcfa) + '</div>',
+      '<a class="btn sec" href="#/admin/finances">' + L('Ouvrir la gestion financière', 'Open finance') + '</a>');
+    return menuAdm('#/admin',
+      tete(L('Vue d’ensemble', 'Overview'), date(new Date()) + L(' · données de démonstration', ' · demo data'),
+        '<span class="badge ' + (aTraiter ? 'b-att' : 'b-ok') + '" style="font-size:14px;padding:8px 14px">' + (aTraiter ? aTraiter + L(' action(s) à faire', ' action(s) to do') : L('Aucune action en attente', 'Nothing waiting')) + '</span>') +
+      todo + admin + '<hr class="sep">' + fin);
+  }
+
+  /* ================= 2. Enseignants ================= */
+  function listeEns() {
+    var F = S.flt.ens, mot = F.mot.trim().toLowerCase();
+    return profils.filter(function (p) {
+      var st = statutEns(p);
+      if (mot && (p.nom + ' ' + p.prenoms + ' ' + p.matricule + ' ' + telDe(p.id) + ' ' + p.v + ' ' + p.specialite).toLowerCase().indexOf(mot) === -1) return false;
+      if (F.ville && p.v !== F.ville) return false;
+      if (F.matiere && p.matieres.indexOf(F.matiere) === -1) return false;
+      if (F.diplome && p.diplome !== F.diplome) return false;
+      if (F.statut === 'bloque' ? (st !== 'refuse' && st !== 'suspendu') : (F.statut && st !== F.statut)) return false;
+      if (F.du || F.au) { var d = dateInscr(p.id); if (!d || (F.du && d < new Date(F.du + 'T00:00:00')) || (F.au && d > new Date(F.au + 'T23:59:59'))) return false; }
+      return true;
+    }).sort(function (a, b) { return (a.nom + a.prenoms).localeCompare(b.nom + b.prenoms, 'fr'); });
+  }
+  function actionsEns(p) {
+    var st = statutEns(p);
+    return '<div class="ligne-flex" style="gap:6px"><a class="btn sec petit" href="#/admin/enseignant/' + esc(p.id) + '">' + L('Profil', 'Profile') + '</a>' +
+      (st === 'attente' || st === 'refuse' ? '<button class="btn petit" data-action="ens-st" data-id="' + esc(p.id) + '" data-v="ok">' + L('Valider', 'Approve') + '</button>' : '') +
+      (st === 'suspendu' ? '<button class="btn neutre petit" data-action="susp" data-t="ens" data-id="' + esc(p.id) + '" data-v="0">' + L('Réactiver', 'Reactivate') + '</button>' : '<button class="btn danger petit" data-action="susp" data-t="ens" data-id="' + esc(p.id) + '" data-v="1">' + L('Suspendre', 'Suspend') + '</button>') + '</div>';
+  }
+  function resEns() {
+    var l = listeEns(), lab = labEns();
+    if (!l.length) return vide(L('Aucun enseignant ne correspond à ces filtres.', 'No teacher matches these filters.'));
+    return '<p class="sous" style="margin:0" aria-live="polite">' + l.length + L(' enseignant(s)', ' teacher(s)') + '</p><div class="tableau-boite"><table style="min-width:900px"><thead><tr><th>' + L('Enseignant · contact', 'Teacher · contact') + '</th><th>' + L('Ville · région', 'City · region') + '</th><th>' + L('Matière', 'Subject') + '</th><th>' + L('Diplôme · expérience', 'Diploma · experience') + '</th><th>' + L('Statut', 'Status') + '</th><th>' + L('Actions', 'Actions') + '</th></tr></thead><tbody>' +
+      tranche('ens', l).map(function (p) {
+        return '<tr><td><div class="ligne-flex" style="gap:10px;flex-wrap:nowrap">' + avatar(p, 'width:36px;height:36px;font-size:13px') + '<div><a href="#/admin/enseignant/' + esc(p.id) + '" style="font-weight:600;text-decoration:none">' + esc(p.nom + ' ' + p.prenoms) + '</a><div class="aide">' + esc(p.matricule || '—') + (telDe(p.id) ? ' · ' + esc(telDe(p.id)) : '') + '</div>' + (dateInscr(p.id) ? '<div class="aide">' + L('Inscrit le ', 'Signed up ') + esc(dtxt(dateInscr(p.id))) + '</div>' : '') + '</div></div></td>' +
+          '<td>' + esc(lieu(p)) + '<div class="aide">' + esc(region(p.v)) + '</div></td><td>' + esc(mats(p.matieres)) + '</td><td>' + esc(dip(p.diplome)) + '<div class="aide">' + p.exp + L(' ans', ' yrs') + '</div></td>' +
+          '<td>' + badgeSt(statutEns(p), lab) + '</td><td class="actions">' + actionsEns(p) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' + pagin('ens', l.length);
+  }
+  function vueAdmListeEns() {
+    var F = S.flt.ens;
+    return menuAdm('#/admin/enseignants',
+      tete(L('Enseignants', 'Teachers'), L('Tous les enseignants inscrits, avec leurs statuts et leurs actions.', 'All registered teachers, with their status and actions.'), '<a class="btn sec" href="#/admin/enseignants/parcours">' + L('Parcourir par ville et matière', 'Browse by city and subject') + '</a>') +
+      '<form class="carte filtres" data-form="flt" data-k="ens" role="search">' +
+      '<div class="champ"><label for="fe-mot">' + L('Nom, matricule, téléphone', 'Name, reg. no., phone') + '</label><input id="fe-mot" name="mot" type="search" value="' + esc(F.mot) + '"></div>' +
+      '<div class="champ"><label for="fe-ville">' + L('Ville', 'City') + '</label><select id="fe-ville" name="ville">' + optT(VILLES, F.ville, L('Toutes', 'All')) + '</select></div>' +
+      '<div class="champ"><label for="fe-mat">' + L('Matière', 'Subject') + '</label><select id="fe-mat" name="matiere">' + optT(MATIERES, F.matiere, L('Toutes', 'All'), mat) + '</select></div>' +
+      '<div class="champ"><label for="fe-dip">' + L('Diplôme', 'Diploma') + '</label><select id="fe-dip" name="diplome">' + optT(DIPLOMES, F.diplome, L('Tous', 'All'), dip) + '</select></div>' +
+      '<div class="champ"><label for="fe-st">' + L('Statut', 'Status') + '</label><select id="fe-st" name="statut"><option value="">' + L('Tous', 'All') + '</option>' + [['actif', L('Actif', 'Active')], ['attente', L('En attente', 'Pending')], ['refuse', L('Refusé', 'Rejected')], ['suspendu', L('Suspendu', 'Suspended')], ['bloque', L('Refusé ou suspendu', 'Rejected or suspended')]].map(function (o) { return '<option value="' + o[0] + '"' + (F.statut === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="champ"><label for="fe-du">' + L('Inscrit du', 'Signed up from') + '</label><input id="fe-du" name="du" type="date" value="' + esc(F.du) + '"></div>' +
+      '<div class="champ"><label for="fe-au">' + L('au', 'to') + '</label><input id="fe-au" name="au" type="date" value="' + esc(F.au) + '"></div></form>' +
+      '<div class="ligne-flex entre">' + boutonsExport('ens') + '<p class="aide" style="margin:0">' + L('L’e-mail n’est pas demandé à l’inscription ; la date d’inscription n’existe que pour les comptes créés sur ce site.', 'E-mail is not collected at sign-up; the sign-up date exists only for accounts created on this site.') + '</p></div>' +
+      '<div id="res-ens" class="pile" style="gap:14px">' + resEns() + '</div>');
+  }
+
+  /* ================= 3. Écoles ================= */
+  function listeEco() {
+    var F = S.flt.eco, mot = F.mot.trim().toLowerCase();
+    return ecolesAValider.filter(function (e) {
+      var st = statutEco(e);
+      if (mot && (e.nom + ' ' + e.numero + ' ' + e.directeur + ' ' + e.lieu + ' ' + e.tel).toLowerCase().indexOf(mot) === -1) return false;
+      if (F.statut === 'bloque') return st === 'ko' || st === 'suspendu';
+      return !F.statut || st === F.statut;
+    });
+  }
+  function offresDe(e) { return offres.filter(function (o) { return o.ecole === e.nom; }); }
+  function candsDe(e) { return candidatures().filter(function (c) { return c.offre.ecole === e.nom; }); }
+  function actionsEco(e) {
+    var st = statutEco(e), id = esc(e.id);
+    return '<div class="ligne-flex" style="gap:6px"><a class="btn sec petit" href="#/admin/ecole/' + id + '">' + L('Dossier', 'Record') + '</a>' +
+      (st === 'attente' ? '<button class="btn danger petit" data-action="ecole-st" data-id="' + id + '" data-v="ko">' + L('Refuser', 'Reject') + '</button><button class="btn petit" data-action="ecole-st" data-id="' + id + '" data-v="ok">' + L('Valider', 'Approve') + '</button>' : '') +
+      (st === 'ko' ? '<button class="btn petit" data-action="ecole-st" data-id="' + id + '" data-v="ok">' + L('Valider', 'Approve') + '</button>' : '') +
+      (st === 'ok' ? '<button class="btn danger petit" data-action="susp" data-t="eco" data-id="' + id + '" data-v="1">' + L('Suspendre', 'Suspend') + '</button>' : '') +
+      (st === 'suspendu' ? '<button class="btn neutre petit" data-action="susp" data-t="eco" data-id="' + id + '" data-v="0">' + L('Réactiver', 'Reactivate') + '</button>' : '') + '</div>';
+  }
+  function resEco() {
+    var l = listeEco(), lab = labEco();
+    if (!l.length) return vide(L('Aucune école ne correspond.', 'No school matches.'));
+    return '<p class="sous" style="margin:0" aria-live="polite">' + l.length + L(' école(s)', ' school(s)') + '</p><div class="tableau-boite"><table style="min-width:900px"><thead><tr><th>' + L('Établissement', 'School') + '</th><th>' + L('Localisation', 'Location') + '</th><th>' + L('Responsable · contact', 'Head · contact') + '</th><th>' + L('Statut', 'Status') + '</th><th>' + L('Actions', 'Actions') + '</th></tr></thead><tbody>' +
+      tranche('eco', l).map(function (e) {
+        return '<tr><td><a href="#/admin/ecole/' + esc(e.id) + '" style="font-weight:600;text-decoration:none">' + esc(e.nom) + '</a><div class="aide">' + L('N° ', 'No. ') + esc(e.numero || '—') + '</div></td><td>' + esc(e.lieu) + '<div class="aide">' + esc(region(villeDe(e.lieu))) + '</div></td>' +
+          '<td>' + esc(e.directeur) + '<div class="aide">' + esc(e.tel || '—') + '</div></td><td>' + badgeSt(statutEco(e), lab) + (dateInscr(e.id) ? '<div class="aide">' + L('Inscrite le ', 'Signed up ') + esc(dtxt(dateInscr(e.id))) + '</div>' : '') + '</td><td class="actions">' + actionsEco(e) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' + pagin('eco', l.length);
+  }
+  function vueAdmEcoles() {
+    var st = stats().eco, F = S.flt.eco, ins = inscriptionsDatees().filter(function (x) { return x.role === 'ecole' && dansPer(x.d, { p: 'mois' }); }).length;
+    var act = ecolesAValider.map(function (e) { var o = offresDe(e).length, c = candsDe(e).length; return [e.nom, o + c, '#/admin/ecole/' + e.id, o, c]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
+    return menuAdm('#/admin/ecoles',
+      tete(L('Écoles', 'Schools'), L('Suivi des établissements inscrits et validation des dossiers.', 'Follow registered schools and approve their records.')) +
+      '<div class="kpis">' + kpiN(L('Inscrites', 'Registered'), st.total) + kpiN(L('Validées', 'Approved'), st.ok, '', 'ok') + kpiN(L('En attente', 'Pending'), st.attente, '', st.attente ? 'att' : '') + kpiN(L('Refusées', 'Rejected'), st.ko, '', st.ko ? 'ko' : '') + kpiN(L('Suspendues', 'Suspended'), st.suspendu, '', st.suspendu ? 'ko' : '') + kpiN(L('Nouvelles ce mois', 'New this month'), ins) + '</div>' +
+      '<section class="carte pile" style="gap:12px"><h3>' + L('Écoles les plus actives', 'Most active schools') + '</h3><p class="aide">' + L('Besoins publiés + candidatures reçues.', 'Job posts + applications received.') + '</p>' + classement(act.map(function (x) { return [x[0], x[1], x[2]]; }), 'v') + '</section>' +
+      '<form class="carte filtres" data-form="flt" data-k="eco" role="search"><div class="champ"><label for="fo-mot">' + L('Nom, numéro, responsable, ville', 'Name, number, head, city') + '</label><input id="fo-mot" name="mot" type="search" value="' + esc(F.mot) + '"></div>' +
+      '<div class="champ"><label for="fo-st">' + L('Statut', 'Status') + '</label><select id="fo-st" name="statut"><option value="">' + L('Tous', 'All') + '</option>' + [['ok', L('Validée', 'Approved')], ['attente', L('En attente', 'Pending')], ['ko', L('Refusée', 'Rejected')], ['suspendu', L('Suspendue', 'Suspended')], ['bloque', L('Refusée ou suspendue', 'Rejected or suspended')]].map(function (o) { return '<option value="' + o[0] + '"' + (F.statut === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></form>' +
+      boutonsExport('eco') + '<div id="res-eco" class="pile" style="gap:14px">' + resEco() + '</div>');
+  }
+  function vueAdmEcole(id) {
+    var e = ecolesAValider.filter(function (x) { return x.id === id; })[0];
+    if (!e) return vueAdmEcoles();
+    var lab = labEco(), of = offresDe(e), cd = candsDe(e);
+    return menuAdm('#/admin/ecoles',
+      '<a href="#/admin/ecoles" style="font-weight:600;text-decoration:none">← ' + L('Retour aux écoles', 'Back to schools') + '</a>' +
+      '<section class="carte ligne-flex entre" style="gap:20px"><div><h1 class="titre" style="font-size:28px">' + esc(e.nom) + '</h1><p class="sous">' + esc(e.lieu) + ' · ' + esc(region(villeDe(e.lieu))) + '</p></div><div class="ligne-flex" style="gap:12px">' + badgeSt(statutEco(e), lab) + actionsEco(e).replace('<a class="btn sec petit" href="#/admin/ecole/' + esc(e.id) + '">' + L('Dossier', 'Record') + '</a>', '') + '</div></section>' +
+      '<div class="grille" style="gap:24px"><section class="carte pile" style="gap:14px"><h2>' + L('Informations du dossier', 'Record details') + '</h2><dl class="liste-dl">' +
+      '<div><dt>' + L('Dénomination', 'Name') + '</dt><dd>' + esc(e.nom) + '</dd></div><div><dt>' + L('N° établissement', 'School no.') + '</dt><dd>' + esc(e.numero || '—') + '</dd></div><div><dt>' + L('Localisation', 'Location') + '</dt><dd>' + esc(e.lieu) + '</dd></div>' +
+      '<div><dt>' + L('Responsable', 'Head') + '</dt><dd>' + esc(e.directeur) + '</dd></div><div><dt>' + L('Téléphone', 'Phone') + '</dt><dd>' + esc(e.tel || '—') + '</dd></div><div><dt>' + L('Date d’inscription', 'Sign-up date') + '</dt><dd>' + esc(dtxt(dateInscr(e.id))) + '</dd></div>' +
+      '<div><dt>' + L('Paiement', 'Payment') + '</dt><dd>' + esc(e.moyen || '—') + (e.ref ? ' · ' + esc(e.ref) : '') + '</dd></div></dl>' +
+      '<p class="aide">' + L('Aucun document n’est demandé à l’inscription : seul le numéro de l’établissement est fourni pour la vérification.', 'No document is requested at sign-up: only the school number is provided for checking.') + '</p></section>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Activité', 'Activity') + '</h2><dl class="liste-dl"><div><dt>' + L('Besoins publiés', 'Job posts') + '</dt><dd>' + of.length + '</dd></div><div><dt>' + L('Candidatures reçues', 'Applications received') + '</dt><dd>' + cd.length + '</dd></div></dl>' +
+      (of.length ? '<ul class="histo">' + of.map(function (o) { return '<li><span class="histo-d">' + esc(o.date) + '</span><span>' + esc(mat(o.matiere)) + ' · ' + esc(o.niveau) + ' · ' + esc(poste(o.poste)) + '</span></li>'; }).join('') + '</ul>' : '') + '</section></div>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Historique du dossier', 'Record history') + '</h2>' + histo(e.id) + '</section>');
+  }
+
+  /* ================= 4. Candidatures ================= */
+  function listeCand() {
+    var F = S.flt.cand, mot = F.mot.trim().toLowerCase();
+    return candidatures().filter(function (c) {
+      if (mot && (c.nom + ' ' + c.offre.ecole).toLowerCase().indexOf(mot) === -1) return false;
+      if (F.ecole && c.offre.ecole !== F.ecole) return false;
+      if (F.matiere && c.offre.matiere !== F.matiere) return false;
+      return true;
+    }).sort(function (a, b) { return (b.date || 0) - (a.date || 0); });
+  }
+  function resCand() {
+    var l = listeCand();
+    if (!l.length) return vide(L('Aucune candidature enregistrée. Elles apparaissent quand un enseignant clique sur « Je suis intéressé(e) » dans une offre.', 'No application recorded. They appear when a teacher clicks “I’m interested” on an opening.'));
+    return '<div class="tableau-boite"><table style="min-width:820px"><thead><tr><th>' + L('Enseignant', 'Teacher') + '</th><th>' + L('École', 'School') + '</th><th>' + L('Matière · classes', 'Subject · classes') + '</th><th>' + L('Poste', 'Position') + '</th><th>' + L('Date', 'Date') + '</th><th>' + L('Statut', 'Status') + '</th></tr></thead><tbody>' +
+      tranche('cand', l).map(function (c) { return '<tr><td><a href="#/admin/enseignant/' + esc(c.ensId) + '" style="font-weight:600;text-decoration:none">' + esc(c.nom) + '</a></td><td>' + esc(c.offre.ecole) + '</td><td>' + esc(mat(c.offre.matiere)) + '<div class="aide">' + esc(c.offre.niveau) + '</div></td><td>' + esc(poste(c.offre.poste)) + '</td><td>' + esc(dtxt(c.date)) + '</td><td><span class="badge b-att">' + L('En cours', 'In progress') + '</span></td></tr>'; }).join('') + '</tbody></table></div>' + pagin('cand', l.length);
+  }
+  function vueAdmCandidatures() {
+    var F = S.flt.cand, tous = candidatures(), ecoles = [];
+    tous.forEach(function (c) { if (ecoles.indexOf(c.offre.ecole) === -1) ecoles.push(c.offre.ecole); });
+    return menuAdm('#/admin/candidatures',
+      tete(L('Candidatures', 'Applications'), L('Les intérêts envoyés par les enseignants aux besoins publiés par les écoles.', 'Interest sent by teachers to the openings posted by schools.')) +
+      '<div class="kpis">' + kpiN(L('Enregistrées', 'Recorded'), tous.length) + kpiN(L('En cours de traitement', 'In progress'), tous.length, '', tous.length ? 'att' : '') + kpiN(L('Acceptées', 'Accepted'), 0) + kpiN(L('Rejetées', 'Rejected'), 0) + '</div>' +
+      '<p class="aide">' + L('Le directeur ne peut pas encore accepter ou rejeter une candidature dans l’application : les compteurs « acceptées » et « rejetées » restent donc à 0.', 'Directors cannot yet accept or reject an application in the app, so “accepted” and “rejected” stay at 0.') + '</p>' +
+      '<form class="carte filtres" data-form="flt" data-k="cand" role="search"><div class="champ"><label for="fc-mot">' + L('Enseignant ou école', 'Teacher or school') + '</label><input id="fc-mot" name="mot" type="search" value="' + esc(F.mot) + '"></div>' +
+      '<div class="champ"><label for="fc-ec">' + L('École', 'School') + '</label><select id="fc-ec" name="ecole">' + optT(ecoles, F.ecole, L('Toutes', 'All')) + '</select></div>' +
+      '<div class="champ"><label for="fc-mat">' + L('Matière', 'Subject') + '</label><select id="fc-mat" name="matiere">' + optT(MATIERES, F.matiere, L('Toutes', 'All'), mat) + '</select></div></form>' +
+      boutonsExport('cand') + '<div id="res-cand" class="pile" style="gap:14px">' + resCand() + '</div>');
+  }
+
+  /* ================= 5. Paiements ================= */
+  function listeTx() {
+    var F = S.flt.tx, mot = F.mot.trim().toLowerCase();
+    return paiements.filter(function (p) {
+      if (mot && (p.compte + ' ' + p.ref).toLowerCase().indexOf(mot) === -1) return false;
+      if (F.statut && p.st !== F.statut) return false;
+      if (F.moyen && p.moyen !== F.moyen) return false;
+      if (F.type && p.type !== F.type) return false;
+      var d = datePaiement(p);
+      if (F.du && (!d || d < new Date(F.du + 'T00:00:00'))) return false;
+      if (F.au && (!d || d > new Date(F.au + 'T23:59:59'))) return false;
+      return true;
+    }).sort(function (a, b) { return (datePaiement(b) || 0) - (datePaiement(a) || 0); });
+  }
+  function resTx() {
+    var l = listeTx(), lab = labP(), ok = l.filter(function (p) { return p.st === 'ok'; });
+    if (!l.length) return vide(L('Aucune transaction ne correspond.', 'No transaction matches.'));
+    return '<p class="sous" style="margin:0" aria-live="polite">' + l.length + L(' transaction(s) · encaissé : ', ' transaction(s) · collected: ') + '<strong>' + fcfa(somme(ok)) + '</strong> ' + L('(paiements confirmés seulement)', '(confirmed payments only)') + '</p>' +
+      '<div class="tableau-boite"><table style="min-width:900px"><thead><tr><th>Date</th><th>' + L('Référence', 'Reference') + '</th><th>' + L('Qui', 'Who') + '</th><th>' + L('Service', 'Service') + '</th><th>' + L('Moyen', 'Method') + '</th><th class="droite">' + L('Montant', 'Amount') + '</th><th>' + L('Statut', 'Status') + '</th><th>' + L('Action', 'Action') + '</th></tr></thead><tbody>' +
+      tranche('tx', l).map(function (p) {
+        return '<tr><td style="white-space:nowrap">' + esc(p.date) + '</td><td>' + esc(p.ref) + '</td><td><strong>' + esc(p.compte) + '</strong></td><td>' + L('Abonnement ', 'Subscription ') + typeTxt(p.type) + '</td><td>' + esc(p.moyen) + '</td>' +
+          '<td class="droite" style="white-space:nowrap">' + (p.st === 'ok' ? '<strong>' + fcfa(p.m) + '</strong>' : '<span class="barre-txt">' + fcfa(p.m) + '</span><div class="aide">' + L('non encaissé', 'not collected') + '</div>') + '</td><td>' + badge(p.st, lab) + '</td><td>' + (p.ident && p.st === 'attente' ? '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><button class="btn sec petit" data-action="pay-adm" data-id="' + esc(p.ident) + '" data-v="ok">' + L('Confirmer', 'Confirm') + '</button><button class="btn neutre petit" data-action="pay-adm" data-id="' + esc(p.ident) + '" data-v="ko">' + L('Échec', 'Failed') + '</button></div>' : '<span class="aide">—</span>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' + pagin('tx', l.length);
+  }
+  function vueAdmPaiements() {
+    var f = synthFin(), F = S.flt.tx;
+    return menuAdm('#/admin/paiements',
+      tete(L('Paiements', 'Payments'), L('Historique des transactions. Seuls les paiements confirmés sont de l’argent encaissé.', 'Transaction history. Only confirmed payments count as money collected.')) +
+      '<div class="kpis">' + kpiN(L('Encaissé', 'Collected'), fcfa(f.total), f.okN + L(' réussi(s)', ' successful'), 'ok') + kpiN(L('En attente', 'Pending'), fcfa(f.attM), f.attN + L(' paiement(s), non comptés', ' payment(s), not counted'), f.attN ? 'att' : '') + kpiN(L('Échoués', 'Failed'), fcfa(f.koM), f.koN + L(' paiement(s), non encaissés', ' payment(s), not collected'), f.koN ? 'ko' : '') + kpiN(L('Remboursés', 'Refunded'), fcfa(f.rembM), L('non remboursable', 'non-refundable')) + '</div>' +
+      '<form class="carte filtres" data-form="flt" data-k="tx" role="search"><div class="champ"><label for="fp-mot">' + L('Nom ou référence', 'Name or reference') + '</label><input id="fp-mot" name="mot" type="search" value="' + esc(F.mot) + '"></div>' +
+      '<div class="champ"><label for="fp-st">' + L('Statut', 'Status') + '</label><select id="fp-st" name="statut">' + optT(['ok', 'attente', 'ko'], F.statut, L('Tous', 'All'), function (x) { return labP()[x]; }) + '</select></div>' +
+      '<div class="champ"><label for="fp-moy">' + L('Moyen', 'Method') + '</label><select id="fp-moy" name="moyen">' + optT(['Orange Money', 'Wave'], F.moyen, L('Tous', 'All')) + '</select></div>' +
+      '<div class="champ"><label for="fp-type">' + L('Service', 'Service') + '</label><select id="fp-type" name="type">' + optT(['École', 'Enseignant'], F.type, L('Tous', 'All'), typeTxt) + '</select></div>' +
+      '<div class="champ"><label for="fp-du">' + L('Du', 'From') + '</label><input id="fp-du" name="du" type="date" value="' + esc(F.du) + '"></div><div class="champ"><label for="fp-au">' + L('Au', 'To') + '</label><input id="fp-au" name="au" type="date" value="' + esc(F.au) + '"></div></form>' +
+      '<div class="ligne-flex entre">' + boutonsExport('tx') + '<a href="#/admin/finances">' + L('Voir la gestion financière', 'See finance') + '</a></div>' +
+      '<div id="res-tx" class="pile" style="gap:14px">' + resTx() + '</div>');
+  }
+
+  /* ================= 6. Gestion financière ================= */
+  function onglets2(actif) {
+    return '<div class="sous-menu"><a href="#/admin/finances"' + (actif === 'f' ? ' class="actif"' : '') + '>' + L('Vue financière', 'Financial view') + '</a><a href="#/admin/caisse"' + (actif === 'c' ? ' class="actif"' : '') + '>' + L('Caisse (période et export)', 'Cash desk (period and export)') + '</a><a href="#/admin/paiements">' + L('Historique des transactions', 'Transaction history') + '</a></div>';
+  }
+  function vueAdmFinances() {
+    var f = synthFin(), P = S.per.fin, tous = paiements.filter(function (p) { return dansPer(datePaiement(p), P); }), ok = tous.filter(function (p) { return p.st === 'ok'; }), att = tous.filter(function (p) { return p.st === 'attente'; }), ko = tous.filter(function (p) { return p.st === 'ko'; });
+    var evo = serie(txOk(), P, function (p) { return datePaiement(p); }, function (p) { return p.m; });
+    var m12 = serie(txOk(), an12(), function (p) { return datePaiement(p); }, function (p) { return p.m; });
+    var n = new Date(), mc = somme(txOk().filter(function (p) { return dansPer(datePaiement(p), { p: 'mois' }); })), dprev = new Date(n.getFullYear(), n.getMonth() - 1, 1), dfin = new Date(n.getFullYear(), n.getMonth(), 0, 23, 59, 59);
+    var mp = somme(txOk().filter(function (p) { var d = datePaiement(p); return d && d >= dprev && d <= dfin; })), var_ = mp ? Math.round((mc - mp) * 100 / mp) : null;
+    var parSvc = [[L('Abonnements écoles', 'School subscriptions'), somme(ok.filter(function (p) { return p.type === 'École'; }))], [L('Abonnements enseignants', 'Teacher subscriptions'), somme(ok.filter(function (p) { return p.type === 'Enseignant'; }))]];
+    var parMoy = [['Orange Money', somme(ok.filter(function (p) { return p.moyen === 'Orange Money'; }))], ['Wave', somme(ok.filter(function (p) { return p.moyen === 'Wave'; }))]];
+    return menuAdm('#/admin/finances',
+      tete(L('Gestion financière', 'Finance'), L('Tous les montants sont en FCFA (XOF). Un paiement en attente n’est jamais compté comme encaissé.', 'All amounts are in FCFA (XOF). A pending payment is never counted as collected.')) + onglets2('f') +
+      bloc(L('Argent encaissé', 'Money collected'), L('Total depuis l’ouverture, puis par période.', 'All-time total, then by period.'),
+        '<div class="kpis">' + kpiN(L('Chiffre d’affaires encaissé', 'Total collected'), fcfa(f.total), f.okN + L(' paiement(s) réussi(s)', ' successful payment(s)'), 'ok') + kpiN(L('Aujourd’hui', 'Today'), fcfa(f.jour), '', 'ok') + kpiN(L('Cette semaine', 'This week'), fcfa(f.semaine), '', 'ok') + kpiN(L('Ce mois', 'This month'), fcfa(f.mois), '', 'ok') + kpiN(L('Cette année', 'This year'), fcfa(f.annee), '', 'ok') + '</div>') +
+      bloc(L('Analyse de la période', 'Period analysis'), libPer('fin'), perSel('fin') +
+        '<div class="kpis">' + kpiN(L('Encaissé', 'Collected'), fcfa(somme(ok)), ok.length + L(' paiement(s) réussi(s)', ' successful'), 'ok') + kpiN(L('Transactions', 'Transactions'), tous.length) + kpiN(L('En attente', 'Pending'), fcfa(somme(att)), att.length + L(' paiement(s), non comptés', ' not counted'), att.length ? 'att' : '') + kpiN(L('Échoués', 'Failed'), ko.length, fcfa(somme(ko)) + L(' non encaissés', ' not collected'), ko.length ? 'ko' : '') + kpiN(L('Remboursés', 'Refunded'), fcfa(0), L('0 remboursement : paiements non remboursables', '0 refunds: payments are non-refundable')) + '</div>' +
+        '<div class="carte"><h3>' + L('Évolution des recettes', 'Revenue trend') + '</h3>' + grille(evo.lab, evo.val, 'lig', 'v', fcfa) + '</div>') +
+      '<div class="grille" style="gap:24px"><div class="carte pile" style="gap:12px"><h3>' + L('Revenus mensuels (12 derniers mois)', 'Monthly revenue (last 12 months)') + '</h3>' + grille(m12.lab, m12.val, 'col', 'v', fcfa, 560) + '</div>' +
+      '<div class="carte pile" style="gap:14px"><h3>' + L('Comparaison entre mois', 'Month comparison') + '</h3>' + classement([[L('Mois en cours', 'This month'), mc], [L('Mois précédent', 'Previous month'), mp]], 'v', fcfa) +
+      '<p class="sous" style="margin:0">' + (var_ === null ? L('Pas de base de comparaison : aucun encaissement le mois précédent.', 'No baseline: nothing collected last month.') : L('Variation : ', 'Change: ') + '<strong>' + (var_ > 0 ? '+' : '') + var_ + ' %</strong>') + '</p></div></div>' +
+      '<div class="grille" style="gap:24px"><div class="carte pile" style="gap:12px"><h3>' + L('Revenus par type de service', 'Revenue by service') + '</h3>' + classement(parSvc, 'v', fcfa) + '</div><div class="carte pile" style="gap:12px"><h3>' + L('Revenus par moyen de paiement', 'Revenue by payment method') + '</h3>' + classement(parMoy, 'v', fcfa) + '</div></div>');
+  }
+
+  /* ================= 7. Statistiques et analyses ================= */
+  function vueAdmStatistiques() {
+    var P = S.per.sta, ins = inscriptionsDatees(), st = stats();
+    var sEns = serie(ins.filter(function (x) { return x.role === 'enseignant'; }), P, function (x) { return x.d; }, function () { return 1; });
+    var sEco = serie(ins.filter(function (x) { return x.role === 'ecole'; }), P, function (x) { return x.d; }, function () { return 1; });
+    var sCand = serie(st.cand, P, function (c) { return c.date; }, function () { return 1; });
+    var sRev = serie(txOk(), P, function (p) { return datePaiement(p); }, function (p) { return p.m; });
+    var nP = function (l, g) { return l.filter(function (x) { return dansPer(g(x), P); }).length; };
+    var insP = ins.filter(function (x) { return dansPer(x.d, P); });
+    var villesEns = compte(profils, function (p) { return p.v; }), villesEco = compte(ecolesAValider, function (e) { return villeDe(e.lieu); });
+    var regs = {}; profils.forEach(function (p) { var r = region(p.v); regs[r] = (regs[r] || 0) + 1; }); ecolesAValider.forEach(function (e) { var r = region(villeDe(e.lieu)); regs[r] = (regs[r] || 0) + 1; });
+    var regL = Object.keys(regs).map(function (k) { return [k, regs[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
+    var mats_ = {}; profils.forEach(function (p) { p.matieres.forEach(function (m) { mats_[m] = (mats_[m] || 0) + 1; }); });
+    var matL = Object.keys(mats_).map(function (k) { return [mat(k), mats_[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var actifs = ecolesAValider.map(function (e) { return [e.nom, offresDe(e).length + candsDe(e).length, '#/admin/ecole/' + e.id]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
+    var nouvVilles = compte(insP, function (x) { return x.ville; }).slice(0, 6);
+    return menuAdm('#/admin/statistiques',
+      tete(L('Statistiques et analyses', 'Statistics and analysis'), L('Croissance de la plateforme et répartition géographique.', 'Platform growth and geographic spread.')) +
+      '<section class="pile" style="gap:14px">' + perSel('sta') + '<p class="sous" style="margin:0">' + libPer('sta') + '</p></section>' +
+      '<div class="kpis">' + kpiN(L('Nouveaux enseignants', 'New teachers'), insP.filter(function (x) { return x.role === 'enseignant'; }).length) + kpiN(L('Nouvelles écoles', 'New schools'), insP.filter(function (x) { return x.role === 'ecole'; }).length) + kpiN(L('Candidatures', 'Applications'), nP(st.cand, function (c) { return c.date; })) + kpiN(L('Revenus encaissés', 'Revenue collected'), fcfa(somme(txOk().filter(function (p) { return dansPer(datePaiement(p), P); })))) + '</div>' +
+      '<p class="aide">' + L('Les courbes d’inscriptions et de candidatures ne comptent que les comptes et actions datés (créés sur ce site) : ', 'Sign-up and application curves only count dated accounts and actions (created on this site): ') + (profils.length - ins.filter(function (x) { return x.role === 'enseignant'; }).length) + L(' profils d’enseignants de démonstration n’ont pas de date.', ' demo teacher profiles have no date.') + '</p>' +
+      '<div class="grille deux" style="gap:24px"><div class="carte pile" style="gap:12px"><h3>' + L('Évolution des enseignants inscrits', 'Teacher sign-ups') + '</h3>' + grille(sEns.lab, sEns.val, 'col', '', null, 560) + '</div><div class="carte pile" style="gap:12px"><h3>' + L('Évolution des écoles inscrites', 'School sign-ups') + '</h3>' + grille(sEco.lab, sEco.val, 'col', '', null, 560) + '</div>' +
+      '<div class="carte pile" style="gap:12px"><h3>' + L('Évolution des candidatures', 'Applications') + '</h3>' + grille(sCand.lab, sCand.val, 'col', '', null, 560) + '</div><div class="carte pile" style="gap:12px"><h3>' + L('Évolution des revenus', 'Revenue') + '</h3>' + grille(sRev.lab, sRev.val, 'lig', 'v', fcfa, 560) + '</div></div>' +
+      bloc(L('Répartition géographique', 'Geographic spread'), L('Calculée sur tous les profils et toutes les écoles. Classement : pas de carte, les données de localisation se limitent à la ville.', 'Computed on all profiles and schools. Ranking only: location data is limited to the city.'),
+        '<div class="grille" style="gap:24px"><div class="carte pile" style="gap:12px"><h3>' + L('Enseignants par ville', 'Teachers by city') + '</h3>' + classement(villesEns.slice(0, 10), '') + '</div><div class="carte pile" style="gap:12px"><h3>' + L('Écoles par ville', 'Schools by city') + '</h3>' + classement(villesEco.slice(0, 10), '') + '</div>' +
+        '<div class="carte pile" style="gap:12px"><h3>' + L('Régions les plus représentées', 'Top regions') + '</h3>' + classement(regL, '') + '</div><div class="carte pile" style="gap:12px"><h3>' + L('Villes avec le plus de nouvelles inscriptions', 'Cities with most new sign-ups') + '</h3>' + (nouvVilles.length ? classement(nouvVilles, '') : '<p class="sous">' + L('Aucune inscription datée sur cette période.', 'No dated sign-up in this period.') + '</p>') + '</div></div>') +
+      '<div class="grille" style="gap:24px"><div class="carte pile" style="gap:12px"><h3>' + L('Matières les plus représentées', 'Most represented subjects') + '</h3>' + classement(matL, '') + '</div><div class="carte pile" style="gap:12px"><h3>' + L('Établissements les plus actifs', 'Most active schools') + '</h3><p class="aide">' + L('Besoins publiés + candidatures reçues.', 'Job posts + applications received.') + '</p>' + classement(actifs, 'v') + '</div></div>');
+  }
+
+  /* ================= 8. Vérifications et validations ================= */
+  function vueAdmVerifications() {
+    var c = compteurs(), lab = labP();
+    var eAtt = ecolesAValider.filter(function (e) { return e.st === 'attente'; }), tAtt = profils.filter(function (p) { return statutEns(p) === 'attente'; }), pAtt = paiements.filter(function (p) { return p.st !== 'ok'; });
+    var incompl = profils.filter(function (p) { return !p.matricule || !p.naissance; });
+    var ligne = function (g, d, a) { return '<article class="tache ligne-flex"><div style="flex:1 1 260px;min-width:0"><h3 style="font-size:16px">' + g + '</h3><p class="sous">' + d + '</p></div>' + (a || '') + '</article>'; };
+    var plus = function (n, href) { return n > 5 ? '<a href="' + href + '">' + L('Voir les ', 'See all ') + n + '</a>' : ''; };
+    return menuAdm('#/admin/verifications',
+      tete(L('Vérifications et validations', 'Checks and approvals'), L('Tout ce qui attend une décision de votre part.', 'Everything waiting for your decision.')) +
+      bloc(L('Écoles à valider', 'Schools to approve') + ' (' + eAtt.length + ')', '', eAtt.length ? '<div class="pile" style="gap:0">' + eAtt.slice(0, 5).map(function (e) { return ligne(esc(e.nom), esc(e.lieu) + ' · ' + L('N° ', 'No. ') + esc(e.numero || '—'), actionsEco(e)); }).join('') + '</div>' + plus(eAtt.length, '#/admin/ecoles?statut=attente') : '<p class="sous">' + L('Aucune école en attente.', 'No school waiting.') + '</p>') +
+      bloc(L('Enseignants à valider', 'Teachers to approve') + ' (' + tAtt.length + ')', '', tAtt.length ? '<div class="pile" style="gap:0">' + tAtt.slice(0, 5).map(function (p) { return ligne(esc(p.nom + ' ' + p.prenoms), esc(lieu(p)) + ' · ' + esc(dip(p.diplome)), actionsEns(p)); }).join('') + '</div>' + plus(tAtt.length, '#/admin/enseignants?statut=attente') : '<p class="sous">' + L('Aucun enseignant en attente.', 'No teacher waiting.') + '</p>') +
+      bloc(L('Diplômes à vérifier', 'Diplomas to check') + ' (' + c.nbD + ')', L('Le détail et la copie de chaque diplôme sont sur la page dédiée.', 'Details and copy of each diploma are on the dedicated page.'), '<div><a class="btn sec" href="#/admin/diplomes">' + L('Ouvrir les diplômes à vérifier', 'Open diplomas to check') + '</a></div>') +
+      bloc(L('Paiements à contrôler', 'Payments to check') + ' (' + pAtt.length + ')', L('En attente ou échoués : jamais comptés comme encaissés.', 'Pending or failed: never counted as collected.'), pAtt.length ? '<div class="pile" style="gap:0">' + pAtt.slice(0, 5).map(function (p) { return ligne(esc(p.compte) + ' · ' + fcfa(p.m), esc(p.date) + ' · ' + esc(p.moyen) + ' · ' + esc(p.ref), badge(p.st, lab)); }).join('') + '</div>' + plus(pAtt.length, '#/admin/paiements') : '<p class="sous">' + L('Aucun paiement à contrôler.', 'No payment to check.') + '</p>') +
+      bloc(L('Dossiers incomplets', 'Incomplete records') + ' (' + incompl.length + ')', L('Matricule ou date de naissance manquant.', 'Missing registration number or birth date.'), incompl.length ? '<div class="pile" style="gap:0">' + incompl.slice(0, 5).map(function (p) { return ligne('<a href="#/admin/enseignant/' + esc(p.id) + '" style="text-decoration:none">' + esc(p.nom + ' ' + p.prenoms) + '</a>', (p.matricule ? '' : L('Matricule manquant. ', 'Registration number missing. ')) + (p.naissance ? '' : L('Date de naissance manquante.', 'Birth date missing.'))); }).join('') + '</div>' : '<p class="sous">' + L('Tous les dossiers sont complets.', 'All records are complete.') + '</p>') +
+      bloc(L('Réclamations', 'Complaints') + ' (0)', '', '<p class="sous">' + L('Il n’existe pas encore de fonction de réclamation dans l’application : rien à afficher.', 'There is no complaint feature in the app yet: nothing to show.') + '</p>'));
+  }
+
+  /* ================= 9. Historique des activités ================= */
+  function listeJr() {
+    var F = S.flt.jr;
+    return (lireJSON(JOURNAL_CLE, []) || []).filter(function (x) {
+      var d = new Date(x.t);
+      if (F.type && x.type !== F.type) return false;
+      if (F.du && d < new Date(F.du + 'T00:00:00')) return false;
+      if (F.au && d > new Date(F.au + 'T23:59:59')) return false;
+      return true;
+    });
+  }
+  function resJr() {
+    var l = listeJr(), T = typesJournal();
+    if (!l.length) return vide(L('Aucune opération enregistrée pour l’instant. Les validations, refus, suspensions, exports et modifications de villes ou de matières apparaîtront ici.', 'No operation recorded yet. Approvals, rejections, suspensions, exports and city or subject changes will appear here.'));
+    return '<div class="tableau-boite"><table style="min-width:720px"><thead><tr><th>' + L('Date et heure', 'Date and time') + '</th><th>' + L('Utilisateur', 'User') + '</th><th>' + L('Opération', 'Operation') + '</th><th>' + L('Détail', 'Detail') + '</th></tr></thead><tbody>' +
+      tranche('jr', l).map(function (x) { return '<tr><td style="white-space:nowrap">' + esc(dhtxt(new Date(x.t))) + '</td><td>' + (x.par === 'admin' ? L('Administrateur', 'Administrator') : esc(x.par)) + '</td><td>' + esc(T[x.type] || x.type) + '</td><td>' + esc(x.txt) + '</td></tr>'; }).join('') + '</tbody></table></div>' + pagin('jr', l.length);
+  }
+  function vueAdmHistorique() {
+    var F = S.flt.jr, T = typesJournal();
+    return menuAdm('#/admin/historique',
+      tete(L('Historique des activités', 'Activity log'), L('Journal des opérations importantes, de la plus récente à la plus ancienne.', 'Log of important operations, newest first.')) +
+      '<form class="carte filtres" data-form="flt" data-k="jr"><div class="champ"><label for="fj-t">' + L('Opération', 'Operation') + '</label><select id="fj-t" name="type">' + optT(Object.keys(T), F.type, L('Toutes', 'All'), function (x) { return T[x]; }) + '</select></div>' +
+      '<div class="champ"><label for="fj-du">' + L('Du', 'From') + '</label><input id="fj-du" name="du" type="date" value="' + esc(F.du) + '"></div><div class="champ"><label for="fj-au">' + L('Au', 'To') + '</label><input id="fj-au" name="au" type="date" value="' + esc(F.au) + '"></div></form>' +
+      boutonsExport('jr') + '<div id="res-jr" class="pile" style="gap:14px">' + resJr() + '</div>');
+  }
+
+  /* ================= 10. Paramètres ================= */
+  function vueAdmParametres() {
+    var nbJ = (lireJSON(JOURNAL_CLE, []) || []).length;
+    return menuAdm('#/admin/parametres',
+      tete(L('Paramètres', 'Settings'), L('Réglages et informations de la plateforme.', 'Platform settings and information.')) +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Tarifs et abonnements', 'Prices and subscriptions') + '</h2><dl class="liste-dl"><div><dt>' + L('Abonnement enseignant', 'Teacher subscription') + '</dt><dd>' + fcfa(PRIX_ENS) + L(' / an', ' / year') + '</dd></div><div><dt>' + L('Abonnement école', 'School subscription') + '</dt><dd>' + fcfa(PRIX_ECO) + L(' / an', ' / year') + '</dd></div><div><dt>' + L('Durée', 'Length') + '</dt><dd>' + L('1 an, renouvelable', '1 year, renewable') + '</dd></div><div><dt>' + L('Moyens de paiement', 'Payment methods') + '</dt><dd>Orange Money, Wave</dd></div><div><dt>' + L('Remboursements', 'Refunds') + '</dt><dd>' + L('Aucun : paiements non remboursables', 'None: payments are non-refundable') + '</dd></div></dl></section>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Villes et matières', 'Cities and subjects') + '</h2><p class="sous">' + VILLES.length + L(' villes et ', ' cities and ') + MATIERES.length + L(' matières proposées.', ' subjects offered.') + '</p><div class="ligne-flex" style="gap:10px"><a class="btn sec" href="#/admin/villes">' + L('Gérer les villes', 'Manage cities') + '</a><a class="btn sec" href="#/admin/matieres">' + L('Gérer les matières', 'Manage subjects') + '</a></div></section>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Affichage', 'Display') + '</h2><p class="sous">' + L('Langue (drapeaux) et thème clair ou sombre, comme sur toutes les pages :', 'Language (flags) and light or dark theme, as on every page:') + '</p><div class="param-affichage">' + langues() + '</div></section>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Sécurité et données', 'Security and data') + '</h2><p class="sous">' + L('Les identifiants administrateur sont protégés (empreintes SHA-256) et ne peuvent pas être modifiés depuis cette page. Dans cette version de démonstration, toutes les données créées sont enregistrées dans ce navigateur uniquement.', 'Administrator credentials are protected (SHA-256 fingerprints) and cannot be changed from this page. In this demo version, all created data is saved in this browser only.') + '</p>' +
+      '<div class="ligne-flex entre"><span>' + nbJ + L(' opération(s) dans le journal', ' operation(s) in the log') + '</span><button class="btn danger" data-action="journal-vider"' + (nbJ ? '' : ' disabled') + '>' + L('Vider le journal', 'Clear the log') + '</button></div></section>');
+  }
+
+  /* ================= 11. Recherche globale ================= */
+  function vueAdmRecherche() {
+    var q = S.rq.trim().toLowerCase(), lab = labEns();
+    if (!q) return menuAdm('#/admin', tete(L('Recherche', 'Search'), '') + vide(L('Tapez un nom, un matricule, une référence de paiement ou une école.', 'Type a name, a registration number, a payment reference or a school.')));
+    var T = profils.filter(function (p) { return (p.nom + ' ' + p.prenoms + ' ' + p.matricule + ' ' + telDe(p.id)).toLowerCase().indexOf(q) !== -1; });
+    var E = ecolesAValider.filter(function (e) { return (e.nom + ' ' + e.numero + ' ' + e.directeur + ' ' + e.tel).toLowerCase().indexOf(q) !== -1; });
+    var X = paiements.filter(function (p) { return (p.compte + ' ' + p.ref).toLowerCase().indexOf(q) !== -1; });
+    var C = candidatures().filter(function (c) { return (c.nom + ' ' + c.offre.ecole).toLowerCase().indexOf(q) !== -1; });
+    var sect = function (t, n, corps, href) { return '<section class="carte pile" style="gap:10px"><div class="ligne-flex entre"><h2>' + t + ' (' + n + ')</h2>' + (n > 6 ? '<a href="' + href + '">' + L('Tout voir', 'See all') + '</a>' : '') + '</div>' + (n ? corps : '<p class="sous">' + L('Aucun résultat.', 'No result.') + '</p>') + '</section>'; };
+    var qe = encodeURIComponent(S.rq.trim());
+    return menuAdm('#/admin',
+      tete(L('Résultats pour « ', 'Results for “') + esc(S.rq.trim()) + L(' »', '”'), T.length + E.length + X.length + C.length + L(' résultat(s)', ' result(s)')) +
+      sect(L('Enseignants', 'Teachers'), T.length, '<ul class="histo">' + T.slice(0, 6).map(function (p) { return '<li><span class="histo-d"><a href="#/admin/enseignant/' + esc(p.id) + '">' + esc(p.nom + ' ' + p.prenoms) + '</a></span><span>' + esc(lieu(p)) + ' · ' + esc(mats(p.matieres)) + ' · ' + esc(lab[statutEns(p)]) + '</span></li>'; }).join('') + '</ul>', '#/admin/enseignants?mot=' + qe) +
+      sect(L('Écoles', 'Schools'), E.length, '<ul class="histo">' + E.slice(0, 6).map(function (e) { return '<li><span class="histo-d"><a href="#/admin/ecole/' + esc(e.id) + '">' + esc(e.nom) + '</a></span><span>' + esc(e.lieu) + ' · ' + esc(labEco()[statutEco(e)]) + '</span></li>'; }).join('') + '</ul>', '#/admin/ecoles?mot=' + qe) +
+      sect(L('Transactions', 'Transactions'), X.length, '<ul class="histo">' + X.slice(0, 6).map(function (p) { return '<li><span class="histo-d">' + esc(p.date) + '</span><span><a href="#/admin/paiements?mot=' + encodeURIComponent(p.ref) + '">' + esc(p.ref) + '</a> · ' + esc(p.compte) + ' · ' + fcfa(p.m) + ' · ' + esc(labP()[p.st]) + '</span></li>'; }).join('') + '</ul>', '#/admin/paiements?mot=' + qe) +
+      sect(L('Candidatures', 'Applications'), C.length, '<ul class="histo">' + C.slice(0, 6).map(function (c) { return '<li><span class="histo-d">' + esc(dtxt(c.date)) + '</span><span>' + esc(c.nom) + ' → ' + esc(c.offre.ecole) + ' · ' + esc(mat(c.offre.matiere)) + '</span></li>'; }).join('') + '</ul>', '#/admin/candidatures?mot=' + qe));
+  }
+
+  /* ---------- Exports : contenu ---------- */
+  var DONNEES = {
+    ens: function () { var lab = labEns(); return { nom: 'enseignants', titre: L('Enseignants', 'Teachers'), cols: ['Nom', 'Prénoms', 'Téléphone', 'Ville', 'Région', 'Matières', 'Diplôme', 'Expérience (ans)', 'Date d’inscription', 'Matricule', 'Statut'], rows: listeEns().map(function (p) { return [p.nom, p.prenoms, telDe(p.id), p.v, region(p.v), mats(p.matieres), dip(p.diplome), p.exp, dtxt(dateInscr(p.id)), p.matricule || '', lab[statutEns(p)]]; }) }; },
+    eco: function () { var lab = labEco(); return { nom: 'ecoles', titre: L('Écoles', 'Schools'), cols: ['Dénomination', 'N° établissement', 'Localisation', 'Responsable', 'Téléphone', 'Date d’inscription', 'Statut'], rows: listeEco().map(function (e) { return [e.nom, e.numero || '', e.lieu, e.directeur, e.tel || '', dtxt(dateInscr(e.id)), lab[statutEco(e)]]; }) }; },
+    tx: function () { var lab = labP(); return { nom: 'transactions', titre: L('Transactions', 'Transactions'), cols: ['Date', 'Référence', 'Client', 'Service', 'Moyen', 'Montant (F CFA)', 'Statut', 'Encaissé'], rows: listeTx().map(function (p) { return [p.date, p.ref, p.compte, 'Abonnement ' + p.type, p.moyen, p.m, lab[p.st], p.st === 'ok' ? 'Oui' : 'Non']; }) }; },
+    cand: function () { return { nom: 'candidatures', titre: L('Candidatures', 'Applications'), cols: ['Enseignant', 'École', 'Matière', 'Classes', 'Poste', 'Date', 'Statut'], rows: listeCand().map(function (c) { return [c.nom, c.offre.ecole, mat(c.offre.matiere), c.offre.niveau, poste(c.offre.poste), dtxt(c.date), 'En cours']; }) }; },
+    jr: function () { var T = typesJournal(); return { nom: 'journal', titre: L('Historique des activités', 'Activity log'), cols: ['Date et heure', 'Utilisateur', 'Opération', 'Détail'], rows: listeJr().map(function (x) { return [dhtxt(new Date(x.t)), x.par === 'admin' ? 'Administrateur' : x.par, T[x.type] || x.type, x.txt]; }) }; }
+  };
+  var RES = { ens: resEns, eco: resEco, tx: resTx, cand: resCand, jr: resJr };
+
+  /* ---------- Interactions du pilotage ---------- */
+  function majFiltre(ev) {
+    var f = ev.target.closest && ev.target.closest('[data-form]'); if (!f) return;
+    var t = f.getAttribute('data-form');
+    if (t === 'flt') {
+      var k = f.getAttribute('data-k'), F = S.flt[k];
+      Array.prototype.forEach.call(f.elements, function (el) { if (el.name) F[el.name] = el.value; });
+      S.pg[k] = 1; var c = document.getElementById('res-' + k); if (c) c.innerHTML = RES[k]();
+    } else if (t === 'per' && ev.type === 'change') {
+      var P = S.per[f.getAttribute('data-k')]; P.du = f.elements.du.value; P.au = f.elements.au.value; rendre();
+    }
+  }
+  document.addEventListener('input', majFiltre);
+  document.addEventListener('change', majFiltre);
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target, t = f.getAttribute && f.getAttribute('data-form');
+    if (t === 'adm-global') { ev.preventDefault(); var q = (f.elements.q.value || '').trim(); if (q) location.hash = '#/admin/recherche?q=' + encodeURIComponent(q); }
+    else if (t === 'flt' || t === 'per') ev.preventDefault();
+  });
+
+  function ongletsVM(a) {
+    return '<div class="sous-menu"><a href="#/admin/villes"' + (a === 'v' ? ' class="actif"' : '') + '>' + L('Villes', 'Cities') + '</a><a href="#/admin/matieres"' + (a === 'm' ? ' class="actif"' : '') + '>' + L('Matières', 'Subjects') + '</a></div>';
+  }
+
   /* ---------- Routage : chaque option a sa propre adresse ---------- */
   var VUES_ENS = { '': vueEnsAccueil, offres: vueEnsOffres, disponibilite: vueEnsDispo, abonnement: vueEnsAbo, profil: vueEnsProfil };
   var VUES_ECO = { '': vueEcoAccueil, recherche: vueEcoRecherche, besoins: vueEcoBesoins, favoris: vueEcoFavoris, abonnement: vueEcoAbo };
-  var VUES_ADM = { '': vueAdmAccueil, caisse: vueAdmCaisse, ecoles: vueAdmEcoles, diplomes: vueAdmDiplomes, paiements: vueAdmPaiements, enseignants: vueAdmEnseignants, villes: vueAdmVilles, matieres: vueAdmMatieres };
+  var VUES_ADM = { '': vueAdmAccueil, enseignants: vueAdmListeEns, ecoles: vueAdmEcoles, candidatures: vueAdmCandidatures, paiements: vueAdmPaiements, finances: vueAdmFinances, statistiques: vueAdmStatistiques, villes: vueAdmVilles, matieres: vueAdmMatieres, verifications: vueAdmVerifications, historique: vueAdmHistorique, parametres: vueAdmParametres, recherche: vueAdmRecherche, caisse: vueAdmCaisse, diplomes: vueAdmDiplomes };
 
   function textesFixes() {
     document.documentElement.lang = LANG;
     document.title = L('EnseignPro · Démo', 'EnseignPro · Demo');
     var b = document.querySelector('.demo-bandeau');
-    if (b) b.textContent = L('Version de démonstration (v14) : aucune donnée réelle, aucun paiement réel.', 'Demo version (v14): no real data, no real payments.');
+    if (b) b.textContent = L('Version de démonstration (v16) : aucune donnée réelle, aucun paiement réel.', 'Demo version (v16): no real data, no real payments.');
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     document.getElementById('installer-txt').textContent = ios ? L('Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».', 'On iPhone: tap Share, then “Add to Home Screen”.') : L('Installez EnseignPro sur votre téléphone.', 'Install EnseignPro on your phone.');
     document.getElementById('installer-btn').textContent = L('Installer l’application', 'Install the app');
@@ -1434,14 +2376,20 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
     function garde(role, f) { if (S.role === role) return f(); location.hash = '#/'; return null; }
     switch (seg[0]) {
       case 'inscription':
-        var m = q.match(/role=(\w+)/);
-        if (S.insc.etape === 1) { S.insc.verrou = !!m; if (m) S.insc.role = m[1] === 'ecole' ? 'ecole' : 'enseignant'; }
+        if (!S.inscInit) { S.inscInit = true; entrerInsc(q); }
         html = vueInscription(); break;
       case 'renouvellement': html = (S.role === 'enseignant' || S.role === 'ecole') ? vueRenouv() : (location.hash = '#/', null); break;
       case 'enseignant': html = garde('enseignant', function () { return (VUES_ENS[seg[1] || ''] || vueEnsAccueil)(); }); break;
       case 'ecole': html = garde('ecole', function () { return seg[1] === 'profil' ? vueFiche(seg[2]) : (VUES_ECO[seg[1] || ''] || vueEcoAccueil)(); }); break;
       case 'admin': html = garde('admin', function () {
-          if (seg[1] === 'enseignants') { S.admMot = ''; S.admLim = 50; return vueAdmEnseignants(seg[2] === 'v' ? decodeURIComponent(seg[3] || '') : '', seg[4] === 'm' ? decodeURIComponent(seg[5] || '') : ''); } if (!S.caisse.du) { var pd = periodeDefaut(); S.caisse.du = pd.du; S.caisse.au = pd.au; } return seg[1] === 'enseignant' ? vueAdmFiche(seg[2]) : (VUES_ADM[seg[1] || ''] || vueAdmAccueil)(); }); break;
+          if (!S.caisse.du) { var pd = periodeDefaut(); S.caisse.du = pd.du; S.caisse.au = pd.au; }
+          var s1 = seg[1] || '';
+          if (s1 === 'enseignants' && (seg[2] === 'v' || seg[2] === 'parcours')) { S.admMot = ''; S.admLim = 50; return vueAdmEnseignants(seg[2] === 'v' ? decodeURIComponent(seg[3] || '') : '', seg[4] === 'm' ? decodeURIComponent(seg[5] || '') : ''); }
+          if (s1 === 'enseignant') return vueAdmFiche(seg[2]);
+          if (s1 === 'ecole') return vueAdmEcole(decodeURIComponent(seg[2] || ''));
+          appliquerRequete(s1, q, hash);
+          return (VUES_ADM[s1] || vueAdmAccueil)();
+        }); break;
       default: html = vueAccueil();
     }
     if (html !== null) { app.innerHTML = html; ajouterYeux(app); window.scrollTo(0, 0); }
@@ -1449,7 +2397,8 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
   function rendre() { var y = window.scrollY; route(); window.scrollTo(0, y); }
 
   window.addEventListener('hashchange', function () {
-    if ((location.hash || '').indexOf('#/inscription') === 0) S.insc = { role: S.insc.role, moyen: S.insc.moyen, etape: 1, recu: null, photo: '' };
+    if ((location.hash || '').indexOf('#/inscription') === 0) entrerInsc(location.hash.split('?')[1] || '');
+    S.payErr = null;
     if ((location.hash || '').indexOf('#/renouvellement') !== 0 && S.renouv.etape === 3) S.renouv = { moyen: 'orange', etape: 1, momo: '' };
     if ((location.hash || '#/').indexOf('#/') === 0) { S.erreurs = {}; S.recuVisible = false; route(); }
   });
@@ -1463,40 +2412,18 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
     if (type === 'enseignant' || type === 'ecole') {
       var ident = val('id').toLowerCase(), mdp = f.elements.mdp.value;
       var cree = trouverCompte(ident);
-      if (cree && cree.role === type && cree.mdpH === hacher(mdp)) {
+      S.payErr = null;
+      if (cree && cree.role === type && cree.mdpH === hacher(mdp) && cree.pay && cree.pay.st !== 'ok') {
+        S.erreurs = {}; S.erreurs[type] = true; S.payErr = { type: type, ident: cree.ident, st: cree.pay.st }; rendre();
+      } else if (cree && cree.role === type && cree.mdpH === hacher(mdp)) {
         setUser(cree.ident); setRole(type); S.erreurs = {}; location.hash = type === 'enseignant' ? '#/enseignant' : '#/ecole';
       } else { S.erreurs = {}; S.erreurs[type] = true; rendre(); }
     } else if (type === 'admin') {
       if (hAdm('id', val('id').toLowerCase()) === ADM.id && hAdm('mdp', f.elements.mdp.value) === ADM.mdp && hAdm('code', val('code')) === ADM.code) {
-        setRole('admin'); S.erreurs = {}; S.adminOuvert = false; location.hash = '#/admin';
+        setRole('admin'); journal('connexion', L('Connexion à l’administration', 'Admin sign-in')); S.erreurs = {}; S.adminOuvert = false; location.hash = '#/admin';
       } else { S.erreurs = { admin: true }; rendre(); }
-    } else if (type === 'inscription') {
-      var I = S.insc, ens = I.role === 'enseignant', now = new Date(), fin = new Date(now);
-      var errMdp = document.getElementById('i-mdp-err');
-      if (f.elements.mdp.value !== f.elements.mdp2.value) {
-        errMdp.textContent = L('Les deux mots de passe ne sont pas identiques. Vérifiez-les.', 'The two passwords do not match. Please check them.'); errMdp.hidden = false;
-        document.getElementById('i-mdp-ok').hidden = true;
-        f.elements.mdp2.focus(); return;
-      }
-      var id2 = val('ident').toLowerCase(), errId = document.getElementById('i-id-err');
-      if (identPris(id2)) {
-        errId.textContent = L('Cet identifiant est déjà utilisé. Choisissez-en un autre.', 'This username is already taken. Choose another one.'); errId.hidden = false;
-        f.elements.ident.focus(); return;
-      }
-      I.ident = id2;
-      I.data = { mdpH: hacher(f.elements.mdp.value), tel: val('tel'), nom: val('nom').toUpperCase(), prenoms: val('prenoms'), diplome: val('diplome'), matiere: val('matiere'), ville: val('ville'), commune: val('commune'), ecole: val('ecole'), directeur: val('directeur'), numero: val('numero'), photo: S.insc.photo || '' };
-      fin.setFullYear(fin.getFullYear() + 1); fin.setDate(fin.getDate() - 1);
-      I.recu = {
-        num: 'EP-' + now.getFullYear() + '-' + String(now.getTime()).slice(-6),
-        date: date(now) + ' à ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2),
-        client: ens ? (val('nom').toUpperCase() + ' ' + val('prenoms')) : val('ecole'),
-        formule: ens ? 'Enseignant' : 'École',
-        periode: date(now) + ' au ' + date(fin),
-        moyen: I.moyen === 'orange' ? 'Orange Money' : 'Wave',
-        ref: (I.moyen === 'orange' ? 'OM-' : 'WV-') + String(now.getTime()).slice(-5),
-        montant: ens ? PRIX_ENS : PRIX_ECO
-      };
-      I.etape = 2; rendre(); window.scrollTo(0, 0);
+    } else if (type === 'insc') {
+      soumettreInsc(f);
     } else if (type === 'profil') {
       var p = profilActuel();
       p.nom = val('nom').toUpperCase(); p.prenoms = val('prenoms');
@@ -1507,6 +2434,7 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       p.matieres = Array.prototype.slice.call(f.querySelectorAll('input[name=matieres]:checked')).map(function (x) { return x.value; });
       p.diplomes = [[p.diplome, p.specialite || p.matieres[0] || '']];
       if (S.user) majCompte(S.user, function (c) { var copie = JSON.parse(JSON.stringify(p)); delete copie.id; c.ens = copie; });
+      journal('profil', L('Profil modifié : ', 'Profile edited: ') + p.prenoms + ' ' + p.nom, p.id);
       rendre();
       toast(L('Profil enregistré.', 'Profile saved.'));
     } else if (type === 'renouveler') {
@@ -1522,14 +2450,14 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       v = v.charAt(0).toUpperCase() + v.slice(1);
       if (VILLES.some(function (x) { return x.toLowerCase() === v.toLowerCase(); })) { toast(L('Cette ville existe déjà.', 'This city already exists.')); return; }
       var pv = lireParams(); pv.villes.push(v); ecrireParams(pv); chargerParams();
-      rendre(); toast(L('Ville ajoutée : ', 'City added: ') + v);
+      journal('parametre', L('Ville ajoutée : ', 'City added: ') + v); rendre(); toast(L('Ville ajoutée : ', 'City added: ') + v);
     } else if (type === 'matiere') {
       var fr = val('fr').replace(/\s+/g, ' '), en = val('en').replace(/\s+/g, ' ');
       if (!fr) return;
       fr = fr.charAt(0).toUpperCase() + fr.slice(1);
       if (MATIERES.some(function (x) { return x.toLowerCase() === fr.toLowerCase(); })) { toast(L('Cette matière existe déjà.', 'This subject already exists.')); return; }
       var pm = lireParams(); pm.matieres.push({ fr: fr, en: en }); ecrireParams(pm); chargerParams();
-      rendre(); toast(L('Matière ajoutée : ', 'Subject added: ') + mat(fr));
+      journal('parametre', L('Matière ajoutée : ', 'Subject added: ') + fr); rendre(); toast(L('Matière ajoutée : ', 'Subject added: ') + mat(fr));
     }
   });
 
@@ -1537,12 +2465,12 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
     if (ev.target.type === 'file' && ev.target.name === 'photo') {
       var tf = ev.target.form && ev.target.form.getAttribute('data-form');
       lirePhoto(ev.target.files[0], function (data) {
-        var ap = document.getElementById('photo-apercu'); if (ap) ap.innerHTML = '<img src="' + data + '" alt="">';
+        var ap = document.getElementById('photo-apercu'); if (ap && tf !== 'insc') ap.innerHTML = '<img src="' + data + '" alt="">';
         if (tf === 'profil') {
           var pp = profilActuel(); pp.photo = data;
           if (S.user) majCompte(S.user, function (c) { if (c.ens) c.ens.photo = data; });
           toast(L('Photo mise à jour.', 'Photo updated.'));
-        } else S.insc.photo = data;
+        } else { S.insc.photo = data; majZonePhoto(); }
       });
       return;
     }
@@ -1585,14 +2513,18 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       case 'deconnexion': setRole(null); setUser(null); S.recuVisible = false; location.hash = '#/'; toast(L('Vous êtes déconnecté.', 'You are signed out.')); break;
       case 'toggle-admin': S.adminOuvert = !S.adminOuvert; rendre(); if (S.adminOuvert) { var i = document.getElementById('adm-id'); if (i) { i.scrollIntoView({ behavior: 'smooth' }); i.focus({ preventScroll: true }); } } break;
       case 'oubli': ev.preventDefault(); toast(L('Démo : un code de réinitialisation serait envoyé par SMS.', 'Demo: a reset code would be sent by SMS.')); break;
-      case 'insc-role': S.insc.role = v; rendre(); break;
-      case 'insc-moyen': S.insc.moyen = v; rendre(); break;
-      case 'insc-confirmer': creerCompte(); S.insc.etape = 3; rendre(); window.scrollTo(0, 0); break;
-      case 'insc-connexion': setRole(S.insc.role); setUser(S.insc.ident); S.insc = { role: 'enseignant', moyen: 'orange', etape: 1, recu: null, photo: '' }; location.hash = S.role === 'ecole' ? '#/ecole' : '#/enseignant'; toast(L('Bienvenue sur EnseignPro !', 'Welcome to EnseignPro!')); break;
+      case 'insc-role': S.insc.role = v; S.insc.t = {}; brouillonEcrire(); rendre(); break;
+      case 'insc-moyen': S.insc.moyen = v; brouillonEcrire(); rendre(); break;
+      case 'insc-photo-suppr': S.insc.photo = ''; majZonePhoto(); break;
+      case 'insc-statut': (function () { var bt = document.getElementById('insc-maj'); if (bt) { bt.disabled = true; bt.textContent = L('Vérification…', 'Checking…'); } setTimeout(function () { rendre(); toast(L('Statut actualisé.', 'Status refreshed.')); }, 400); })(); break;
+      case 'insc-statut-voir': reprendreStatut(v); break;
+      case 'insc-reessayer': S.insc.retry = true; S.insc.client = (trouverCompte(S.insc.ident) || { pay: {} }).pay.client; S.insc.etape = 3; S.insc.f = { momo: (trouverCompte(S.insc.ident) || { pay: {} }).pay.momo || '' }; rendre(); window.scrollTo(0, 0); break;
+      case 'insc-connexion': (function () { var c = trouverCompte(S.insc.ident); if (!c || !c.pay || c.pay.st !== 'ok') { rendre(); return; } setRole(c.role); setUser(c.ident); S.insc = nouvelleInsc(); location.hash = c.role === 'ecole' ? '#/ecole' : '#/enseignant'; toast(L('Bienvenue sur EnseignPro !', 'Welcome to EnseignPro!')); })(); break;
+      case 'pay-adm': statuerPaiement(b.getAttribute('data-id'), v); rendre(); toast(v === 'ok' ? L('Paiement confirmé. Le compte est activé.', 'Payment confirmed. The account is active.') : L('Paiement marqué comme échoué.', 'Payment marked as failed.')); break;
       case 'renouv-moyen': S.renouv.moyen = v; rendre(); break;
       case 'renouv-retour': S.renouv.etape = 1; rendre(); break;
       case 'renouv-valider': renouveler(); S.renouv.etape = 3; rendre(); window.scrollTo(0, 0); toast(L('Paiement confirmé. Reçu généré.', 'Payment confirmed. Receipt issued.')); break;
-      case 'insc-retour': S.insc.etape = 1; rendre(); break;
+      case 'insc-retour': S.insc.etape = Math.max(1, S.insc.etape - 1); if (S.insc.retry && S.insc.etape < 3) { S.insc.retry = false; S.insc.etape = 4; } rendre(); window.scrollTo(0, 0); break;
       case 'plus': S.limite = (S.limite || 24) + 24; document.getElementById('resultats').innerHTML = resultatsHTML(); break;
       case 'caisse-rapide': (function () {
         var f = new Date(), d = new Date();
@@ -1604,27 +2536,27 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
         var q = function (x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; };
         var lignes = [['Date', 'Qui', 'Type', 'Moyen', 'Reference', 'Montant (F CFA)', 'Statut'].map(q).join(';')].concat(txPeriode().map(function (p) { return [p.date, p.compte, p.type, p.moyen, p.ref, p.m, p.st].map(q).join(';'); }));
         var blob = new Blob(['\ufeff' + lignes.join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = 'caisse-enseignpro.csv'; document.body.appendChild(a); a.click(); a.remove();
+        a.href = URL.createObjectURL(blob); a.download = 'caisse-enseignpro.csv'; document.body.appendChild(a); a.click(); a.remove(); journal('finance', L('Export de la caisse (CSV)', 'Cash desk export (CSV)'));
       })(); break;
       case 'adm-plus': S.admLim += 30; document.getElementById('adm-liste').innerHTML = listeAdmEns(); break;
       case 'voir-recu': S.recuVisible = !S.recuVisible; rendre(); break;
       case 'imprimer': window.print(); break;
-      case 'interet': S.ens.interets[v] = !S.ens.interets[v]; ecrireJSON('ep_int_' + S.user, S.ens.interets); rendre(); if (S.ens.interets[v]) toast(L('Votre intérêt a été envoyé à l’école.', 'Your interest was sent to the school.')); break;
+      case 'interet': S.ens.interets[v] = S.ens.interets[v] ? false : Date.now(); ecrireJSON('ep_int_' + S.user, S.ens.interets); rendre(); if (S.ens.interets[v]) toast(L('Votre intérêt a été envoyé à l’école.', 'Your interest was sent to the school.')); break;
       case 'dispo': profilActuel().dispo = v; if (S.user) majCompte(S.user, function (c) { if (c.ens) c.ens.dispo = v; }); rendre(); toast(L('Disponibilité mise à jour.', 'Availability updated.')); break;
       case 'visible': (function () { var p = profilActuel(); p.visible = p.visible === false; if (S.user) majCompte(S.user, function (c) { if (c.ens) c.ens.visible = p.visible; }); })(); rendre(); break;
       case 'favori': S.favoris[v] = !S.favoris[v]; if (!S.favoris[v]) delete S.favoris[v]; ecrireJSON('ep_fav_' + S.user, S.favoris); rendre(); break;
       case 'besoin-suppr':
         ecrireJSON(CLE_BESOINS, lireJSON(CLE_BESOINS, []).filter(function (o) { return o.id !== v; }));
         offres = offres.filter(function (o) { return o.id !== v; }); rendre(); toast(L('Besoin retiré.', 'Post removed.')); break;
-      case 'ville-suppr': (function () { var p = lireParams(); p.villes = p.villes.filter(function (x) { return x !== v; }); ecrireParams(p); chargerParams(); })(); rendre(); toast(L('Ville supprimée.', 'City deleted.')); break;
-      case 'matiere-suppr': (function () { var p = lireParams(); p.matieres = p.matieres.filter(function (x) { return x.fr !== v; }); ecrireParams(p); chargerParams(); })(); rendre(); toast(L('Matière supprimée.', 'Subject deleted.')); break;
-      case 'ecole-st': ecolesAValider.forEach(function (e) { if (e.id === b.getAttribute('data-id')) e.st = v; });
-        if (b.getAttribute('data-id').indexOf('u_') === 0) majCompte(b.getAttribute('data-id').slice(2), function (c) { if (c.ecole) c.ecole.st = v; }); rendre(); toast(v === 'ok' ? L('École validée.', 'School approved.') : L('École refusée.', 'School rejected.')); break;
-      case 'dip-st': diplomesAVerifier.forEach(function (d) { if (d.id === b.getAttribute('data-id')) d.st = v; });
-        (function (id) {
-          profils.forEach(function (p) { if (p.id === id) p.verifie = v === 'ok'; });
-          if (id.indexOf('u_') === 0) majCompte(id.slice(2), function (c) { c.dipSt = v; if (c.ens) c.ens.verifie = v === 'ok'; });
-        })(b.getAttribute('data-id')); rendre(); toast(v === 'ok' ? L('Diplôme marqué comme vérifié.', 'Diploma marked as verified.') : L('Diplôme rejeté.', 'Diploma rejected.')); break;
+      case 'ville-suppr': (function () { var p = lireParams(); p.villes = p.villes.filter(function (x) { return x !== v; }); ecrireParams(p); chargerParams(); journal('parametre', L('Ville supprimée : ', 'City deleted: ') + v); })(); rendre(); toast(L('Ville supprimée.', 'City deleted.')); break;
+      case 'matiere-suppr': (function () { var p = lireParams(); p.matieres = p.matieres.filter(function (x) { return x.fr !== v; }); ecrireParams(p); chargerParams(); journal('parametre', L('Matière supprimée : ', 'Subject deleted: ') + v); })(); rendre(); toast(L('Matière supprimée.', 'Subject deleted.')); break;
+      case 'ecole-st': majEcole(b.getAttribute('data-id'), v); rendre(); toast(v === 'ok' ? L('École validée.', 'School approved.') : L('École refusée.', 'School rejected.')); break;
+      case 'dip-st': case 'ens-st': majDiplome(b.getAttribute('data-id'), v); rendre(); toast(v === 'ok' ? L('Enseignant validé, diplôme vérifié.', 'Teacher approved, diploma verified.') : L('Diplôme rejeté.', 'Diploma rejected.')); break;
+      case 'susp': suspendre(b.getAttribute('data-t'), b.getAttribute('data-id'), v === '1'); rendre(); toast(v === '1' ? L('Compte suspendu.', 'Account suspended.') : L('Compte réactivé.', 'Account reactivated.')); break;
+      case 'pg': (function () { var k = b.getAttribute('data-k'); S.pg[k] = (S.pg[k] || 1) + parseInt(v, 10); var c = document.getElementById('res-' + k); if (c) { c.innerHTML = RES[k](); c.scrollIntoView({ block: 'start' }); } })(); break;
+      case 'per': S.per[b.getAttribute('data-k')].p = v; rendre(); break;
+      case 'export': exporter(b.getAttribute('data-k'), b.getAttribute('data-f')); break;
+      case 'journal-vider': if (window.confirm(L('Vider tout le journal d’activité ?', 'Clear the whole activity log?'))) { ecrireJSON(JOURNAL_CLE, []); rendre(); toast(L('Journal vidé.', 'Log cleared.')); } break;
       case 'toast': toast(v); break;
     }
   });
@@ -1651,33 +2583,126 @@ tfoot td{border-top:1px solid var(--bord);border-bottom:none;background:var(--th
       boite.appendChild(b);
     });
   }
+  /* ---------- Inscription : saisie, validation, création du compte ---------- */
+  function nouvelleInsc(role) { return { role: role || 'enseignant', moyen: 'orange', etape: 1, f: {}, t: {}, photo: '', ident: '', verrou: false, retry: false }; }
+  function brouillonLire() { try { return JSON.parse(sessionStorage.getItem(BROUILLON) || 'null'); } catch (e) { return null; } }
+  function brouillonEcrire() {
+    try { var f = {}; for (var k in S.insc.f) { if (k !== 'mdp' && k !== 'mdp2' && k !== 'cgu' && k !== 'consent') f[k] = S.insc.f[k]; } sessionStorage.setItem(BROUILLON, JSON.stringify({ role: S.insc.role, moyen: S.insc.moyen, f: f })); } catch (e) {}
+  }
+  function brouillonEffacer() { try { sessionStorage.removeItem(BROUILLON); } catch (e) {} }
+  function entrerInsc(q) {
+    var I = S.insc, m = /role=(\w+)/.exec(q || '');
+    if (S.garderInsc) { S.garderInsc = false; return; }
+    var b = brouillonLire(); S.insc = nouvelleInsc(m ? (m[1] === 'ecole' ? 'ecole' : 'enseignant') : (b && b.role));
+    if (m) S.insc.verrou = true;
+    if (b && (!m || b.role === S.insc.role)) { S.insc.f = b.f || {}; S.insc.moyen = b.moyen || 'orange'; }
+  }
+  function creerRef(moyen) { return (moyen === 'orange' ? 'OM-' : 'WV-') + String(Date.now()).slice(-5); }
+  function horodatage() { var n = new Date(); return date(n) + ' à ' + ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); }
+  function payerInsc() {
+    var I = S.insc, ens = I.role === 'enseignant', om = I.moyen === 'orange', moyen = om ? 'Orange Money' : 'Wave', prix = ens ? PRIX_ENS : PRIX_ECO;
+    var pay = { st: 'attente', moyen: moyen, momo: telFmt(fi('momo')), ref: creerRef(I.moyen), montant: prix, date: horodatage(), client: I.retry ? I.client : nomClient() };
+    if (I.retry) {
+      var anc = trouverCompte(I.ident); if (!anc || !anc.pay || anc.pay.st !== 'ko') { I.retry = false; return; }
+      majCompte(I.ident, function (c) { c.pay = pay; });
+      var tx = paiements.filter(function (p) { return p.ident === I.ident && p.st === 'ko'; })[0];
+      if (tx) { tx.st = 'attente'; tx.moyen = moyen; tx.ref = pay.ref; tx.date = pay.date.split(' ')[0]; }
+      journal('paiement', L('Nouvelle demande de paiement : ', 'New payment request: ') + pay.ref, I.ident);
+      I.retry = false;
+    } else {
+      var id = String(fi('ident')).trim().toLowerCase();
+      if (identPris(id)) { I.etape = 2; rendre(); montrerErr('ident', verifier('ident')); return; }
+      I.ident = id;
+      var c = { ident: id, mdpH: hacher(fi('mdp')), role: I.role, tel: telFmt(fi('tel')), cree: new Date().toISOString(), recu: null, pay: pay };
+      if (ens) {
+        var vv = fi('ville');
+        c.ens = { nom: String(fi('nom')).trim().toUpperCase(), prenoms: String(fi('prenoms')).trim(), v: vv, c: vv === 'Abidjan' ? fi('commune') : '', diplome: fi('diplome'), specialite: '', exp: 0, matieres: fi('matiere') ? [fi('matiere')] : [], verifie: false, dispo: 'immediat', visible: true, naissance: '', matricule: '', photo: I.photo || '', diplomes: [[fi('diplome'), fi('matiere') || '']] };
+        c.dipSt = 'attente';
+      } else {
+        c.ecole = { nom: String(fi('ecole')).trim(), directeur: String(fi('directeur')).trim(), numero: String(fi('numero')).trim(), ville: fi('ville'), st: 'attente' };
+      }
+      var l = lireComptes(); l.push(c); I.sauve = ecrireComptes(l); integrerCompte(c);
+      journal('inscription', (ens ? L('Nouvelle inscription enseignant : ', 'New teacher sign-up: ') : L('Nouvelle inscription école : ', 'New school sign-up: ')) + pay.client, id);
+    }
+    brouillonEffacer(); I.f = {}; I.t = {}; I.etape = 4; rendre(); window.scrollTo(0, 0);
+  }
+  /* Confirmation ou échec d’un paiement : réservé à l’administrateur */
+  function statuerPaiement(ident, st) {
+    var c = trouverCompte(ident); if (!c || !c.pay || c.pay.st !== 'attente') return;
+    var now = new Date(), fin = new Date(now); fin.setFullYear(fin.getFullYear() + 1); fin.setDate(fin.getDate() - 1);
+    majCompte(ident, function (x) {
+      x.pay.st = st;
+      if (st === 'ok') {
+        x.recu = { num: 'EP-' + now.getFullYear() + '-' + String(now.getTime()).slice(-6), date: horodatage(), client: x.pay.client, formule: x.role === 'ecole' ? 'École' : 'Enseignant', periode: date(now) + ' au ' + date(fin), moyen: x.pay.moyen, ref: x.pay.ref, montant: x.pay.montant };
+      }
+    });
+    paiements.forEach(function (p) { if (p.ident === ident && p.st === 'attente') { p.st = st; if (st === 'ok') p.date = date(now); } });
+    journal('paiement', (st === 'ok' ? L('Paiement confirmé : ', 'Payment confirmed: ') : L('Paiement marqué échoué : ', 'Payment marked failed: ')) + c.pay.ref + ' · ' + c.pay.client, ident);
+  }
+  function messageConnexion(type, faux, E) {
+    var P = S.payErr;
+    if (E[type] && P && P.type === type) {
+      var m = P.st === 'ko' ? L('Votre paiement a échoué. Relancez-le pour activer votre compte.', 'Your payment failed. Send it again to activate your account.') : L('Votre paiement est en attente de confirmation. La connexion s’ouvrira dès sa confirmation.', 'Your payment is awaiting confirmation. Sign-in will open as soon as it is confirmed.');
+      return '<p class="erreur" role="alert">' + m + '</p><button type="button" class="lien-btn" data-action="insc-statut-voir" data-v="' + esc(P.ident) + '">' + L('Voir l’état de mon inscription', 'See my registration status') + '</button>';
+    }
+    return E[type] ? '<p class="erreur" role="alert">' + faux + '</p>' : '';
+  }
+  function reprendreStatut(ident) {
+    var c = trouverCompte(ident); if (!c) return;
+    S.insc = nouvelleInsc(c.role); S.insc.ident = ident; S.insc.etape = 4; S.insc.sauve = true; S.garderInsc = true;
+    if (location.hash.indexOf('#/inscription') === 0) { S.garderInsc = false; rendre(); window.scrollTo(0, 0); } else location.hash = '#/inscription';
+  }
+  function soumettreInsc(f) {
+    var I = S.insc, ch = champsEtape(I.etape), premier = null;
+    ch.forEach(function (n) { I.t[n] = true; var m = verifier(n); montrerErr(n, m); if (m && !premier) premier = n; });
+    if (premier) { var el = document.getElementById('i-' + premier); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
+    if (I.etape < 3) { I.etape++; brouillonEcrire(); rendre(); window.scrollTo(0, 0); var h = document.querySelector('.insc-tete h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } return; }
+    var b = document.getElementById('insc-suite'); if (b) { b.disabled = true; b.textContent = L('Envoi en cours…', 'Sending…'); }
+    setTimeout(payerInsc, 350);
+  }
+  var minuteurId = null;
+  function majIdent() {
+    var v = String(fi('ident')).trim(), ok = document.getElementById('ok-ident');
+    if (!ok) return;
+    ok.hidden = true;
+    if (!v) { montrerErr('ident', ''); return; }
+    var m = verifier('ident');
+    if (m) { if (S.insc.t.ident || identPris(v)) montrerErr('ident', m); return; }
+    montrerErr('ident', ''); ok.hidden = false;
+  }
   document.addEventListener('input', function (ev) {
-    var n = ev.target.name, f = ev.target.form;
-    if (!f || f.getAttribute('data-form') !== 'inscription' || (n !== 'mdp' && n !== 'mdp2')) return;
-    var a = f.elements.mdp.value, b = f.elements.mdp2.value;
-    var err = document.getElementById('i-mdp-err'), ok = document.getElementById('i-mdp-ok');
-    if (!b) { err.hidden = true; ok.hidden = true; return; }
-    if (a === b) { err.hidden = true; ok.hidden = a.length < 8; }
-    else if (b.length >= a.length) { err.textContent = L('Les deux mots de passe ne sont pas identiques.', 'The two passwords do not match.'); err.hidden = false; ok.hidden = true; }
-    else { err.hidden = true; ok.hidden = true; }
+    var t = ev.target, f = t.form; if (!f || f.getAttribute('data-form') !== 'insc' || !t.name || t.type === 'file') return;
+    var n = t.name, I = S.insc; I.f[n] = t.type === 'checkbox' ? t.checked : t.value;
+    if (n === 'ident') { clearTimeout(minuteurId); minuteurId = setTimeout(majIdent, 250); }
+    else if (n === 'mdp') {
+      var fo = document.getElementById('force'); if (fo) { var tmp = document.createElement('div'); tmp.innerHTML = forceHTML(t.value); fo.parentNode.replaceChild(tmp.firstChild, fo); }
+      if (I.t.mdp) montrerErr('mdp', verifier('mdp'));
+      if (I.f.mdp2) { var m2 = verifier('mdp2'), ok = document.getElementById('ok-mdp2'); if (I.t.mdp2 || !m2) montrerErr('mdp2', m2); if (ok) ok.hidden = !!m2; }
+    } else if (n === 'mdp2') {
+      var mm = verifier('mdp2'), o2 = document.getElementById('ok-mdp2');
+      if (o2) o2.hidden = !!mm || !t.value;
+      if (!mm) montrerErr('mdp2', ''); else if (t.value.length >= String(I.f.mdp || '').length) montrerErr('mdp2', mm);
+    } else if (I.t[n] && t.type !== 'checkbox') montrerErr(n, verifier(n));
+    if (t.type === 'checkbox') montrerErr(n, verifier(n));
+    if (n !== 'mdp' && n !== 'mdp2') brouillonEcrire();
+  });
+  document.addEventListener('focusout', function (ev) {
+    var t = ev.target, f = t.form; if (!f || f.getAttribute('data-form') !== 'insc' || !t.name || t.type === 'file' || t.type === 'checkbox') return;
+    var n = t.name, I = S.insc;
+    if (n === 'tel' || n === 'momo') { var d = normTel(t.value); if (d.length === 10 && telValide(t.value)) { t.value = telFmt(t.value); I.f[n] = t.value; } }
+    if (n === 'ident') { I.t.ident = !!t.value; majIdent(); return; }
+    if (!t.value && !I.t[n]) return;
+    I.t[n] = true; montrerErr(n, verifier(n));
+  });
+  document.addEventListener('change', function (ev) {
+    var t = ev.target, f = t.form; if (!f || f.getAttribute('data-form') !== 'insc' || t.tagName !== 'SELECT') return;
+    S.insc.f[t.name] = t.value; S.insc.t[t.name] = true; brouillonEcrire();
+    if (t.name === 'ville') { rendre(); var e = document.getElementById('i-ville'); if (e) e.focus({ preventScroll: true }); }
+    else montrerErr(t.name, verifier(t.name));
   });
 
-  function creerCompte() {
-    var I = S.insc, d = I.data || {}, ens = I.role === 'enseignant';
-    if (!I.ident || trouverCompte(I.ident)) return;
-    var c = { ident: I.ident, mdpH: d.mdpH, role: I.role, tel: d.tel, cree: new Date().toISOString(), recu: I.recu };
-    if (ens) {
-      c.ens = { nom: d.nom, prenoms: d.prenoms, v: d.ville, c: d.ville === 'Abidjan' ? d.commune : '', diplome: d.diplome, specialite: '', exp: 0, matieres: d.matiere ? [d.matiere] : [], verifie: false, dispo: 'immediat', visible: true, naissance: '', matricule: '', photo: d.photo || '', diplomes: [[d.diplome, d.matiere || '']] };
-      c.dipSt = 'attente';
-    } else {
-      c.ecole = { nom: d.ecole, directeur: d.directeur, numero: d.numero, ville: d.ville, st: 'attente' };
-    }
-    var l = lireComptes(); l.push(c);
-    I.sauve = ecrireComptes(l);
-    integrerCompte(c);
-  }
-
   lireComptes().forEach(integrerCompte);
+  appliquerEtats();
   lireJSON(CLE_BESOINS, []).forEach(function (b) { offres.unshift(b); });
   if (S.user && !trouverCompte(S.user)) { setUser(null); setRole(null); }
   if ((S.role === 'enseignant' || S.role === 'ecole') && !S.user) setRole(null);
