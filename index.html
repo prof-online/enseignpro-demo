@@ -616,10 +616,17 @@ label.inline input{height:38px;padding:0 10px;border:1px solid var(--bord-2);bor
 :root[data-theme="dark"] .etiq.mu{background:#1C2A40}
 :root[data-theme="dark"] .insc .bt{color:#fff}
 :root[data-theme="dark"] .insc .bt.sec{color:var(--n)}
+/* ===== Bouton retour ===== */
+.btn-retour{position:fixed;right:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#142B4A;color:#fff;font:600 15px/1 'Inter',system-ui,sans-serif;box-shadow:0 4px 14px rgba(20,43,74,.3);cursor:pointer}
+.btn-retour:hover{background:#1D4ED8}.btn-retour:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}.btn-retour[hidden]{display:none}
+@media print{.btn-retour{display:none}}
 /* ===== Espace école (SaaS) ===== */
-.eco,.e-msg{--n:#142B4A;--p:#2563EB;--p-h:#1D4ED8;--pl:#EFF6FF;--bl:#FFFFFF;--fd:#F7F9FC;--t:#172B4D;--t2:#64748B;--ok:#16A34A;--okl:#F0FDF4;--okt:#166534;--wr:#F59E0B;--wrl:#FFFBEB;--wrt:#92400E;--er:#DC2626;--erl:#FEF2F2;--ert:#B91C1C;--bd:#E2E8F0;--bd2:#CBD5E1;--sh:0 1px 2px rgba(20,43,74,.05);font-family:'Inter',system-ui,sans-serif;color:var(--t)}
+.eco,.e-msg,.adm-eko{--n:#142B4A;--p:#2563EB;--p-h:#1D4ED8;--pl:#EFF6FF;--bl:#FFFFFF;--fd:#F7F9FC;--t:#172B4D;--t2:#64748B;--ok:#16A34A;--okl:#F0FDF4;--okt:#166534;--wr:#F59E0B;--wrl:#FFFBEB;--wrt:#92400E;--er:#DC2626;--erl:#FEF2F2;--ert:#B91C1C;--bd:#E2E8F0;--bd2:#CBD5E1;--sh:0 1px 2px rgba(20,43,74,.05);font-family:'Inter',system-ui,sans-serif;color:var(--t)}
 .eco{min-height:100vh;background:var(--fd);display:flex;flex-direction:column}
 .eco *{box-sizing:border-box}
+.adm-eko h2,.adm-eko h3{font-family:'Inter',system-ui,sans-serif;color:var(--n);letter-spacing:-.01em;margin:0}
+.adm-eko{display:flex;flex-direction:column;gap:20px;color:var(--t)}
+.adm-eko a{color:inherit}
 .eco h1,.eco h2,.eco h3{font-family:'Inter',system-ui,sans-serif;color:var(--n);letter-spacing:-.01em;margin:0}
 .eco a{color:inherit}
 .eco :focus-visible,.e-msg :focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
@@ -853,6 +860,7 @@ a.e-li:hover .e-li-t b{color:var(--p)}
 .bl{max-width:78%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.45}.bl p{margin:0;overflow-wrap:anywhere}.bl small{display:block;margin-top:4px;font-size:11.5px;opacity:.75}
 .bl.moi{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:4px}
 .bl.eux{align-self:flex-start;background:var(--bl);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.ek.bl{max-width:none;padding:16px 18px;font-size:inherit;line-height:inherit;border-radius:14px}.ek.bl small{display:inline;margin:0;font-size:inherit;opacity:1}
 .cv-f{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--bd);align-items:flex-end}.cv-f textarea{resize:none;padding:10px 12px;min-height:44px}
 .e-msg .eb{--p:#2563EB}
 .e-msg .e-li-t b{font-size:14.5px;font-weight:600;color:var(--n);display:block}.e-msg .e-li-t small{font-size:13px;color:var(--t2);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -913,7 +921,7 @@ a.e-li:hover .e-li-t b{color:var(--p)}
  .pe-grille{grid-template-columns:1fr}.eco .rang{grid-template-columns:minmax(90px,1fr) 1.4fr minmax(34px,auto)}
 }
 /* mode sombre */
-:root[data-theme="dark"] .eco,:root[data-theme="dark"] .e-msg{--bl:#142033;--fd:#0D1522;--t:#E2E8F0;--t2:#94A3B8;--n:#F1F5F9;--pl:#172A4A;--bd:#243349;--bd2:#33465F;--okl:#0F2A1B;--okt:#86EFAC;--wrl:#2B2108;--wrt:#FCD34D;--erl:#2E1417;--ert:#FCA5A5;--p:#3B82F6;--p-h:#60A5FA}
+:root[data-theme="dark"] .eco,:root[data-theme="dark"] .e-msg,:root[data-theme="dark"] .adm-eko{--bl:#142033;--fd:#0D1522;--t:#E2E8F0;--t2:#94A3B8;--n:#F1F5F9;--pl:#172A4A;--bd:#243349;--bd2:#33465F;--okl:#0F2A1B;--okt:#86EFAC;--wrl:#2B2108;--wrt:#FCD34D;--erl:#2E1417;--ert:#FCA5A5;--p:#3B82F6;--p-h:#60A5FA}
 :root[data-theme="dark"] .eco .eb:not(.sec){color:#fff!important}
 :root[data-theme="dark"] .sb-nouvelle{color:#93C5FD}:root[data-theme="dark"] .sb-presel{background:#241B3F;color:#C4B5FD}:root[data-theme="dark"] .sb-examiner,:root[data-theme="dark"] .sb-gris{background:#1C2A40;color:#94A3B8}
 :root[data-theme="dark"] .kb-col{background:#0F1A2B}:root[data-theme="dark"] .e-bascule{background:#0D1522}:root[data-theme="dark"] .tbl tbody tr:hover{background:#17263B}
@@ -1360,20 +1368,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   ];
 
   var ecolesAValider = [
-    { id: 'e1', numero: 'ETAB-00412', nom: 'Groupe scolaire Les Bambins', lieu: 'Abidjan, Marcory', directeur: 'M. Assi', tel: '07 XX XX XX XX', moyen: 'Wave', ref: 'WV-48213', st: 'attente' },
-    { id: 'e2', numero: 'ETAB-00287', nom: 'Collège privé La Réussite', lieu: 'Bouaké', directeur: 'Mme Touré', tel: '05 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90577', st: 'attente' },
-    { id: 'e3', numero: 'ETAB-00155', nom: 'Institut Saint-Michel', lieu: 'Daloa', directeur: 'M. Kouamé', tel: '01 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90612', st: 'attente' }
+    { id: 'e1', numero: 'ETAB-00412', nom: 'Groupe scolaire Les Bambins', lieu: 'Abidjan, Marcory', directeur: 'M. Assi', tel: '07 XX XX XX XX', moyen: 'Wave', ref: 'WV-48213', st: 'ok' },
+    { id: 'e2', numero: 'ETAB-00287', nom: 'Collège privé La Réussite', lieu: 'Bouaké', directeur: 'Mme Touré', tel: '05 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90577', st: 'ok' },
+    { id: 'e3', numero: 'ETAB-00155', nom: 'Institut Saint-Michel', lieu: 'Daloa', directeur: 'M. Kouamé', tel: '01 XX XX XX XX', moyen: 'Orange Money', ref: 'OM-90612', st: 'ok' }
   ];
   var diplomesAVerifier = [
-    { id: 'd1', ini: 'KE', nom: 'Koné Emmanuel', diplome: 'Master', matiere: 'SVT', matricule: 'DEMO-0004', st: 'attente' },
-    { id: 'd2', ini: 'AS', nom: 'Aka Sandrine', diplome: 'Licence', matiere: 'Français', matricule: 'DEMO-0009', st: 'attente' },
-    { id: 'd3', ini: 'OM', nom: 'Ouattara Moussa', diplome: 'CAPES', matiere: 'Anglais', matricule: 'DEMO-0010', st: 'attente' }
+    { id: 'd1', ini: 'KE', nom: 'Koné Emmanuel', diplome: 'Master', matiere: 'SVT', matricule: 'DEMO-0004', st: 'ok' },
+    { id: 'd2', ini: 'AS', nom: 'Aka Sandrine', diplome: 'Licence', matiere: 'Français', matricule: 'DEMO-0009', st: 'ok' },
+    { id: 'd3', ini: 'OM', nom: 'Ouattara Moussa', diplome: 'CAPES', matiere: 'Anglais', matricule: 'DEMO-0010', st: 'ok' }
   ];
   var paiements = [
     { date: '03/12/2026', compte: 'Institut Saint-Michel', type: 'École', moyen: 'Orange Money', m: PRIX_ECO, ref: 'OM-90612', st: 'ok' },
     { date: '03/12/2026', compte: 'Aka Sandrine', type: 'Enseignant', moyen: 'Wave', m: PRIX_ENS, ref: 'WV-48250', st: 'ok' },
     { date: '02/12/2026', compte: 'Collège privé La Réussite', type: 'École', moyen: 'Orange Money', m: PRIX_ECO, ref: 'OM-90577', st: 'ok' },
-    { date: '02/12/2026', compte: 'Ouattara Moussa', type: 'Enseignant', moyen: 'Orange Money', m: PRIX_ENS, ref: 'OM-90560', st: 'attente' },
+    { date: '02/12/2026', compte: 'Ouattara Moussa', type: 'Enseignant', moyen: 'Orange Money', m: PRIX_ENS, ref: 'OM-90560', st: 'ok' },
     { date: '01/12/2026', compte: 'Groupe scolaire Les Bambins', type: 'École', moyen: 'Wave', m: PRIX_ECO, ref: 'WV-48213', st: 'ok' },
     { date: '01/12/2026', compte: 'Koné Emmanuel', type: 'Enseignant', moyen: 'Wave', m: PRIX_ENS, ref: 'WV-48199', st: 'ko' }
   ];
@@ -1437,17 +1445,40 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     ident = ident.toLowerCase();
     return hAdm('id', ident) === ADM.id || !!trouverCompte(ident);
   }
+
+  /* ---------- Année scolaire et abonnements ---------- */
+  var CLE_ANNEE = 'ep_annee_v1';
+  function lireAnnee() { var a = {}; try { a = JSON.parse(localStorage.getItem(CLE_ANNEE) || '{}') || {}; } catch (e) {} return { debut: a.debut || '2026-09-01', fin: a.fin || '2027-06-30', coupe: a.coupe || 0 }; }
+  function ecrireAnnee(a) { try { localStorage.setItem(CLE_ANNEE, JSON.stringify(a)); return true; } catch (e) { return false; } }
+  function isoDate(x) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(x || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function anneeFinie() { var f = isoDate(lireAnnee().fin); return !!f && f.getTime() + MS_J <= Date.now(); }
+  function aboActif(c) {
+    if (!c || !c.recu) return false;
+    var a = lireAnnee(), r = c.recu, ts = r.ts || (parseFr(String(r.date || '').split(' ')[0]) || new Date(0)).getTime();
+    if (ts <= a.coupe) return false;
+    var f = r.cycle ? isoDate(a.fin) : parseFr(String(r.periode || '').split(' au ')[1]);
+    if (r.cycle && r.cycle !== a.debut) return false;
+    return !f || f.getTime() + MS_J > Date.now();
+  }
+  function creerRecu(role, client, moyen, ref, montant) {
+    var a = lireAnnee(), now = new Date(), d = isoDate(a.debut), f = isoDate(a.fin) || now, debut = d && d > now ? d : now;
+    return { num: 'EP-' + now.getFullYear() + '-' + String(now.getTime()).slice(-6), date: horodatage(), ts: now.getTime(), cycle: a.debut, client: client, formule: role === 'ecole' ? 'École' : 'Enseignant', periode: date(debut) + ' au ' + date(f), moyen: moyen, ref: ref, montant: montant };
+  }
+  function libAnnee() { var a = lireAnnee(), d = isoDate(a.debut), f = isoDate(a.fin); return d && f ? date(d) + ' ' + L('au', 'to') + ' ' + date(f) : '—'; }
   function integrerCompte(c) {
     var id = 'u_' + c.ident;
     if (c.pay) paiements.unshift({ date: (c.recu ? c.recu.date : c.pay.date).split(' ')[0], compte: c.pay.client, type: c.role === 'ecole' ? 'École' : 'Enseignant', moyen: c.pay.moyen, m: c.pay.montant, ref: c.pay.ref, st: c.pay.st, ident: c.ident });
-    else if (c.recu) paiements.unshift({ date: c.recu.date.split(' ')[0], compte: c.recu.client, type: c.role === 'ecole' ? 'École' : 'Enseignant', moyen: c.recu.moyen, m: c.recu.montant, ref: c.recu.ref, st: 'ok' });
+    [c.recu].concat(c.hist || []).forEach(function (r) {
+      if (!r || (c.pay && c.pay.ref === r.ref)) return;
+      paiements.unshift({ date: String(r.date).split(' ')[0], compte: r.client, type: c.role === 'ecole' ? 'École' : 'Enseignant', moyen: r.moyen, m: r.montant, ref: r.ref, st: 'ok', ident: c.ident });
+    });
     if (c.renouv) paiements.unshift({ date: c.renouv.date.split(' ')[0], compte: c.renouv.client, type: c.role === 'ecole' ? 'École' : 'Enseignant', moyen: c.renouv.moyen, m: c.renouv.montant, ref: c.renouv.ref, st: c.renouv.st, ident: c.ident });
     if (c.role === 'enseignant' && c.ens) {
       var p = JSON.parse(JSON.stringify(c.ens)); p.id = id;
       profils.push(p);
-      diplomesAVerifier.unshift({ id: id, ini: initiales(p), nom: p.prenoms + ' ' + p.nom, diplome: p.diplome, matiere: p.matieres[0] || '', matricule: p.matricule || '', st: c.dipSt || 'attente' });
+      diplomesAVerifier.unshift({ id: id, ini: initiales(p), nom: p.prenoms + ' ' + p.nom, diplome: p.diplome, matiere: p.matieres[0] || '', matricule: p.matricule || '', st: c.dipSt || 'ok' });
     } else if (c.role === 'ecole' && c.ecole) {
-      ecolesAValider.unshift({ id: id, numero: c.ecole.numero || '', nom: c.ecole.nom, lieu: c.ecole.ville, directeur: c.ecole.directeur, tel: c.tel, moyen: (c.pay || c.recu || {}).moyen || '', ref: (c.pay || c.recu || {}).ref || '', st: c.ecole.st || 'attente' });
+      ecolesAValider.unshift({ id: id, numero: c.ecole.numero || '', nom: c.ecole.nom, lieu: c.ecole.ville, directeur: c.ecole.directeur, tel: c.tel, moyen: (c.pay || c.recu || {}).moyen || '', ref: (c.pay || c.recu || {}).ref || '', st: c.ecole.st || 'ok' });
     }
   }
   function frVersIso(d) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
@@ -1519,6 +1550,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     liste: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
     kanban: '<rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="10" y="4" width="4.5" height="10" rx="1"/><rect x="16" y="4" width="4" height="13" rx="1"/>'
   };
+  ICONES.abonnements = ICONES.calendrier;
   function ico(n, t, plein) {
     return '<svg class="ico" width="' + (t || 20) + '" height="' + (t || 20) + '" viewBox="0 0 24 24" fill="' + (plein ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[n] || '') + '</svg>';
   }
@@ -1645,7 +1677,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       '<div class="champ"><label for="eco-mdp">' + L('Mot de passe', 'Password') + '</label><input id="eco-mdp" name="mdp" type="password" autocomplete="current-password" required></div>' +
       '<button class="lp-b prim plein" type="submit">' + L('Accéder au portail école', 'Open the school portal') + '</button>' + messageConnexion('ecole', faux, E) +
       '<div class="lp-lien2"><a href="#/" data-action="oubli">' + oubli + '</a><a href="#/inscription?role=ecole">' + L('Inscrire mon école', 'Register my school') + '</a></div>' +
-      '<p class="lp-note">' + L('Inscription : ', 'Registration: ') + fcfa(PRIX_ECO) + L(' / an · Orange Money ou Wave. Chaque école est vérifiée avant d’accéder aux profils.', ' / year · Orange Money or Wave. Every school is checked before it can see profiles.') + '</p></form>';
+      '<p class="lp-note">' + L('Inscription : ', 'Registration: ') + fcfa(PRIX_ECO) + L(' / année scolaire · Orange Money ou Wave. Accès immédiat après paiement.', ' / school year · Orange Money or Wave. Immediate access after payment.') + '</p></form>';
   }
   function formAdm(E) {
     return '<form class="lp-lc pile" data-form="admin"><div class="lp-lt"><span class="lp-ic orange">' + li('shield', 22) + '</span><div><h2 id="lp-mt">' + L('Administration', 'Administration') + '</h2><p>' + L('Accès réservé à l’équipe EnseignPro', 'Reserved for the EnseignPro team') + '</p></div></div>' +
@@ -1659,7 +1691,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var m = S.lpModal; if (!m) return '';
     var corps;
     if (m === 'how') {
-      var et = [['user', L('Inscription', 'Registration'), L('Enseignants et écoles créent leur espace professionnel.', 'Teachers and schools create their professional space.')], ['shield', L('Vérification', 'Verification'), L('Les informations sont examinées avant la mise en ligne.', 'Information is reviewed before going live.')], ['link', L('Mise en relation', 'Connection'), L('Les écoles trouvent des profils, les enseignants des opportunités.', 'Schools find profiles, teachers find opportunities.')]];
+      var et = [['user', L('Inscription', 'Registration'), L('Enseignants et écoles créent leur espace professionnel.', 'Teachers and schools create their professional space.')], ['shield', L('Accès immédiat', 'Instant access'), L('Après le paiement, vous entrez directement dans votre espace.', 'After payment, you go straight into your area.')], ['link', L('Mise en relation', 'Connection'), L('Les écoles trouvent des profils, les enseignants des opportunités.', 'Schools find profiles, teachers find opportunities.')]];
       corps = '<div class="lp-lt"><span class="lp-ic bleu">' + li('cap', 22) + '</span><div><h2 id="lp-mt">' + L('Comment ça marche ?', 'How does it work?') + '</h2><p>' + L('Trois étapes, de l’inscription à la rencontre.', 'Three steps, from registration to meeting.') + '</p></div></div><ol class="lp-etp">' +
         et.map(function (e, i) { return '<li><span class="lp-ic bleu">' + li(e[0], 20) + '</span><div><b>' + (i + 1) + '. ' + e[1] + '</b><p>' + e[2] + '</p></div></li>'; }).join('') + '</ol>' +
         '<div class="lp-cta" style="margin:6px 0 0"><a class="lp-b prim" href="#/inscription?role=enseignant">' + L('Je suis enseignant', 'I am a teacher') + '</a><a class="lp-b sec" href="#/inscription?role=ecole">' + L('Je représente une école', 'I represent a school') + '</a></div>';
@@ -1684,8 +1716,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       '<h1>' + L('Les bons enseignants.<br><em>Les bonnes écoles.</em><br>Le bon avenir.', 'The right teachers.<br><em>The right schools.</em><br>The right future.') + '</h1>' +
       '<p class="lp-lead">' + L('EnseignPro connecte les enseignants qualifiés aux établissements scolaires qui recherchent les meilleurs talents.', 'EnseignPro connects qualified teachers with schools looking for the best talent.') + '</p>' +
       '<div class="lp-cta"><a class="lp-b prim grand" href="#/inscription?role=enseignant">' + li('user', 20) + L('Je suis enseignant', 'I am a teacher') + '</a><a class="lp-b sec grand" href="#/inscription?role=ecole">' + li('school', 20) + L('Je représente une école', 'I represent a school') + '</a></div>' +
-      '<p class="lp-rea">' + li('shield', 18) + L('Profils et écoles vérifiés avant publication.', 'Profiles and schools verified before publication.') + '</p></div>' +
-      '<div class="lp-hero-art" aria-hidden="true"><div class="lp-fc fc-verif">' + li('shield', 20) + '<b>' + L('Profil vérifié', 'Verified profile') + '</b></div>' +
+      '<p class="lp-rea">' + li('shield', 18) + L('Inscription en quelques minutes, accès immédiat.', 'Sign up in minutes, instant access.') + '</p></div>' +
+      '<div class="lp-hero-art" aria-hidden="true"><div class="lp-fc fc-verif">' + li('shield', 20) + '<b>' + L('Accès immédiat', 'Instant access') + '</b></div>' +
       '<div class="lp-fc fc-ok"><span class="lp-ic vert">' + li('check', 20) + '</span><div><b>' + L('Candidature acceptée', 'Application accepted') + '</b><small>' + L('Bienvenue dans l’équipe', 'Welcome to the team') + '</small></div></div></div></div>' +
       '<div class="lp-w lp-bas"><span>' + L('© EnseignPro · Démonstration', '© EnseignPro · Demo') + '</span><nav aria-label="' + L('Informations', 'Information') + '"><a href="#/conditions">' + L('Conditions d’utilisation', 'Terms of use') + '</a><a href="#/confidentialite">' + L('Confidentialité', 'Privacy') + '</a><a href="#/contact">' + L('Contact', 'Contact') + '</a>' +
       '<button type="button" class="lp-adm" data-action="toggle-admin" aria-haspopup="dialog">' + li('shield', 16) + L('Administration', 'Administration') + '</button></nav></div></section>';
@@ -1701,7 +1733,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   function vueConditions() {
     return pageInfo(L('Conditions d’utilisation', 'Terms of use'), AVERT() +
       '<h2>' + L('1. Objet', '1. Purpose') + '</h2><p>' + L('EnseignPro met en relation des enseignants et des établissements scolaires. EnseignPro n’est ni l’employeur des enseignants ni partie aux contrats conclus entre une école et un enseignant.', 'EnseignPro connects teachers and schools. EnseignPro is neither the employer of teachers nor a party to contracts between a school and a teacher.') + '</p>' +
-      '<h2>' + L('2. Comptes et vérification', '2. Accounts and verification') + '</h2><p>' + L('L’inscription exige des informations exactes. Les diplômes des enseignants et les établissements sont examinés par l’administrateur avant d’être publiés. EnseignPro peut suspendre un compte dont les informations sont inexactes.', 'Registration requires accurate information. Teachers’ diplomas and schools are reviewed by the administrator before being published. EnseignPro may suspend an account whose information is inaccurate.') + '</p>' +
+      '<h2>' + L('2. Comptes et accès', '2. Accounts and access') + '</h2><p>' + L('L’inscription exige des informations exactes. Le compte est ouvert dès le paiement, sans validation préalable. L’abonnement couvre l’année scolaire définie par EnseignPro et peut être coupé en fin de période ; il suffit alors de se réabonner. EnseignPro peut suspendre un compte dont les informations sont inexactes.', 'Registration requires accurate information. The account opens as soon as payment is made, with no prior approval. The subscription covers the school year set by EnseignPro and may be cut at the end of the period; you then simply subscribe again. EnseignPro may suspend an account whose information is inaccurate.') + '</p>' +
       '<h2>' + L('3. Abonnement et paiement', '3. Subscription and payment') + '</h2><p>' + L('L’abonnement annuel coûte ' + fcfa(PRIX_ENS) + ' pour un enseignant et ' + fcfa(PRIX_ECO) + ' pour une école, payables par Orange Money ou Wave. L’accès est ouvert dès que le paiement est confirmé. Les paiements ne sont pas remboursables.', 'The annual subscription costs ' + fcfa(PRIX_ENS) + ' for a teacher and ' + fcfa(PRIX_ECO) + ' for a school, payable by Orange Money or Wave. Access opens once the payment is confirmed. Payments are non-refundable.') + '</p>' +
       '<h2>' + L('4. Comportement attendu', '4. Expected conduct') + '</h2><p>' + L('Chaque utilisateur s’engage à ne publier que des informations vraies, à ne pas usurper d’identité et à respecter les autres utilisateurs.', 'Every user agrees to publish only true information, not to impersonate anyone and to respect other users.') + '</p>' +
       '<h2>' + L('5. Responsabilité', '5. Liability') + '</h2><p>' + L('EnseignPro fournit la plateforme en l’état et ne garantit pas qu’un recrutement aboutira.', 'EnseignPro provides the platform as is and does not guarantee that a hire will result.') + '</p>' +
@@ -1712,7 +1744,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     return pageInfo(L('Politique de confidentialité', 'Privacy policy'), AVERT() +
       '<h2>' + L('Données collectées', 'Data collected') + '</h2><p>' + L('Enseignants : nom, prénoms, date de naissance, matricule, diplômes, matières, ville, photo (facultative). Écoles : nom, directeur, numéro d’établissement, ville. Tous : identifiant, mot de passe (conservé sous forme chiffrée), numéro Mobile Money utilisé pour le paiement.', 'Teachers: name, date of birth, registration number, diplomas, subjects, city, photo (optional). Schools: name, director, school number, city. Everyone: username, password (stored in encrypted form), Mobile Money number used for payment.') + '</p>' +
       '<h2>' + L('Pourquoi', 'Why') + '</h2><p>' + L('Pour créer votre compte, vérifier les profils, mettre en relation enseignants et écoles, traiter les paiements et fournir les reçus.', 'To create your account, verify profiles, connect teachers and schools, process payments and issue receipts.') + '</p>' +
-      '<h2>' + L('Qui voit quoi', 'Who sees what') + '</h2><p>' + L('Les écoles vérifiées voient les profils d’enseignants visibles (un enseignant peut masquer son profil). L’administrateur voit les données nécessaires à la vérification et aux paiements. Les données ne sont pas vendues.', 'Verified schools see visible teacher profiles (a teacher can hide their profile). The administrator sees the data needed for verification and payments. Data is not sold.') + '</p>' +
+      '<h2>' + L('Qui voit quoi', 'Who sees what') + '</h2><p>' + L('Les écoles inscrites voient les profils d’enseignants visibles (un enseignant peut masquer son profil). L’administrateur voit les données nécessaires à la gestion des comptes et aux paiements. Les données ne sont pas vendues.', 'Registered schools see visible teacher profiles (a teacher can hide their profile). The administrator sees the data needed to manage accounts and payments. Data is not sold.') + '</p>' +
       '<h2>' + L('Vos droits', 'Your rights') + '</h2><p>' + L('Vous pouvez demander l’accès, la correction ou la suppression de vos données conformément à la loi ivoirienne n° 2013-450 sur la protection des données à caractère personnel, via la page ', 'You may request access to, correction of or deletion of your data under Ivorian law no. 2013-450 on personal data protection, through the ') + '<a href="#/contact">' + L('Contact', 'Contact') + '</a>.</p>' +
       '<h2>' + L('Cette démonstration', 'This demo') + '</h2><p>' + L('Dans cette version de démonstration, les données restent dans le navigateur utilisé et ne sont pas envoyées à un serveur.', 'In this demo version, data stays in the browser being used and is not sent to a server.') + '</p>');
   }
@@ -1740,7 +1772,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   var MSG_TEL = function () { return L('Numéro invalide. Saisissez 10 chiffres commençant par 01, 05 ou 07, par exemple 07 08 09 10 11.', 'Invalid number. Enter 10 digits starting with 01, 05 or 07, for example 07 08 09 10 11.'); };
   function champsEtape(n) {
     var ens = S.insc.role === 'enseignant';
-    if (n === 1) return ens ? ['nom', 'prenoms', 'tel', 'diplome', 'matiere', 'ville'].concat(fi('ville') === 'Abidjan' ? ['commune'] : []) : ['ecole', 'directeur', 'numero', 'tel', 'ville'];
+    if (n === 1) return ens ? ['nom', 'prenoms', 'tel', 'matricule', 'diplome', 'matiere', 'ville'].concat(fi('ville') === 'Abidjan' ? ['commune'] : []) : ['ecole', 'directeur', 'numero', 'tel', 'ville'];
     if (n === 2) return ['ident', 'mdp', 'mdp2', 'cgu'];
     return ['momo', 'consent'];
   }
@@ -1752,6 +1784,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
         if (/\d/.test(s)) return L('Ce champ ne doit pas contenir de chiffres.', 'This field must not contain digits.');
         return '';
       case 'tel': case 'momo': return telValide(s) ? '' : (s ? MSG_TEL() : L('Saisissez votre numéro de téléphone.', 'Enter your phone number.'));
+      case 'matricule': return (fi('sansmat') === true || String(s).length >= 3) ? '' : L('Saisissez votre matricule, ou cochez « Je n’ai pas de matricule ».', 'Enter your registration number, or tick “I have no registration number”.');
       case 'diplome': return s ? '' : L('Choisissez votre diplôme le plus élevé.', 'Choose your highest diploma.');
       case 'matiere': return s ? '' : L('Choisissez votre matière principale.', 'Choose your main subject.');
       case 'ville': return s ? '' : L('Choisissez votre ville.', 'Choose your city.');
@@ -1827,14 +1860,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     if (ens) {
       return '<fieldset><legend>' + L('Identité', 'Identity') + '</legend>' + zonePhoto() +
         '<div class="gr2">' + fld({ name: 'nom', label: L('Nom', 'Surname'), ac: 'family-name', ph: 'Kouassi' }) + fld({ name: 'prenoms', label: L('Prénoms', 'First names'), ac: 'given-name', ph: 'Awa Marie' }) + '</div>' + tel + '</fieldset>' +
-        '<fieldset><legend>' + L('Parcours professionnel', 'Professional background') + '</legend><div class="gr2">' +
-        sel('diplome', L('Diplôme le plus élevé', 'Highest diploma'), DIPLOMES, dip, L('Choisir…', 'Choose…')) + sel('matiere', L('Matière principale', 'Main subject'), MATIERES, mat, L('Choisir…', 'Choose…')) +
+        '<fieldset><legend>' + L('Parcours professionnel', 'Professional background') + '</legend>' +
+        '<div class="f"><label for="i-matricule">' + L('Matricule', 'Registration number') + '<span class="req" aria-hidden="true">*</span></label><input id="i-matricule" name="matricule" type="text" value="' + esc(fi('matricule')) + '" maxlength="30" autocomplete="off" placeholder="123456A"' + (fi('sansmat') === true ? ' disabled' : ' required aria-required="true"') + ' aria-describedby="h-matricule e-matricule"><p class="hint" id="h-matricule">' + L('Votre matricule d’enseignant, s’il existe.', 'Your teacher registration number, if you have one.') + '</p><label class="case-i" style="margin-top:6px"><input type="checkbox" name="sansmat" id="i-sansmat"' + (fi('sansmat') === true ? ' checked' : '') + '><span>' + L('Je n’ai pas de matricule (enseignant en ligne)', 'I have no registration number (online teacher)') + '</span></label><p class="err" id="e-matricule" role="alert" hidden></p></div>' +
+        '<div class="gr2">' + sel('diplome', L('Diplôme le plus élevé', 'Highest diploma'), DIPLOMES, dip, L('Choisir…', 'Choose…')) + sel('matiere', L('Matière principale', 'Main subject'), MATIERES, mat, L('Choisir…', 'Choose…')) +
         sel('ville', L('Ville', 'City'), VILLES, null, L('Choisir…', 'Choose…')) +
         (fi('ville') === 'Abidjan' ? sel('commune', L('Commune', 'District'), COMMUNES, null, L('Choisir…', 'Choose…')) : '') + '</div></fieldset>';
     }
     return '<fieldset><legend>' + L('Votre établissement', 'Your school') + '</legend><div class="gr2">' + fld({ name: 'ecole', label: L('Nom de l’école', 'School name'), ph: 'Groupe scolaire Les Bambins' }) +
       fld({ name: 'directeur', label: L('Nom du directeur', 'Director’s name'), ph: 'M. Assi' }) + '</div>' +
-      fld({ name: 'numero', label: L('Numéro de l’établissement', 'School registration number'), ph: 'ETAB-00123', max: 30, cap: 'characters', hint: L('Il sert à vérifier votre école avant l’accès aux profils.', 'It is used to check your school before it can see profiles.') }) + '</fieldset>' +
+      fld({ name: 'numero', label: L('Numéro de l’établissement', 'School registration number'), ph: 'ETAB-00123', max: 30, cap: 'characters', hint: L('Le numéro officiel de votre établissement.', 'The official number of your school.') }) + '</fieldset>' +
       '<fieldset><legend>' + L('Contact et localisation', 'Contact and location') + '</legend><div class="gr2">' + sel('ville', L('Ville', 'City'), VILLES, null, L('Choisir…', 'Choose…')) + '<div></div></div>' + tel + '</fieldset>';
   }
   function etape2() {
@@ -1849,20 +1883,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var I = S.insc, ens = I.role === 'enseignant', om = I.moyen === 'orange', prix = ens ? PRIX_ENS : PRIX_ECO, moyen = om ? 'Orange Money' : 'Wave';
     var chk = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>';
     return (I.retry ? '<div class="alerte err" role="alert">' + L('Votre dernier paiement a échoué. Vérifiez votre solde et votre numéro, puis relancez la demande.', 'Your last payment failed. Check your balance and number, then send the request again.') + '</div>' : '') +
-      '<div class="offre"><div><div class="prix-g">' + fcfa(prix) + '<small>' + L('par an', 'per year') + '</small></div><p>' + (ens ? L('Abonnement enseignant', 'Teacher subscription') : L('Abonnement école', 'School subscription')) + '</p></div>' +
-      '<ul><li>' + chk + L('Valable 12 mois à compter de la confirmation du paiement', 'Valid for 12 months from payment confirmation') + '</li><li>' + chk + L('Renouvelable chaque année depuis « Mon abonnement »', 'Renewable every year from “My subscription”') + '</li><li>' + chk + L('Rappel 30 jours avant l’expiration, sans prélèvement automatique', 'Reminder 30 days before expiry, no automatic charge') + '</li></ul></div>' +
+      '<div class="offre"><div><div class="prix-g">' + fcfa(prix) + '<small>' + L('par année scolaire', 'per school year') + '</small></div><p>' + (ens ? L('Abonnement enseignant', 'Teacher subscription') : L('Abonnement école', 'School subscription')) + '</p></div>' +
+      '<ul><li>' + chk + L('Valable pour l’année scolaire : du ', 'Valid for the school year: from ') + libAnnee() + '</li><li>' + chk + L('Accès immédiat après le paiement, sans validation', 'Immediate access after payment, no approval needed') + '</li><li>' + chk + L('Rappel 30 jours avant l’expiration, sans prélèvement automatique', 'Reminder 30 days before expiry, no automatic charge') + '</li></ul></div>' +
       '<fieldset><legend>' + L('Moyen de paiement', 'Payment method') + '</legend><div class="moy" role="group" aria-label="' + L('Moyen de paiement', 'Payment method') + '">' +
       '<button type="button" data-action="insc-moyen" data-v="orange" aria-pressed="' + om + '"><span class="logo-m om" aria-hidden="true">OM</span><span>Orange Money<small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></button>' +
       '<button type="button" data-action="insc-moyen" data-v="wave" aria-pressed="' + !om + '"><span class="logo-m wv" aria-hidden="true">W</span><span>Wave<small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></button></div>' +
       fld({ name: 'momo', label: L('Numéro ', 'Number ') + moyen + L(' à débiter', ' to be charged'), type: 'tel', im: 'tel', ac: 'tel-national', ph: '07 08 09 10 11', cap: 'none', hint: L('Le numéro du compte qui paiera l’abonnement.', 'The number of the account that will pay the subscription.') }) + '</fieldset>' +
       '<fieldset><legend>' + L('Comment ça se passe', 'How it works') + '</legend><ol class="instr"><li><span>' + L('Vous envoyez la demande de paiement avec le bouton ci-dessous.', 'You send the payment request with the button below.') + '</span></li>' +
       '<li><span>' + L('Une demande de <strong>' + fcfa(prix) + '</strong> arrive sur votre compte ' + moyen + '. Validez-la avec votre code secret.', 'A request for <strong>' + fcfa(prix) + '</strong> arrives on your ' + moyen + ' account. Approve it with your PIN.') + '</span></li>' +
-      '<li><span>' + L('Votre compte n’est activé qu’après la confirmation du paiement par le système. Le statut est suivi sur la page suivante.', 'Your account is activated only after the system confirms the payment. You can follow the status on the next page.') + '</span></li></ol>' +
-      '<div class="alerte warn" role="note"><span><strong>' + L('Démonstration : ', 'Demo: ') + '</strong>' + L('aucun argent n’est prélevé. La confirmation est donnée par l’administrateur, depuis la page Paiements.', 'no money is taken. The confirmation is given by the administrator, from the Payments page.') + '</span></div></fieldset>' +
+      '<li><span>' + L('Le montant est débité aussitôt : votre compte est activé immédiatement et vous accédez à votre espace, sans validation de l’administrateur.', 'The amount is charged right away: your account is activated immediately and you enter your area, with no administrator approval.') + '</span></li></ol>' +
+      '<div class="alerte warn" role="note"><span><strong>' + L('Démonstration : ', 'Demo: ') + '</strong>' + L('aucun argent n’est réellement prélevé. Dans la version réelle, le montant serait débité de votre compte ' + moyen + ' à votre validation.', 'no money is actually taken. In the real version, the amount would be charged to your ' + moyen + ' account when you approve it.') + '</span></div></fieldset>' +
       '<fieldset><legend>' + L('Récapitulatif', 'Summary') + '</legend><dl class="rcp">' +
       '<div><dt>' + (ens ? L('Enseignant', 'Teacher') : L('École', 'School')) + '</dt><dd>' + esc(I.retry ? I.client : nomClient()) + '</dd></div>' +
       '<div><dt>' + L('Identifiant', 'Username') + '</dt><dd>' + esc(I.ident || String(fi('ident')).trim().toLowerCase()) + '</dd></div>' +
-      '<div><dt>' + L('Abonnement', 'Subscription') + '</dt><dd>' + L('1 an, renouvelable', '1 year, renewable') + '</dd></div>' +
+      '<div><dt>' + L('Abonnement', 'Subscription') + '</dt><dd>' + L('Année scolaire (', 'School year (') + libAnnee() + ')' + '</dd></div>' +
       '<div><dt>' + L('Moyen de paiement', 'Payment method') + '</dt><dd>' + moyen + '</dd></div>' +
       '<div class="tot"><dt>' + L('Total à payer', 'Total to pay') + '</dt><dd>' + fcfa(prix) + '</dd></div></dl>' +
       '<div class="f"><label class="case-i"><input type="checkbox" name="consent" id="i-consent"' + (fi('consent') === true ? ' checked' : '') + ' aria-describedby="e-consent"><span>' + L('Je confirme ces informations et je comprends que le paiement n’est <strong>pas remboursable</strong> une fois confirmé.', 'I confirm this information and understand that the payment is <strong>non-refundable</strong> once confirmed.') + '</span></label><p class="err" id="e-consent" role="alert" hidden></p></div></fieldset>';
@@ -1878,12 +1912,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var t = TITRES(n, ens);
     h += '<div class="insc"><div class="insc-wrap"><div class="insc-tete"><h1>' + t[0] + '</h1><p>' + t[1] + '</p></div>' + stepper(n);
     if (n === 1 && !I.verrou) {
-      h += '<div class="insc-seg" role="group" aria-label="' + L('Type de compte', 'Account type') + '"><button type="button" data-action="insc-role" data-v="enseignant" aria-pressed="' + ens + '">' + L('Enseignant', 'Teacher') + '<small>' + fcfa(PRIX_ENS) + L(' / an', ' / year') + '</small></button>' +
-        '<button type="button" data-action="insc-role" data-v="ecole" aria-pressed="' + !ens + '">' + L('École', 'School') + '<small>' + fcfa(PRIX_ECO) + L(' / an', ' / year') + '</small></button></div>';
+      h += '<div class="insc-seg" role="group" aria-label="' + L('Type de compte', 'Account type') + '"><button type="button" data-action="insc-role" data-v="enseignant" aria-pressed="' + ens + '">' + L('Enseignant', 'Teacher') + '<small>' + fcfa(PRIX_ENS) + L(' / année scolaire', ' / school year') + '</small></button>' +
+        '<button type="button" data-action="insc-role" data-v="ecole" aria-pressed="' + !ens + '">' + L('École', 'School') + '<small>' + fcfa(PRIX_ECO) + L(' / année scolaire', ' / school year') + '</small></button></div>';
     }
     h += '<form class="insc-carte oui-anim" data-form="insc" novalidate aria-label="' + t[0] + '">' + (n === 1 ? etape1() : n === 2 ? etape2() : etape3()) +
       (n < 3 ? '<p class="legende"><span class="req">*</span> ' + L('Champ obligatoire', 'Required field') + '</p>' : '') +
-      barreAct(n, n === 1 ? L('Continuer', 'Continue') : n === 2 ? L('Continuer', 'Continue') : L('Envoyer la demande de paiement', 'Send the payment request')) + '</form></div></div>';
+      barreAct(n, n === 1 ? L('Continuer', 'Continue') : n === 2 ? L('Continuer', 'Continue') : L('Payer et accéder à mon espace', 'Pay and open my area')) + '</form></div></div>';
     return h;
   }
   /* Page de confirmation : le statut vient de l’état réel du compte */
@@ -1891,7 +1925,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var I = S.insc, c = trouverCompte(I.ident || ''), ens = I.role === 'enseignant';
     if (!c || !c.pay) { return '<div class="insc-carte"><p>' + L('Aucune inscription en cours.', 'No registration in progress.') + '</p><a class="bt" href="#/inscription">' + L('Commencer', 'Start') + '</a></div>'; }
     var st = c.pay.st, e = !ens ? ecolesAValider.filter(function (x) { return x.id === 'u_' + c.ident; })[0] : null, ecoSt = e ? statutEco(e) : '';
-    var attAdm = !ens && ecoSt === 'attente', moyen = c.pay.moyen;
+    var attAdm = false, moyen = c.pay.moyen;
     var tete, icone, cls, etiqs = [], suite = [];
     etiqs.push('<span class="etiq ok">' + IC_OK + L('Inscription reçue', 'Registration received') + '</span>');
     if (st === 'attente') {
@@ -1914,7 +1948,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       } else {
         tete = [ens ? L('Compte activé', 'Account activated') : L('Compte activé', 'Account activated'), L('Votre accès est ouvert. Vous pouvez vous connecter à votre espace.', 'Your access is open. You can sign in to your area.')];
         etiqs.push('<span class="etiq ok">' + L('Compte activé', 'Account activated') + '</span>');
-        suite = [['fait', L('Paiement confirmé et reçu émis.', 'Payment confirmed and receipt issued.')], ['cours', ens ? L('Complétez votre profil et envoyez la copie de votre diplôme.', 'Complete your profile and send a copy of your diploma.') : L('Recherchez des enseignants et publiez vos besoins.', 'Search for teachers and post your needs.')]].concat(ens ? [['mu', L('L’administrateur vérifie vos diplômes avant la publication de votre profil.', 'The administrator checks your diplomas before your profile is published.')]] : []);
+        suite = [['fait', L('Paiement confirmé et reçu émis.', 'Payment confirmed and receipt issued.')], ['cours', ens ? L('Complétez votre profil (matricule, diplômes, disponibilité).', 'Complete your profile (registration number, diplomas, availability).') : L('Recherchez des enseignants et publiez vos besoins.', 'Search for teachers and post your needs.')]].concat(ens ? [['mu', L('Votre profil est visible des écoles dès maintenant.', 'Your profile is visible to schools right away.')]] : []);
       }
     }
     var acts = st === 'ok' ? '<button class="bt" data-action="insc-connexion">' + L('Accéder à mon espace', 'Open my area') + '</button>' :
@@ -1935,7 +1969,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     return '<article class="recu" aria-label="' + L('Reçu de paiement', 'Payment receipt') + '"><div class="recu-tete"><div><p class="titre" style="margin:0;font-size:18px;font-weight:700">' + L('Reçu de paiement', 'Payment receipt') + '</p><p style="margin:2px 0 0;font-size:13px;color:var(--nuit-txt)">EnseignPro · RCCM [NUMÉRO RCCM]</p></div>' +
       '<span style="font-weight:700;color:var(--or)">N° ' + esc(r.num) + '</span></div>' +
       '<dl class="liste-dl recu-corps"><div><dt>Date</dt><dd>' + esc(dateTxt(r.date)) + '</dd></div><div><dt>' + L('Client', 'Customer') + '</dt><dd>' + esc(r.client) + '</dd></div>' +
-      '<div><dt>' + L('Abonnement', 'Subscription') + '</dt><dd>' + esc(formule) + L(' · 1 an', ' · 1 year') + '</dd></div><div><dt>' + L('Période', 'Period') + '</dt><dd>' + esc(dateTxt(r.periode)) + '</dd></div>' +
+      '<div><dt>' + L('Abonnement', 'Subscription') + '</dt><dd>' + esc(formule) + L(' · année scolaire', ' · school year') + '</dd></div><div><dt>' + L('Période', 'Period') + '</dt><dd>' + esc(dateTxt(r.periode)) + '</dd></div>' +
       '<div><dt>' + L('Moyen de paiement', 'Payment method') + '</dt><dd>' + esc(r.moyen) + '</dd></div><div><dt>' + L('Réf. transaction', 'Transaction ref.') + '</dt><dd>' + esc(r.ref) + '</dd></div>' +
       '<div><dt style="font-weight:700;color:var(--texte)">' + L('Montant payé', 'Amount paid') + '</dt><dd class="titre" style="font-size:20px">' + fcfa(r.montant) + '</dd></div></dl>' +
       '<div class="recu-pied"><button class="btn sec" data-action="imprimer">' + L('Imprimer ou enregistrer en PDF', 'Print or save as PDF') + '</button></div></article>';
@@ -1945,9 +1979,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   function pageAbonnement(role) {
     var compte = compteActuel(), recu = compte && compte.recu, prix = role === 'ecole' ? PRIX_ECO : PRIX_ENS;
     var titre = role === 'ecole' ? L('Abonnement école', 'School subscription') : L('Abonnement enseignant', 'Teacher subscription');
-    return tete(L('Mon abonnement', 'My subscription'), titre + ' · ' + fcfa(prix) + L(' / an', ' / year')) +
-      '<section class="carte pile" style="gap:14px"><div class="ligne-flex entre"><div><h2>' + L('Abonnement actif', 'Active subscription') + '</h2><p class="sous">' + L('Actif jusqu’au ', 'Active until ') + '<strong style="color:var(--texte)">' + esc(finAbo(recu)) + '</strong>' + (recu ? L(' · payé par ', ' · paid with ') + esc(recu.moyen) : '') + '</p></div>' +
-      (renouvEnAttente(compteActuel()) ? '' : '<a class="btn sec" href="#/renouvellement">' + L('Renouveler', 'Renew') + '</a>') + avisRenouv(compteActuel()) + '</div></section>' +
+    return tete(L('Mon abonnement', 'My subscription'), titre + ' · ' + fcfa(prix) + L(' / année scolaire', ' / school year')) +
+      avisInactif(compte) + '<section class="carte pile" style="gap:14px"><div class="ligne-flex entre"><div><h2>' + (aboActif(compte) ? L('Abonnement actif', 'Active subscription') : L('Abonnement inactif', 'Inactive subscription')) + '</h2><p class="sous">' + (aboActif(compte) ? L('Actif jusqu’au ', 'Active until ') : L('Dernière période jusqu’au ', 'Last period until ')) + '<strong style="color:var(--texte)">' + esc(finAbo(recu)) + '</strong>' + (recu ? L(' · payé par ', ' · paid with ') + esc(recu.moyen) : '') + '</p></div>' +
+      (aboActif(compte) ? '' : '<a class="btn" href="#/renouvellement">' + L('Se réabonner', 'Subscribe again') + '</a>') + '</div></section>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Mes reçus', 'My receipts') + '</h2>' +
       (recu ? '<div class="tableau-boite"><table style="min-width:0"><thead><tr><th>' + L('N° reçu', 'Receipt no.') + '</th><th>Date</th><th class="droite">' + L('Montant', 'Amount') + '</th></tr></thead><tbody>' + [recu].concat(compte.hist || []).map(function (r) { return '<tr><td>' + esc(r.num) + '</td><td>' + esc(r.date.split(' ')[0]) + '</td><td class="droite" style="font-weight:700">' + fcfa(r.montant) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         '<button class="lien-btn" data-action="voir-recu">' + (S.recuVisible ? L('Masquer le reçu', 'Hide receipt') : L('Afficher et imprimer mon reçu', 'Show and print my receipt')) + '</button>' + (S.recuVisible ? recuHTML(recu) : '')
@@ -1959,11 +1993,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var R = S.renouv, role = S.role, ens = role === 'enseignant', prix = ens ? PRIX_ENS : PRIX_ECO, orange = R.moyen === 'orange', moyen = orange ? 'Orange Money' : 'Wave';
     var compte = compteActuel(), retour = ens ? '#/enseignant/abonnement' : '#/ecole/abonnement';
     var h = entete(role) + '<main class="conteneur pile" style="max-width:640px">';
-    if (R.etape === 1 && renouvEnAttente(compte)) {
-      h += '<a href="' + retour + '" style="font-weight:600;text-decoration:none">← ' + L('Retour', 'Back') + '</a><section class="carte centre"><h2 class="titre" style="font-size:24px">' + L('Renouvellement en attente', 'Renewal pending') + '</h2>' + avisRenouv(compte) + '<a class="btn" href="' + retour + '">' + L('Retour à mon abonnement', 'Back to my subscription') + '</a></section>';
+    if (R.etape === 1 && aboActif(compte)) {
+      h += '<a href="' + retour + '" style="font-weight:600;text-decoration:none">← ' + L('Retour', 'Back') + '</a><section class="carte centre"><h2 class="titre" style="font-size:24px">' + L('Abonnement déjà actif', 'Subscription already active') + '</h2><p class="sous">' + L('Votre abonnement est actif jusqu’au ', 'Your subscription is active until ') + '<strong>' + esc(finAbo(compte && compte.recu)) + '</strong>.</p>' + '<a class="btn" href="' + retour + '">' + L('Retour à mon abonnement', 'Back to my subscription') + '</a></section>';
     } else if (R.etape === 1) {
       h += '<a href="' + retour + '" style="font-weight:600;text-decoration:none">← ' + L('Retour', 'Back') + '</a>' +
-        '<div><h1 class="titre" style="font-size:32px">' + L('Renouveler mon abonnement', 'Renew my subscription') + '</h1><p class="sous">' + L('Abonnement ', 'Subscription ') + (ens ? L('enseignant', 'teacher') : L('école', 'school')) + L(' · 1 an · ', ' · 1 year · ') + '<strong style="color:var(--texte)">' + fcfa(prix) + '</strong></p></div>' +
+        '<div><h1 class="titre" style="font-size:32px">' + L('Me réabonner', 'Subscribe again') + '</h1><p class="sous">' + L('Abonnement ', 'Subscription ') + (ens ? L('enseignant', 'teacher') : L('école', 'school')) + L(' · année scolaire · ', ' · school year · ') + '<strong style="color:var(--texte)">' + fcfa(prix) + '</strong></p></div>' +
         '<form class="carte pile" style="gap:18px" data-form="renouveler"><h2>' + L('Paiement Mobile Money', 'Mobile Money payment') + '</h2>' +
         '<div class="moyens" role="group" aria-label="' + L('Moyen de paiement', 'Payment method') + '"><button type="button" data-action="renouv-moyen" data-v="orange" aria-pressed="' + orange + '"><span class="point" style="background:#FF7900"></span>Orange Money</button>' +
         '<button type="button" data-action="renouv-moyen" data-v="wave" aria-pressed="' + !orange + '"><span class="point" style="background:#1DC8FF"></span>Wave</button></div>' +
@@ -1976,20 +2010,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
         '<p class="sous" style="margin:0;line-height:1.6">' + L('Une demande de <strong>' + fcfa(prix) + '</strong> a été envoyée au numéro <strong>' + esc(R.momo) + '</strong> (' + moyen + '). Validez-la avec votre code secret.', 'A request for <strong>' + fcfa(prix) + '</strong> was sent to <strong>' + esc(R.momo) + '</strong> (' + moyen + '). Approve it with your PIN.') + '</p>' +
         noRefund() + '<button class="btn" data-action="renouv-valider">' + L('J’ai validé le paiement', 'I have approved the payment') + '</button><button class="btn neutre" data-action="renouv-retour">' + L('Modifier', 'Edit') + '</button></section>';
     } else {
-      h += '<section class="carte centre"><h2 class="titre" style="font-size:24px">' + L('Paiement envoyé', 'Payment sent') + '</h2>' +
-        '<p class="sous" style="margin:0;line-height:1.6">' + L('Votre renouvellement sera actif dès que l’administrateur aura confirmé le paiement. Votre abonnement actuel reste valable jusqu’au ', 'Your renewal will be active once the administrator confirms the payment. Your current subscription stays valid until ') + '<strong>' + esc(finAbo(compte && compte.recu)) + '</strong>.</p>' + avisRenouv(compte) +
+      h += '<section class="carte centre"><h2 class="titre" style="font-size:24px">' + L('Paiement réussi', 'Payment successful') + '</h2>' +
+        '<p class="sous" style="margin:0;line-height:1.6">' + L('Le montant est débité et votre abonnement est actif jusqu’au ', 'The amount is charged and your subscription is active until ') + '<strong>' + esc(finAbo(compte && compte.recu)) + '</strong>.</p>' + avisRenouv(compte) +
         '<a class="btn" href="' + retour + '">' + L('Terminer', 'Done') + '</a></section>';
     }
     return h + '</main>';
   }
   function parseFr(d) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; }
   function renouveler() {
-    var R = S.renouv, c = compteActuel(); if (!c || renouvEnAttente(c)) return;
-    var ens = c.role === 'enseignant', now = new Date();
-    var rv = { st: 'attente', moyen: R.moyen === 'orange' ? 'Orange Money' : 'Wave', momo: R.momo, ref: (R.moyen === 'orange' ? 'OM-' : 'WV-') + String(now.getTime()).slice(-5), montant: ens ? PRIX_ENS : PRIX_ECO, date: horodatage(), client: c.recu ? c.recu.client : (ens ? c.ens.prenoms + ' ' + c.ens.nom : c.ecole.nom) };
-    majCompte(c.ident, function (x) { x.renouv = rv; });
-    paiements.unshift({ date: date(now), compte: rv.client, type: ens ? 'Enseignant' : 'École', moyen: rv.moyen, m: rv.montant, ref: rv.ref, st: 'attente', ident: c.ident });
-    journal('paiement', L('Renouvellement envoyé, en attente : ', 'Renewal sent, pending: ') + rv.ref + ' · ' + rv.client, c.ident);
+    var R = S.renouv, c = compteActuel(); if (!c || aboActif(c) || anneeFinie()) return false;
+    var ens = c.role === 'enseignant', now = new Date(), moyen = R.moyen === 'orange' ? 'Orange Money' : 'Wave', ref = (R.moyen === 'orange' ? 'OM-' : 'WV-') + String(now.getTime()).slice(-5), montant = ens ? PRIX_ENS : PRIX_ECO;
+    var client = c.recu ? c.recu.client : (ens ? c.ens.prenoms + ' ' + c.ens.nom : c.ecole.nom), recu = creerRecu(c.role, client, moyen, ref, montant);
+    majCompte(c.ident, function (x) { x.hist = x.hist || []; if (x.recu) x.hist.unshift(x.recu); x.recu = recu; delete x.renouv; });
+    paiements.unshift({ date: date(now), compte: client, type: ens ? 'Enseignant' : 'École', moyen: moyen, m: montant, ref: ref, st: 'ok', ident: c.ident });
+    journal('paiement', L('Abonnement payé : ', 'Subscription paid: ') + ref + ' · ' + client, c.ident);
+    return true;
+  }
+  function avisInactif(c) {
+    if (!c || aboActif(c)) return '';
+    return '<p class="aide" role="status" style="margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#FFF7E6;color:#92400E;font-size:15px">' + L('Votre abonnement est inactif (coupé par l’administrateur ou année scolaire terminée). Réabonnez-vous pour réactiver votre accès.', 'Your subscription is inactive (cut by the administrator or school year over). Subscribe again to reactivate your access.') + '</p>';
   }
 
   /* ---------- Portail enseignant : une page par option ---------- */
@@ -2005,7 +2044,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       ['#/enseignant/profil', L('Mon profil', 'My profile')]
     ], actif, contenu);
   }
-  function badgeVerif(p) { return p.verifie ? '<span class="badge b-ok">' + L('Profil vérifié', 'Verified profile') + '</span>' : '<span class="badge b-att">' + L('Diplôme en attente de vérification', 'Diploma awaiting check') + '</span>'; }
+  function badgeVerif(p) { return ''; }
+  function badgeVerifOld(p) { return p.verifie ? '<span class="badge b-ok">' + L('Profil vérifié', 'Verified profile') + '</span>' : '<span class="badge b-att">' + L('Diplôme en attente de vérification', 'Diploma awaiting check') + '</span>'; }
 
   function vueEnsAccueil() {
     var p = profilActuel(), compte = compteActuel(), n = offresPour(p).length, d = DISPO[p.dispo];
@@ -2015,7 +2055,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       tuile('#/enseignant/offres', L('Écoles qui recrutent', 'Schools hiring'), n, L('offre(s) pour vos matières', 'opening(s) for your subjects'), L('Voir les offres', 'See openings')) +
       tuile('#/enseignant/disponibilite', L('Ma disponibilité', 'My availability'), null, '<span class="ligne-flex" style="gap:8px;font-weight:700;color:var(--texte)"><span class="point" style="background:' + d.couleur + '"></span>' + dispoLabel(p.dispo) + '</span>' + (p.visible === false ? L('Profil masqué aux écoles', 'Profile hidden from schools') : L('Profil visible par les écoles', 'Profile visible to schools')), L('Modifier', 'Change')) +
       tuile('#/enseignant/abonnement', L('Mon abonnement', 'My subscription'), null, L('Actif jusqu’au ', 'Active until ') + '<strong>' + esc(finAbo(compte && compte.recu)) + '</strong>', L('Voir mes reçus', 'See my receipts')) +
-      tuile('#/enseignant/profil', L('Mon profil', 'My profile'), null, p.verifie ? L('Votre diplôme est vérifié.', 'Your diploma is verified.') : L('Votre diplôme attend la vérification de l’administrateur.', 'Your diploma is waiting for the administrator’s check.'), L('Modifier mon profil', 'Edit my profile'), !p.verifie) +
+      tuile('#/enseignant/profil', L('Mon profil', 'My profile'), null, L('Complétez vos informations et vos diplômes.', 'Complete your details and diplomas.'), L('Modifier mon profil', 'Edit my profile')) +
       '</div>');
   }
 
@@ -2053,7 +2093,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   function vueEnsProfil() {
     var p = profilActuel();
     return menuEns('#/enseignant/profil',
-      tete(L('Mon profil', 'My profile'), L('Vos informations sont visibles uniquement par les écoles vérifiées.', 'Your details are only visible to verified schools.'), badgeVerif(p)) +
+      tete(L('Mon profil', 'My profile'), L('Vos informations sont visibles uniquement par les écoles inscrites.', 'Your details are only visible to registered schools.'), badgeVerif(p)) +
       '<form class="carte pile" style="gap:18px" data-form="profil"><h2>' + L('Identité', 'Identity') + '</h2><div class="champs">' + champPhoto(p.photo, initiales(p)) +
       '<div class="champ"><label for="p-nom">' + L('Nom', 'Surname') + '</label><input id="p-nom" name="nom" value="' + esc(p.nom) + '" required></div>' +
       '<div class="champ"><label for="p-prenoms">' + L('Prénoms', 'First names') + '</label><input id="p-prenoms" name="prenoms" value="' + esc(p.prenoms) + '" required></div>' +
@@ -2166,7 +2206,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     if (nv) l.push({ n: nv, h: '#/ecole/candidatures?statut=nouvelle', i: 'candidatures', t: nv + L(nv > 1 ? ' nouvelles candidatures à examiner' : ' nouvelle candidature à examiner', nv > 1 ? ' new applications to review' : ' new application to review') });
     if (nm) l.push({ n: nm, h: '#/ecole/messages', i: 'messages', t: nm + L(nm > 1 ? ' messages non lus' : ' message non lu', nm > 1 ? ' unread messages' : ' unread message') });
     c.filter(function (x) { return x.st === 'entretien' && x.entretien; }).forEach(function (x) {
-      var d = new Date(x.entretien) - new Date(); if (d > 0 && d < 2 * MS_J) l.push({ n: 1, h: '#/ecole/suivi', i: 'calendrier', t: L('Entretien avec ', 'Interview with ') + nomUser(x.user) + ' · ' + dtHeure(x.entretien) });
+      var d = new Date(x.entretien) - new Date(); if (d > 0 && d < 2 * MS_J) l.push({ n: 1, h: '#/ecole/candidatures?statut=entretien', i: 'calendrier', t: L('Entretien avec ', 'Interview with ') + nomUser(x.user) + ' · ' + dtHeure(x.entretien) });
     });
     if (e && e.st === 'attente') l.push({ n: 1, h: '#/ecole/etablissement', i: 'verifications', t: L('Votre école attend la validation de l’administrateur', 'Your school is waiting for administrator approval') });
     if (j !== null && j <= 30) l.push({ n: 1, h: '#/ecole/abonnement', i: 'abonnement', t: j < 0 ? L('Votre abonnement a expiré', 'Your subscription has expired') : L('Votre abonnement expire dans ' + j + ' jour(s)', 'Your subscription expires in ' + j + ' day(s)') });
@@ -2200,10 +2240,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       ['#/ecole/publier', 'plus', L('Publier une offre', 'Post a job')],
       ['#/ecole/offres', 'offres', L('Mes offres', 'My jobs'), offresEco().length],
       ['#/ecole/candidatures', 'candidatures', L('Mes candidatures', 'My applications'), nv || null],
-      ['#/ecole/suivi', 'suivi', L('Suivi des recrutements', 'Hiring tracker')],
       ['#/ecole/favoris', 'favoris', L('Mes favoris', 'My favourites'), nbFavoris() || null],
       ['#/ecole/messages', 'messages', L('Messages', 'Messages'), nm || null],
-      ['#/ecole/statistiques', 'statistiques', L('Statistiques', 'Statistics')],
       ['#/ecole/abonnement', 'abonnement', L('Mon abonnement', 'My subscription')],
       ['#/ecole/etablissement', 'ecoles', L('Mon établissement', 'My school')],
       ['#/ecole/parametres', 'parametres', L('Paramètres', 'Settings')]
@@ -2264,7 +2302,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       kEco('#/ecole/candidatures', 'candidatures', 'bl', L('Candidatures reçues', 'Applications received'), c.length, tendance(c.map(function (x) { return x.ts; }).filter(Boolean))) +
       kEco('#/ecole/candidatures?statut=nouvelle', 'verifications', 'or', L('Candidatures en attente', 'Applications pending'), att, att ? L('à examiner', 'to review') : '') +
       kEco('#/ecole/candidatures?statut=presel', 'favoris', 'bl', L('Enseignants présélectionnés', 'Shortlisted teachers'), ps, tendance(atteint(c, 'presel'))) +
-      kEco('#/ecole/suivi', 'calendrier', 'or', L('Entretiens programmés', 'Interviews scheduled'), en.length, en.length ? L('prochain : ', 'next: ') + dtHeure(en.map(function (x) { return x.entretien; }).filter(Boolean).sort()[0]) : '') +
+      kEco('#/ecole/candidatures?statut=entretien', 'calendrier', 'or', L('Entretiens programmés', 'Interviews scheduled'), en.length, en.length ? L('prochain : ', 'next: ') + dtHeure(en.map(function (x) { return x.entretien; }).filter(Boolean).sort()[0]) : '') +
       kEco('#/ecole/candidatures?statut=acceptee', 'diplomes', 'vt', L('Recrutements finalisés', 'Hires completed'), ac, tendance(atteint(c, 'acceptee'))) + '</div>';
     var P = S.per.ec, sr = serie(c, P, function (x) { return x.ts ? new Date(x.ts) : null; }, function () { return 1; });
     var graph = carteE(L('Évolution des candidatures', 'Applications over time'), (c.length ? '<div class="gr-boite">' + grille(sr.lab, sr.val, 'lig', 'c1', null, 640) + '</div>' : videEco(L('Aucune candidature pour le moment', 'No applications yet'), L('Les enseignants vous contactent dès qu’ils s’intéressent à une offre publiée.', 'Teachers reach you as soon as they show interest in a posted job.'), '#/ecole/publier', L('Publier une offre', 'Post a job'))), perSel('ec'), 'large');
@@ -2272,7 +2310,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       return '<li><a class="e-li" href="#/ecole/candidatures?offre=' + esc(x.offre.id) + '">' + av(x.p, 40, x.user) + '<span class="e-li-t"><b>' + esc(nomUser(x.user)) + '</b><small>' + esc(titreOffre(x.offre)) + ' · ' + (x.ts ? ilya(x.ts) : '—') + '</small></span>' + badgeCand(x.st) + '</a></li>'; }).join('') + '</ul>' :
       '<p class="e-s">' + L('Les candidatures reçues apparaîtront ici.', 'Applications you receive will appear here.') + '</p>', '<a class="e-lien" href="#/ecole/candidatures">' + L('Tout voir', 'See all') + '</a>');
     var act = activites().slice(0, 7), ac2 = carteE(L('Activités récentes', 'Recent activity'), act.length ? '<ul class="e-tl">' + act.map(function (a) { return '<li><a href="' + a.h + '"><span class="tl-ic">' + ico(a.i, 16) + '</span><span class="tl-t">' + esc(a.x) + '<small>' + ilya(a.t) + '</small></span></a></li>'; }).join('') + '</ul>' : '<p class="e-s">' + L('Aucune activité pour le moment.', 'No activity yet.') + '</p>');
-    var j = jourRestants(), ab = carteE(L('Mon abonnement', 'My subscription'), '<p class="e-s">' + L('Abonnement école · ', 'School subscription · ') + fcfa(PRIX_ECO) + L(' / an', ' / year') + '</p><p class="ab-j ' + (j !== null && j <= 30 ? 'wr' : '') + '">' + (j === null ? '—' : j < 0 ? L('Expiré', 'Expired') : j + L(' jours restants', ' days left')) + '</p><a class="eb sec" href="#/ecole/abonnement">' + L('Gérer l’abonnement', 'Manage subscription') + '</a>');
+    var j = jourRestants(), ab = carteE(L('Mon abonnement', 'My subscription'), '<p class="e-s">' + L('Abonnement école · ', 'School subscription · ') + fcfa(PRIX_ECO) + L(' / année scolaire', ' / school year') + '</p><p class="ab-j ' + (j !== null && j <= 30 ? 'wr' : '') + '">' + (j === null ? '—' : j < 0 ? L('Expiré', 'Expired') : j + L(' jours restants', ' days left')) + '</p><a class="eb sec" href="#/ecole/abonnement">' + L('Gérer l’abonnement', 'Manage subscription') + '</a>');
     return menuEco('#/ecole', entetePage(L('Bonjour', 'Hello') + (ec.directeur ? ', ' + esc(ec.directeur) : ''), esc(nomEcole()) + ' · ' + L('voici où en est votre recrutement.', 'here is where your hiring stands.'), '<a class="eb" href="#/ecole/publier">' + ico('plus', 18) + L('Publier une offre', 'Post a job') + '</a>') + bandeauEcole() + kp +
       '<div class="e-2col"><div class="e-col">' + graph + dc + '</div><div class="e-col">' + ac2 + ab + '</div></div>');
   }
@@ -2280,7 +2318,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   function carteProfil(p) {
     var d = DISPO[p.dispo], fav = !!S.favoris[p.id];
     return '<article class="pe"><a class="pe-h" href="#/ecole/profil/' + p.id + '">' + av(p, 64) + '<span class="pe-n"><b>' + esc(p.nom + ' ' + p.prenoms) + '</b><small>' + esc(mats(p.matieres)) + '</small></span></a>' +
-      (p.verifie ? '<span class="sb sb-ok pe-v">' + L('Vérifié', 'Verified') + '</span>' : '') +
+      
       '<dl class="pe-dl"><div><dt>' + L('Diplôme', 'Diploma') + '</dt><dd>' + esc(dip(p.diplome)) + '</dd></div><div><dt>' + L('Expérience', 'Experience') + '</dt><dd>' + p.exp + L(' ans', ' yrs') + '</dd></div><div><dt>' + L('Ville', 'City') + '</dt><dd>' + esc(lieu(p)) + '</dd></div></dl>' +
       '<p class="pe-d"><span class="pt-d" style="background:' + d.couleur + '"></span>' + dispoLabel(p.dispo) + '</p>' +
       '<div class="pe-a"><a class="eb sec" href="#/ecole/profil/' + p.id + '">' + L('Voir le profil', 'View profile') + '</a><button type="button" class="eb ic' + (fav ? ' on' : '') + '" data-action="favori" data-v="' + p.id + '" aria-pressed="' + fav + '" aria-label="' + (fav ? L('Retirer des favoris', 'Remove from favourites') : L('Ajouter aux favoris', 'Add to favourites')) + '" title="' + (fav ? L('Retirer des favoris', 'Remove from favourites') : L('Ajouter aux favoris', 'Add to favourites')) + '">' + ico('favoris', 18, fav) + '</button></div></article>';
@@ -2319,7 +2357,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var d = DISPO[p.dispo], n = mine.length;
     return menuEco('#/ecole/recherche', '<a class="e-retour" href="#/ecole/recherche">' + ico('chevron', 16) + L('Retour aux résultats', 'Back to results') + '</a>' +
       '<section class="ec fiche-h"><div class="fh-id">' + av(p, 96) + '<div><h1>' + esc(p.nom + ' ' + p.prenoms) + '</h1><p class="e-s">' + esc(mats(p.matieres, ' · ')) + ' · ' + esc(lieu(p)) + '</p>' +
-      '<div class="fh-b">' + (p.verifie ? '<span class="sb sb-ok">' + L('Profil vérifié', 'Verified profile') + '</span>' : '<span class="sb sb-examiner">' + L('Diplôme non vérifié', 'Diploma not verified') + '</span>') + '<span class="sb sb-gris"><span class="pt-d" style="background:' + d.couleur + '"></span>' + dispoLabel(p.dispo) + '</span></div></div></div>' +
+      '<div class="fh-b">' + '<span class="sb sb-gris"><span class="pt-d" style="background:' + d.couleur + '"></span>' + dispoLabel(p.dispo) + '</span></div></div></div>' +
       '<div class="fh-a"><button type="button" class="eb sec" data-action="favori" data-v="' + p.id + '" aria-pressed="' + fav + '">' + ico('favoris', 18, fav) + (fav ? L('Dans vos favoris', 'In your favourites') : L('Ajouter aux favoris', 'Add to favourites')) + '</button>' +
       (reel ? '<button type="button" class="eb" data-action="msg-ouvrir" data-v="' + esc(user) + '">' + ico('messages', 18) + L('Contacter', 'Contact') + '</button>' : '<button type="button" class="eb" disabled title="' + L('Profil d’exemple : pas de compte à contacter', 'Sample profile: no account to contact') + '">' + ico('messages', 18) + L('Contacter', 'Contact') + '</button>') + '</div></section>' +
       (!reel ? '<p class="e-s" style="margin:-8px 0 0">' + L('Ce profil est un exemple de démonstration : il ne peut pas être contacté.', 'This is a demo sample profile: it cannot be contacted.') + '</p>' : '') +
@@ -2546,27 +2584,27 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     return '<!doctype html><html lang="' + LANG + '"><head><meta charset="utf-8"><title>' + esc(r.num) + '</title><style>body{font:16px/1.5 Inter,Arial,sans-serif;color:#172B4D;max-width:560px;margin:40px auto;padding:0 20px}h1{color:#142B4A;font-size:22px;margin:0}table{width:100%;border-collapse:collapse;margin-top:20px}td{padding:10px 0;border-bottom:1px solid #E2E8F0}td:last-child{text-align:right;font-weight:600}.p{color:#64748B;font-size:14px}</style></head><body><h1>EnseignPro · ' + L('Reçu de paiement', 'Payment receipt') + '</h1><p class="p">' + L('Paiement confirmé. Non remboursable.', 'Payment confirmed. Non-refundable.') + '</p><table>' + l.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</table></body></html>';
   }
   function vueEcoAbo() {
-    var c = compteActuel(), rs = recusEco(), j = jourRestants(), cur = rs[0], ancien = rs[rs.length - 1], statut = j === null ? ['sb-gris', '—'] : j < 0 ? ['sb-refusee', L('Expiré', 'Expired')] : j <= 30 ? ['sb-entretien', L('Expire bientôt', 'Expires soon')] : ['sb-ok', L('Actif', 'Active')];
+    var c = compteActuel(), rs = recusEco(), j = jourRestants(), cur = rs[0], ancien = rs[rs.length - 1], statut = !aboActif(c) ? ['sb-refusee', L('Inactif', 'Inactive')] : j === null ? ['sb-gris', '—'] : j < 0 ? ['sb-refusee', L('Expiré', 'Expired')] : j <= 30 ? ['sb-entretien', L('Expire bientôt', 'Expires soon')] : ['sb-ok', L('Actif', 'Active')];
     var pct = j === null ? 0 : Math.max(0, Math.min(100, Math.round((365 - Math.max(j, 0)) * 100 / 365)));
-    var plan = carteE(L('Formule actuelle', 'Current plan'), '<div class="ab-top"><div><p class="ab-n">' + L('Abonnement école', 'School subscription') + '</p><p class="ab-p"><b>' + fcfa(PRIX_ECO) + '</b> ' + L('par an', 'per year') + '</p></div><span class="sb ' + statut[0] + '">' + statut[1] + '</span></div>' +
+    var plan = carteE(L('Formule actuelle', 'Current plan'), '<div class="ab-top"><div><p class="ab-n">' + L('Abonnement école', 'School subscription') + '</p><p class="ab-p"><b>' + fcfa(PRIX_ECO) + '</b> ' + L('par année scolaire', 'per school year') + '</p></div><span class="sb ' + statut[0] + '">' + statut[1] + '</span></div>' +
       '<div class="ab-bar" role="img" aria-label="' + pct + ' %"><i style="width:' + pct + '%"></i></div><dl class="e-dl row"><div><dt>' + L('Souscrit le', 'Subscribed on') + '</dt><dd>' + (ancien ? esc(ancien.periode.split(' au ')[0]) : '—') + '</dd></div><div><dt>' + L('Expire le', 'Expires on') + '</dt><dd>' + (cur ? esc(finAbo(cur)) : '—') + '</dd></div><div><dt>' + L('Temps restant', 'Time left') + '</dt><dd>' + (j === null ? '—' : j < 0 ? L('Expiré', 'Expired') : j + L(' jours', ' days')) + '</dd></div></dl>' +
-      '<div class="e-act-l">' + (renouvEnAttente(c) ? '' : '<a class="eb" href="#/renouvellement">' + L('Renouveler l’abonnement', 'Renew subscription') + '</a>') + avisRenouv(c) + '</div>', '', 'ab');
+      '<div class="e-act-l">' + (aboActif(c) ? '' : '<a class="eb" href="#/renouvellement">' + L('Se réabonner', 'Subscribe again') + '</a>') + '</div>', '', 'ab');
     var moy = carteE(L('Moyens de paiement', 'Payment methods'), '<ul class="e-liste"><li class="e-li sans"><span class="logo-m om">OM</span><span class="e-li-t"><b>Orange Money</b><small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></li><li class="e-li sans"><span class="logo-m wv">W</span><span class="e-li-t"><b>Wave</b><small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></li></ul><p class="e-s" style="margin:12px 0 0">' + L('Le paiement n’est pas remboursable une fois confirmé.', 'Payment is non-refundable once confirmed.') + '</p>');
     var hist = carteE(L('Historique des paiements', 'Payment history'), rs.length ? '<div class="tb-box"><table class="tbl"><thead><tr><th>' + L('Date', 'Date') + '</th><th>' + L('Référence', 'Reference') + '</th><th>' + L('Moyen', 'Method') + '</th><th>' + L('Période', 'Period') + '</th><th class="dr">' + L('Montant', 'Amount') + '</th><th>' + L('Statut', 'Status') + '</th><th>' + L('Reçu', 'Receipt') + '</th></tr></thead><tbody>' + rs.map(function (r, i) {
       return '<tr><td data-l="Date">' + esc(r.date.split(' ')[0]) + '</td><td data-l="' + L('Référence', 'Reference') + '"><code>' + esc(r.ref) + '</code></td><td data-l="' + L('Moyen', 'Method') + '">' + esc(r.moyen) + '</td><td data-l="' + L('Période', 'Period') + '">' + esc(r.periode) + '</td><td class="dr" data-l="' + L('Montant', 'Amount') + '"><b>' + fcfa(r.montant) + '</b></td><td data-l="' + L('Statut', 'Status') + '"><span class="sb sb-ok">' + L('Confirmé', 'Confirmed') + '</span></td><td class="ta"><div class="e-ba"><button type="button" class="eb sec pt" data-action="recu-voir" data-v="' + i + '">' + (S.ecoRecu === i ? L('Masquer', 'Hide') : L('Voir', 'View')) + '</button><button type="button" class="eb sec pt" data-action="recu-dl" data-v="' + i + '">' + ico('download', 16) + L('Télécharger', 'Download') + '</button></div></td></tr>'; }).join('') + '</tbody></table></div>' + (S.ecoRecu != null && rs[S.ecoRecu] ? '<div class="recu-v">' + recuHTML(rs[S.ecoRecu]) + '<button type="button" class="eb sec" data-action="imprimer">' + L('Imprimer', 'Print') + '</button></div>' : '') : '<p class="e-s">' + L('Aucun paiement enregistré pour le moment.', 'No payment recorded yet.') + '</p>', '', 'sans-p');
-    return menuEco('#/ecole/abonnement', entetePage(L('Mon abonnement', 'My subscription'), L('Facturation, échéances et reçus de votre école.', 'Billing, due dates and receipts for your school.')) + bandeauEcole() + '<div class="e-2col"><div class="e-col">' + plan + '</div><div class="e-col">' + moy + '</div></div>' + hist);
+    return menuEco('#/ecole/abonnement', entetePage(L('Mon abonnement', 'My subscription'), L('Facturation, échéances et reçus de votre école.', 'Billing, due dates and receipts for your school.')) + bandeauEcole() + avisInactif(compteActuel()) + '<div class="e-2col"><div class="e-col">' + plan + '</div><div class="e-col">' + moy + '</div></div>' + hist);
   }
   /* ---------- Mon établissement / Paramètres ---------- */
   function vueEcoEtab() {
     var c = compteActuel(), e = c && c.ecole ? c.ecole : {}, v = validEcole(), ok = v && v.st === 'ok', inp = function (n, lab, val, extra) { return '<div class="ef"><label for="et-' + n + '">' + lab + '</label><input id="et-' + n + '" name="' + n + '" value="' + esc(val) + '" ' + (extra || '') + '><p class="ee" id="ete-' + n + '" role="alert" hidden></p></div>'; };
-    var st = v ? statutEco(v) : 'ok', lab = { ok: [L('Validée', 'Approved'), 'sb-ok'], attente: [L('En attente de validation', 'Awaiting approval'), 'sb-examiner'], ko: [L('Refusée', 'Rejected'), 'sb-refusee'], suspendu: [L('Suspendue', 'Suspended'), 'sb-refusee'] }[st] || ['—', 'sb-gris'];
+    var st = v ? statutEco(v) : 'ok', lab = { ok: [L('Active', 'Active'), 'sb-ok'], attente: [L('En attente de validation', 'Awaiting approval'), 'sb-examiner'], ko: [L('Refusée', 'Rejected'), 'sb-refusee'], suspendu: [L('Suspendue', 'Suspended'), 'sb-refusee'] }[st] || ['—', 'sb-gris'];
     return menuEco('#/ecole/etablissement', entetePage(L('Mon établissement', 'My school'), L('Les informations visibles par les enseignants.', 'The information teachers can see.')) + '<div class="e-2col"><div class="e-col">' +
       '<form class="ec" data-form="etab" novalidate><div class="ec-t"><h2>' + L('Informations', 'Details') + '</h2></div><div class="et-logo"><span class="eav" style="width:72px;height:72px;font-size:24px">' + (e.logo ? '<img src="' + esc(e.logo) + '" alt="">' : esc((e.nom || '?').charAt(0).toUpperCase())) + '</span><div><label class="eb sec pt" for="et-logo">' + (e.logo ? L('Remplacer le logo', 'Replace logo') : L('Ajouter un logo', 'Add a logo')) + '</label><input class="sr" id="et-logo" type="file" name="logo" accept="image/*">' + (e.logo ? ' <button type="button" class="eb sec pt dg" data-action="logo-suppr">' + L('Retirer', 'Remove') + '</button>' : '') + '<p class="ea">' + L('Facultatif. Affiché dans la barre haute.', 'Optional. Shown in the top bar.') + '</p></div></div>' +
       '<div class="e-g2">' + inp('nom', L('Nom de l’établissement', 'School name'), e.nom || '', 'required maxlength="80"') + inp('directeur', L('Responsable', 'Head'), e.directeur || '', 'required maxlength="60"') +
       inp('numero', L('Numéro de l’établissement', 'School registration number'), e.numero || '', ok ? 'readonly aria-describedby="et-n-a"' : 'required maxlength="30"') + '<div class="ef"><label for="et-ville">' + L('Ville', 'City') + '</label><select id="et-ville" name="ville">' + optT(VILLES, e.ville || '', null) + '</select></div>' +
-      inp('tel', L('Téléphone', 'Phone'), c ? c.tel || '' : '', 'type="tel" inputmode="tel"') + '</div>' + (ok ? '<p class="ea" id="et-n-a">' + L('Le numéro est verrouillé après validation. Contactez l’administrateur pour le modifier.', 'The number is locked after approval. Contact the administrator to change it.') + '</p>' : '') +
+      inp('tel', L('Téléphone', 'Phone'), c ? c.tel || '' : '', 'type="tel" inputmode="tel"') + '</div>' + (ok ? '<p class="ea" id="et-n-a">' + L('Le numéro est verrouillé après l’inscription. Contactez l’administrateur pour le modifier.', 'The number is locked after sign-up. Contact the administrator to change it.') + '</p>' : '') +
       '<div class="of-act"><button class="eb" type="submit">' + L('Enregistrer', 'Save') + '</button></div></form></div><div class="e-col">' +
-      carteE(L('Validation', 'Approval'), '<p><span class="sb ' + lab[1] + '">' + lab[0] + '</span></p><p class="e-s" style="margin:10px 0 0">' + (st === 'ok' ? L('Votre établissement est vérifié par l’administrateur.', 'Your school has been verified by the administrator.') : st === 'attente' ? L('L’administrateur vérifie le numéro de votre établissement.', 'The administrator is checking your school number.') : L('Contactez-nous pour en savoir plus.', 'Contact us to find out more.')) + '</p>') + '</div></div>');
+      carteE(L('Statut', 'Status'), '<p><span class="sb ' + lab[1] + '">' + lab[0] + '</span></p><p class="e-s" style="margin:10px 0 0">' + (st === 'ok' ? L('Votre établissement est actif sur EnseignPro.', 'Your school is active on EnseignPro.') : st === 'attente' ? L('L’administrateur vérifie le numéro de votre établissement.', 'The administrator is checking your school number.') : L('Contactez-nous pour en savoir plus.', 'Contact us to find out more.')) + '</p>') + '</div></div>');
   }
   function vueEcoParam() {
     var sombre = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -2626,7 +2664,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
         return '<div class="ens-ligne">' + avatar(p) + '<a class="nom" href="#/admin/enseignant/' + esc(p.id) + '">' + esc(p.nom + ' ' + p.prenoms) + '</a>' +
           (avecLieu ? '<span class="sous" style="margin:0;font-size:14px">' + esc(lieu(p)) + ' · ' + esc(mats(p.matieres)) + '</span>' : '<span class="sous" style="margin:0;font-size:14px">' + esc(p.c || '') + '</span>') +
           '<span class="sous" style="margin:0;font-size:14px">' + esc(dip(p.diplome)) + '</span>' +
-          (p.verifie ? '<span class="badge b-ok">' + L('Vérifié', 'Verified') + '</span>' : '<span class="badge b-att">' + L('À vérifier', 'To check') + '</span>') + '</div>';
+          '</div>';
       }).join('') + '</div>' +
       (l.length > r.length ? '<div style="display:flex;justify-content:center"><button class="btn neutre" data-action="adm-plus">' + L('Afficher plus (', 'Show more (') + (l.length - r.length) + L(' restants)', ' left)') + '</button></div>' : '');
   }
@@ -2651,7 +2689,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     return menuAdm('#/admin/enseignants',
       '<a href="' + (S.admBack || '#/admin/enseignants') + '" style="font-weight:600;text-decoration:none">← ' + L('Retour à la liste', 'Back to the list') + '</a>' +
       '<section class="carte ligne-flex" style="gap:22px">' + avatar(p, 'width:104px;height:104px;font-size:34px') +
-      '<div style="flex:1 1 260px" class="pile"><div class="ligne-flex" style="gap:10px"><h1 style="font-size:28px">' + esc(p.nom + ' ' + p.prenoms) + '</h1>' + (p.verifie ? '<span class="badge b-ok">' + L('Profil vérifié', 'Verified profile') + '</span>' : '<span class="badge b-att">' + L('Diplôme à vérifier', 'Diploma to check') + '</span>') + '</div>' +
+      '<div style="flex:1 1 260px" class="pile"><div class="ligne-flex" style="gap:10px"><h1 style="font-size:28px">' + esc(p.nom + ' ' + p.prenoms) + '</h1>' + '</div>' +
       '<p class="sous" style="font-size:16px">' + esc(mats(p.matieres, L(' et ', ' and '))) + ' · ' + esc(lieu(p)) + '</p>' +
       '<p class="ligne-flex" style="margin:6px 0 0;gap:8px;font-weight:600"><span class="point" style="background:' + DISPO[p.dispo].couleur + '"></span>' + dispoLabel(p.dispo) + (p.visible === false ? ' · ' + L('profil masqué', 'profile hidden') : '') + '</p></div></section>' +
       '<div class="grille" style="gap:24px"><section class="carte pile" style="gap:14px"><h2>' + L('Informations personnelles', 'Personal details') + '</h2><dl class="liste-dl">' +
@@ -2764,7 +2802,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     ecrireJSON(JOURNAL_CLE, l.slice(0, 500));
   }
   function typesJournal() {
-    return { connexion: L('Connexion', 'Sign-in'), ens_ok: L('Validation d’un enseignant', 'Teacher approved'), ens_ko: L('Refus d’un enseignant', 'Teacher rejected'), eco_ok: L('Validation d’une école', 'School approved'),
+    return { abonnement: L('Abonnements', 'Subscriptions'), connexion: L('Connexion', 'Sign-in'), ens_ok: L('Validation d’un enseignant', 'Teacher approved'), ens_ko: L('Refus d’un enseignant', 'Teacher rejected'), eco_ok: L('Validation d’une école', 'School approved'),
       eco_ko: L('Refus d’une école', 'School rejected'), susp: L('Suspension d’un compte', 'Account suspended'), react: L('Réactivation d’un compte', 'Account reactivated'), profil: L('Modification d’un profil', 'Profile edited'),
       parametre: L('Modification des paramètres', 'Settings changed'), contact: L('Message de contact', 'Contact message'), finance: L('Opération financière', 'Financial operation'), export: L('Exportation de données', 'Data export') };
   }
@@ -2794,11 +2832,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     if (p.suspendu) return 'suspendu';
     var d = diplomesAVerifier.filter(function (x) { return x.id === p.id; })[0];
     if (d && d.st === 'ko') return 'refuse';
-    return p.verifie ? 'actif' : 'attente';
+    return 'actif';
   }
-  function labEns() { return { actif: L('Actif', 'Active'), attente: L('En attente', 'Pending'), refuse: L('Refusé', 'Rejected'), suspendu: L('Suspendu', 'Suspended') }; }
+  function labEns() { return { actif: L('Actif', 'Active'), attente: L('Actif', 'Active'), refuse: L('Refusé', 'Rejected'), suspendu: L('Suspendu', 'Suspended') }; }
   function statutEco(e) { return e.suspendu ? 'suspendu' : e.st; }
-  function labEco() { return { ok: L('Validée', 'Approved'), attente: L('En attente', 'Pending'), ko: L('Refusée', 'Rejected'), suspendu: L('Suspendue', 'Suspended') }; }
+  function labEco() { return { ok: L('Active', 'Active'), attente: L('En attente', 'Pending'), ko: L('Refusée', 'Rejected'), suspendu: L('Suspendue', 'Suspended') }; }
   function badgeSt(st, lab) {
     var cls = (st === 'actif' || st === 'ok') ? 'b-ok' : (st === 'attente') ? 'b-att' : 'b-ko';
     return '<span class="badge ' + cls + '">' + esc(lab[st]) + '</span>';
@@ -2986,9 +3024,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 
   /* ---------- Barre latérale ---------- */
   function menuAdm(actif, contenu) {
-    var c = compteurs(), aVerif = c.nbE + c.nbD + paiements.filter(function (p) { return p.st === 'attente'; }).length;
     return portail('admin', [
-      ['#/admin', L('Vue d’ensemble', 'Overview')],
+      ['#/admin', L('Tableau de bord', 'Dashboard')],
       ['#/admin/enseignants', L('Enseignants', 'Teachers')],
       ['#/admin/ecoles', L('Écoles', 'Schools')],
       ['#/admin/candidatures', L('Candidatures', 'Applications')],
@@ -2996,61 +3033,55 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       ['#/admin/finances', L('Gestion financière', 'Finance')],
       ['#/admin/statistiques', L('Statistiques et analyses', 'Statistics and analysis')],
       ['#/admin/villes', L('Villes et matières', 'Cities and subjects')],
-      ['#/admin/verifications', L('Vérifications et validations', 'Checks and approvals'), aVerif],
+      ['#/admin/abonnements', L('Année scolaire et abonnements', 'School year and subscriptions')],
       ['#/admin/historique', L('Historique des activités', 'Activity log')],
       ['#/admin/parametres', L('Paramètres', 'Settings')]
     ], actif, contenu);
   }
 
-  /* ================= 1. Vue d'ensemble ================= */
+  /* ================= 1. Tableau de bord ================= */
   function vueAdmAccueil() {
-    var st = stats(), f = synthFin(), c = compteurs(), E = st.ens, O = st.eco, cd = st.cand;
-    var aTraiter = c.nbE + c.nbD + paiements.filter(function (p) { return p.st === 'attente'; }).length;
-    var incompl = profils.filter(function (p) { return !p.matricule || !p.naissance; }).length;
-    var admin = bloc(L('Pilotage administratif', 'Administrative overview'), L('Enseignants, écoles, candidatures, inscriptions et validations.', 'Teachers, schools, applications, sign-ups and approvals.'),
-      '<div class="groupe-kpi"><h3>' + L('Enseignants', 'Teachers') + '</h3><div class="kpis">' +
-      kpiL('#/admin/enseignants', L('Inscrits', 'Registered'), E.total, L('Voir la liste', 'See the list')) +
-      kpiL('#/admin/enseignants?statut=actif', L('Actifs', 'Active'), E.actif, L('diplôme vérifié', 'diploma verified'), 'ok') +
-      kpiL('#/admin/enseignants?statut=attente', L('En attente de validation', 'Waiting for approval'), E.attente, '', E.attente ? 'att' : '') +
-      kpiL('#/admin/enseignants?statut=bloque', L('Refusés ou suspendus', 'Rejected or suspended'), E.refuse + E.suspendu, E.refuse + ' ' + L('refusé(s)', 'rejected') + ', ' + E.suspendu + ' ' + L('suspendu(s)', 'suspended'), (E.refuse + E.suspendu) ? 'ko' : '') + '</div></div>' +
-      '<div class="groupe-kpi"><h3>' + L('Écoles', 'Schools') + '</h3><div class="kpis">' +
-      kpiL('#/admin/ecoles', L('Inscrites', 'Registered'), O.total, L('Voir la liste', 'See the list')) +
-      kpiL('#/admin/ecoles?statut=ok', L('Validées', 'Approved'), O.ok, '', 'ok') +
-      kpiL('#/admin/ecoles?statut=attente', L('En attente de validation', 'Waiting for approval'), O.attente, '', O.attente ? 'att' : '') +
-      kpiL('#/admin/ecoles?statut=bloque', L('Refusées ou suspendues', 'Rejected or suspended'), O.ko + O.suspendu, O.ko + ' ' + L('refusée(s)', 'rejected') + ', ' + O.suspendu + ' ' + L('suspendue(s)', 'suspended'), (O.ko + O.suspendu) ? 'ko' : '') + '</div></div>' +
-      '<div class="groupe-kpi"><h3>' + L('Candidatures', 'Applications') + '</h3><div class="kpis">' +
-      kpiL('#/admin/candidatures', L('Enregistrées', 'Recorded'), cd.length, L('intérêts envoyés aux écoles', 'interest sent to schools')) +
-      kpiL('#/admin/candidatures', L('En cours de traitement', 'In progress'), cd.filter(function (x) { return x.statut !== 'acceptee' && x.statut !== 'refusee'; }).length, '', cd.length ? 'att' : '') +
-      kpiL('#/admin/candidatures', L('Acceptées', 'Accepted'), cd.filter(function (x) { return x.statut === 'acceptee'; }).length, '', 'ok') +
-      kpiL('#/admin/candidatures', L('Rejetées', 'Rejected'), cd.filter(function (x) { return x.statut === 'refusee'; }).length, '', cd.filter(function (x) { return x.statut === 'refusee'; }).length ? 'ko' : '') + '</div></div>' +
-      '<div class="groupe-kpi"><h3>' + L('Nouveaux inscrits', 'New sign-ups') + '</h3><div class="kpis">' +
-      kpiL('#/admin/statistiques', L('Aujourd’hui', 'Today'), st.insc.jour, '') +
-      kpiL('#/admin/statistiques', L('Cette semaine', 'This week'), st.insc.semaine, '') +
-      kpiL('#/admin/statistiques', L('Ce mois', 'This month'), st.insc.mois, '') + '</div>' +
-      '<p class="aide">' + L('Comptabilise les comptes créés sur ce site (enseignants et écoles) : seuls eux ont une date d’inscription. Les profils de démonstration n’en ont pas.', 'Counts accounts created on this site (teachers and schools): only these have a sign-up date. Demo profiles have none.') + '</p></div>');
-    var todo = bloc(L('Opérations à traiter', 'Needs your attention'), '',
-      '<div class="tuiles">' +
-      tuile('#/admin/ecoles?statut=attente', L('Nouvelles écoles à valider', 'New schools to approve'), c.nbE, L('école(s) en attente', 'school(s) waiting'), L('Traiter', 'Review'), c.nbE > 0) +
-      tuile('#/admin/enseignants?statut=attente', L('Nouveaux enseignants à valider', 'New teachers to approve'), E.attente, L('compte(s) en attente', 'account(s) waiting'), L('Traiter', 'Review'), E.attente > 0) +
-      tuile('#/admin/diplomes', L('Diplômes à vérifier', 'Diplomas to check'), c.nbD, L('diplôme(s) en attente', 'diploma(s) waiting'), L('Traiter', 'Review'), c.nbD > 0) +
-      tuile('#/admin/paiements?statut=attente', L('Paiements à contrôler', 'Payments to check'), f.attN, L('en attente de confirmation', 'waiting for confirmation'), L('Contrôler', 'Check'), f.attN > 0) +
-      tuile('#/admin/verifications', L('Dossiers incomplets', 'Incomplete records'), incompl, L('matricule ou date de naissance manquant', 'missing registration number or birth date'), L('Voir', 'See'), incompl > 0) +
-      tuile('#/admin/historique', L('Messages de contact', 'Contact messages'), (lireJSON('ep_contact_v1', []) || []).length, L('reçu(s) via la page Contact (détail dans l’historique)', 'received through the Contact page (details in the log)'), L('Voir', 'See')) + '</div>');
+    var st = stats(), f = synthFin(), E = st.ens, O = st.eco, cd = st.cand, cs = lireComptes(), a = lireAnnee();
+    var tsR = function (r) { return cs.filter(function (c) { return c.role === r && c.cree; }).map(function (c) { return +new Date(c.cree); }); };
+    var actifs = cs.filter(aboActif).length;
+    var kp = '<div class="ek-grille">' +
+      kEco('#/admin/enseignants', 'diplomes', 'vt', L('Enseignants inscrits', 'Registered teachers'), E.total, tendance(tsR('enseignant'))) +
+      kEco('#/admin/ecoles', 'ecoles', 'bl', L('Écoles inscrites', 'Registered schools'), O.total, tendance(tsR('ecole'))) +
+      kEco('#/admin/abonnements', 'abonnement', 'vt', L('Abonnements actifs', 'Active subscriptions'), actifs, cs.length - actifs ? (cs.length - actifs) + L(' inactif(s)', ' inactive') : L('année scolaire en cours', 'current school year')) +
+      kEco('#/admin/candidatures', 'candidatures', 'bl', L('Candidatures', 'Applications'), cd.length, '') +
+      kEco('#/admin/candidatures', 'offres', 'bl', L('Offres publiées', 'Jobs posted'), offres.length, '') +
+      kEco('#/admin/finances', 'statistiques', 'or', L('Total encaissé', 'Total collected'), fcfa(f.total), fcfa(f.mois) + L(' ce mois', ' this month')) + '</div>';
+    var ins = inscriptionsDatees(), sr = serie(ins, { p: 'annee', du: '', au: '' }, function (x) { return x.d; }, function () { return 1; });
     var m12 = serie(txOk(), an12(), function (p) { return datePaiement(p); }, function (p) { return p.m; });
-    var fin = bloc(L('Pilotage financier', 'Financial overview'), L('Argent réellement encaissé, séparé des paiements en attente, échoués et remboursés.', 'Money actually collected, kept apart from pending, failed and refunded payments.'),
-      '<div class="kpis">' +
-      kpiL('#/admin/finances', L('Total encaissé', 'Total collected'), fcfa(f.total), f.okN + L(' paiement(s) réussi(s)', ' successful payment(s)'), 'ok') +
-      kpiL('#/admin/finances', L('Revenus du mois', 'This month'), fcfa(f.mois), '', 'ok') +
-      kpiL('#/admin/finances', L('Revenus du jour', 'Today'), fcfa(f.jour), '', 'ok') +
-      kpiL('#/admin/paiements?statut=attente', L('En attente', 'Pending'), fcfa(f.attM), f.attN + L(' paiement(s), non comptés', ' payment(s), not counted'), f.attN ? 'att' : '') +
-      kpiL('#/admin/paiements?statut=ko', L('Échoués', 'Failed'), f.koN, fcfa(f.koM) + L(' non encaissés', ' not collected'), f.koN ? 'ko' : '') +
-      kpiL('#/admin/finances', L('Remboursements', 'Refunds'), fcfa(f.rembM), L('paiements non remboursables', 'payments are non-refundable')) + '</div>' +
-      '<div class="carte"><h3>' + L('Revenus encaissés par mois', 'Collected revenue by month') + '</h3>' + grille(m12.lab, m12.val, 'col', 'v', fcfa) + '</div>',
-      '<a class="btn sec" href="#/admin/finances">' + L('Ouvrir la gestion financière', 'Open finance') + '</a>');
-    return menuAdm('#/admin',
-      tete(L('Vue d’ensemble', 'Overview'), date(new Date()) + L(' · données de démonstration', ' · demo data'),
-        '<span class="badge ' + (aTraiter ? 'b-att' : 'b-ok') + '" style="font-size:14px;padding:8px 14px">' + (aTraiter ? aTraiter + L(' action(s) à faire', ' action(s) to do') : L('Aucune action en attente', 'Nothing waiting')) + '</span>') +
-      todo + admin + '<hr class="sep">' + fin);
+    var g1 = carteE(L('Évolution des inscriptions', 'Sign-ups over time'), '<div class="gr-boite">' + grille(sr.lab, sr.val, 'lig', 'c1', null, 640) + '</div><p class="e-s" style="margin:0">' + L('Comptes créés sur ce site. Les profils de démonstration n’ont pas de date d’inscription.', 'Accounts created on this site. Demo profiles have no sign-up date.') + '</p>');
+    var g2 = carteE(L('Revenus encaissés par mois', 'Collected revenue by month'), '<div class="gr-boite">' + grille(m12.lab, m12.val, 'col', 'v', fcfa, 640) + '</div>', '<a class="e-lien" href="#/admin/finances">' + L('Gestion financière', 'Finance') + '</a>');
+    var tx = paiements.slice(0, 6), t1 = carteE(L('Transactions récentes', 'Recent transactions'), tx.length ? '<ul class="e-liste">' + tx.map(function (x) {
+      return '<li><a class="e-li" href="#/admin/paiements"><span class="e-li-t"><b>' + esc(x.compte) + '</b><small>' + esc(x.date) + ' · ' + esc(x.moyen) + ' · ' + typeTxt(x.type) + '</small></span><b>' + fcfa(x.m) + '</b></a></li>';
+    }).join('') + '</ul>' : '<p class="e-s">' + L('Aucune transaction.', 'No transactions.') + '</p>', '<a class="e-lien" href="#/admin/paiements">' + L('Tout voir', 'See all') + '</a>');
+    var ab = carteE(L('Année scolaire', 'School year'), '<p class="e-s" style="margin:0">' + L('Abonnements valables du ', 'Subscriptions valid from ') + '<b>' + libAnnee() + '</b></p><p class="e-s" style="margin:0">' + actifs + L(' abonnement(s) actif(s) sur ', ' active subscription(s) out of ') + cs.length + '</p>', '<a class="e-lien" href="#/admin/abonnements">' + L('Gérer', 'Manage') + '</a>');
+    var T = typesJournal(), jr = (lireJSON(JOURNAL_CLE, []) || []).slice(0, 7);
+    var ac = carteE(L('Activités récentes', 'Recent activity'), jr.length ? '<ul class="e-tl">' + jr.map(function (x) { return '<li><a href="#/admin/historique"><span class="tl-ic">' + ico('suivi', 16) + '</span><span class="tl-t">' + esc(x.txt) + '<small>' + esc(T[x.type] || x.type) + ' · ' + ilya(x.t) + '</small></span></a></li>'; }).join('') + '</ul>' : '<p class="e-s">' + L('Aucune activité pour le moment.', 'No activity yet.') + '</p>', '<a class="e-lien" href="#/admin/historique">' + L('Tout voir', 'See all') + '</a>');
+    var nc = (lireJSON('ep_contact_v1', []) || []).length;
+    var ct = carteE(L('Messages de contact', 'Contact messages'), '<p class="e-s" style="margin:0">' + nc + L(' message(s) reçu(s) via la page Contact.', ' message(s) received through the Contact page.') + '</p>', '<a class="e-lien" href="#/admin/historique">' + L('Voir', 'See') + '</a>');
+    return menuAdm('#/admin', tete(L('Tableau de bord', 'Dashboard'), date(new Date()) + L(' · données de démonstration', ' · demo data')) +
+      '<div class="adm-eko">' + kp + '<div class="e-2col"><div class="e-col">' + g1 + g2 + t1 + '</div><div class="e-col">' + ab + ac + ct + '</div></div></div>');
+  }
+
+  /* ================= Année scolaire et abonnements ================= */
+  function vueAdmAbonnements() {
+    var a = lireAnnee(), cs = lireComptes(), actifs = cs.filter(aboActif).length;
+    var form = '<section class="carte pile" style="gap:14px"><h2>' + L('Année scolaire', 'School year') + '</h2><p class="sous">' + L('Les abonnements ne durent plus 12 mois : ils couvrent la période ci-dessous. Changer la date de rentrée ouvre une nouvelle année et chacun devra se réabonner.', 'Subscriptions no longer last 12 months: they cover the period below. Changing the start date opens a new year and everyone must subscribe again.') + '</p>' +
+      '<form class="ligne-flex" data-form="annee" style="gap:14px;align-items:flex-end"><div class="champ"><label for="an-d">' + L('Début de l’année scolaire (rentrée)', 'School year start') + '</label><input id="an-d" name="debut" type="date" value="' + esc(a.debut) + '" required></div>' +
+      '<div class="champ"><label for="an-f">' + L('Fin de l’année scolaire', 'School year end') + '</label><input id="an-f" name="fin" type="date" value="' + esc(a.fin) + '" required></div><button class="btn" type="submit">' + L('Enregistrer les dates', 'Save dates') + '</button></form>' +
+      (S.anErr ? '<p class="erreur" role="alert">' + S.anErr + '</p>' : '') + '</section>';
+    var coupe = '<section class="carte pile" style="gap:14px"><h2>' + L('Couper les abonnements', 'Cut subscriptions') + '</h2><p class="sous">' + actifs + L(' abonnement(s) actif(s) sur ', ' active subscription(s) out of ') + cs.length + '. ' + L('Le bouton coupe l’abonnement de tous les enseignants et de toutes les écoles. Ils gardent leur compte et leurs données ; il leur suffit de se réabonner (paiement direct) pour réactiver leur accès.', 'The button cuts the subscription of every teacher and school. They keep their account and data; they just subscribe again (instant payment) to reactivate their access.') + '</p>' +
+      '<div><button class="btn danger" data-action="abo-couper"' + (actifs ? '' : ' disabled') + '>' + L('Couper tous les abonnements', 'Cut all subscriptions') + '</button></div></section>';
+    var lig = cs.slice().reverse().slice(0, 60).map(function (c) {
+      var nom = c.recu ? c.recu.client : c.ident, on = aboActif(c);
+      return '<tr><td><strong>' + esc(nom) + '</strong><div class="aide">' + esc(c.ident) + '</div></td><td>' + (c.role === 'ecole' ? L('École', 'School') : L('Enseignant', 'Teacher')) + '</td><td>' + (c.recu ? esc(c.recu.periode) : '—') + '</td><td><span class="badge ' + (on ? 'b-ok' : 'b-ko') + '">' + (on ? L('Actif', 'Active') : L('Inactif', 'Inactive')) + '</span></td></tr>';
+    }).join('');
+    var tab = '<section class="carte pile" style="gap:14px"><h2>' + L('Abonnements des comptes', 'Account subscriptions') + '</h2>' + (cs.length ? '<div class="tableau-boite"><table style="min-width:560px"><thead><tr><th>' + L('Compte', 'Account') + '</th><th>Type</th><th>' + L('Période', 'Period') + '</th><th>' + L('Statut', 'Status') + '</th></tr></thead><tbody>' + lig + '</tbody></table></div>' : '<p class="sous" style="margin:0">' + L('Aucun compte créé sur ce site pour le moment.', 'No account created on this site yet.') + '</p>') + '</section>';
+    return menuAdm('#/admin/abonnements', tete(L('Année scolaire et abonnements', 'School year and subscriptions'), L('Période en cours : ', 'Current period: ') + libAnnee()) + form + coupe + tab);
   }
 
   /* ================= 2. Enseignants ================= */
@@ -3132,11 +3163,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var st = stats().eco, F = S.flt.eco, ins = inscriptionsDatees().filter(function (x) { return x.role === 'ecole' && dansPer(x.d, { p: 'mois' }); }).length;
     var act = ecolesAValider.map(function (e) { var o = offresDe(e).length, c = candsDe(e).length; return [e.nom, o + c, '#/admin/ecole/' + e.id, o, c]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
     return menuAdm('#/admin/ecoles',
-      tete(L('Écoles', 'Schools'), L('Suivi des établissements inscrits et validation des dossiers.', 'Follow registered schools and approve their records.')) +
-      '<div class="kpis">' + kpiN(L('Inscrites', 'Registered'), st.total) + kpiN(L('Validées', 'Approved'), st.ok, '', 'ok') + kpiN(L('En attente', 'Pending'), st.attente, '', st.attente ? 'att' : '') + kpiN(L('Refusées', 'Rejected'), st.ko, '', st.ko ? 'ko' : '') + kpiN(L('Suspendues', 'Suspended'), st.suspendu, '', st.suspendu ? 'ko' : '') + kpiN(L('Nouvelles ce mois', 'New this month'), ins) + '</div>' +
+      tete(L('Écoles', 'Schools'), L('Suivi des établissements inscrits.', 'Follow registered schools.')) +
+      '<div class="kpis">' + kpiN(L('Inscrites', 'Registered'), st.total) + kpiN(L('Actives', 'Active'), st.ok, '', 'ok') + kpiN(L('Suspendues', 'Suspended'), st.suspendu, '', st.suspendu ? 'ko' : '') + kpiN(L('Nouvelles ce mois', 'New this month'), ins) + '</div>' +
       '<section class="carte pile" style="gap:12px"><h3>' + L('Écoles les plus actives', 'Most active schools') + '</h3><p class="aide">' + L('Besoins publiés + candidatures reçues.', 'Job posts + applications received.') + '</p>' + classement(act.map(function (x) { return [x[0], x[1], x[2]]; }), 'v') + '</section>' +
       '<form class="carte filtres" data-form="flt" data-k="eco" role="search"><div class="champ"><label for="fo-mot">' + L('Nom, numéro, responsable, ville', 'Name, number, head, city') + '</label><input id="fo-mot" name="mot" type="search" value="' + esc(F.mot) + '"></div>' +
-      '<div class="champ"><label for="fo-st">' + L('Statut', 'Status') + '</label><select id="fo-st" name="statut"><option value="">' + L('Tous', 'All') + '</option>' + [['ok', L('Validée', 'Approved')], ['attente', L('En attente', 'Pending')], ['ko', L('Refusée', 'Rejected')], ['suspendu', L('Suspendue', 'Suspended')], ['bloque', L('Refusée ou suspendue', 'Rejected or suspended')]].map(function (o) { return '<option value="' + o[0] + '"' + (F.statut === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></form>' +
+      '<div class="champ"><label for="fo-st">' + L('Statut', 'Status') + '</label><select id="fo-st" name="statut"><option value="">' + L('Tous', 'All') + '</option>' + [['ok', L('Active', 'Active')], ['suspendu', L('Suspendue', 'Suspended')]].map(function (o) { return '<option value="' + o[0] + '"' + (F.statut === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></form>' +
       boutonsExport('eco') + '<div id="res-eco" class="pile" style="gap:14px">' + resEco() + '</div>');
   }
   function vueAdmEcole(id) {
@@ -3150,7 +3181,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       '<div><dt>' + L('Dénomination', 'Name') + '</dt><dd>' + esc(e.nom) + '</dd></div><div><dt>' + L('N° établissement', 'School no.') + '</dt><dd>' + esc(e.numero || '—') + '</dd></div><div><dt>' + L('Localisation', 'Location') + '</dt><dd>' + esc(e.lieu) + '</dd></div>' +
       '<div><dt>' + L('Responsable', 'Head') + '</dt><dd>' + esc(e.directeur) + '</dd></div><div><dt>' + L('Téléphone', 'Phone') + '</dt><dd>' + esc(e.tel || '—') + '</dd></div><div><dt>' + L('Date d’inscription', 'Sign-up date') + '</dt><dd>' + esc(dtxt(dateInscr(e.id))) + '</dd></div>' +
       '<div><dt>' + L('Paiement', 'Payment') + '</dt><dd>' + esc(e.moyen || '—') + (e.ref ? ' · ' + esc(e.ref) : '') + '</dd></div></dl>' +
-      '<p class="aide">' + L('Aucun document n’est demandé à l’inscription : seul le numéro de l’établissement est fourni pour la vérification.', 'No document is requested at sign-up: only the school number is provided for checking.') + '</p></section>' +
+      '<p class="aide">' + L('Aucun document n’est demandé à l’inscription : seul le numéro de l’établissement est fourni.', 'No document is requested at sign-up: only the school number is provided.') + '</p></section>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Activité', 'Activity') + '</h2><dl class="liste-dl"><div><dt>' + L('Besoins publiés', 'Job posts') + '</dt><dd>' + of.length + '</dd></div><div><dt>' + L('Candidatures reçues', 'Applications received') + '</dt><dd>' + cd.length + '</dd></div></dl>' +
       (of.length ? '<ul class="histo">' + of.map(function (o) { return '<li><span class="histo-d">' + esc(o.date) + '</span><span>' + esc(mat(o.matiere)) + ' · ' + esc(o.niveau) + ' · ' + esc(poste(o.poste)) + '</span></li>'; }).join('') + '</ul>' : '') + '</section></div>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Historique du dossier', 'Record history') + '</h2>' + histo(e.id) + '</section>');
@@ -3201,11 +3232,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   function resTx() {
     var l = listeTx(), lab = labP(), ok = l.filter(function (p) { return p.st === 'ok'; });
     if (!l.length) return vide(L('Aucune transaction ne correspond.', 'No transaction matches.'));
-    return '<p class="sous" style="margin:0" aria-live="polite">' + l.length + L(' transaction(s) · encaissé : ', ' transaction(s) · collected: ') + '<strong>' + fcfa(somme(ok)) + '</strong> ' + L('(paiements confirmés seulement)', '(confirmed payments only)') + '</p>' +
-      '<div class="tableau-boite"><table style="min-width:900px"><thead><tr><th>Date</th><th>' + L('Référence', 'Reference') + '</th><th>' + L('Qui', 'Who') + '</th><th>' + L('Service', 'Service') + '</th><th>' + L('Moyen', 'Method') + '</th><th class="droite">' + L('Montant', 'Amount') + '</th><th>' + L('Statut', 'Status') + '</th><th>' + L('Action', 'Action') + '</th></tr></thead><tbody>' +
+    return '<p class="sous" style="margin:0" aria-live="polite">' + l.length + L(' transaction(s) · encaissé : ', ' transaction(s) · collected: ') + '<strong>' + fcfa(somme(ok)) + '</strong> ' + L('(tous les paiements sont débités immédiatement)', '(all payments are charged immediately)') + '</p>' +
+      '<div class="tableau-boite"><table style="min-width:760px"><thead><tr><th>Date</th><th>' + L('Référence', 'Reference') + '</th><th>' + L('Qui', 'Who') + '</th><th>' + L('Service', 'Service') + '</th><th>' + L('Moyen', 'Method') + '</th><th class="droite">' + L('Montant', 'Amount') + '</th><th>' + L('Statut', 'Status') + '</th></tr></thead><tbody>' +
       tranche('tx', l).map(function (p) {
         return '<tr><td style="white-space:nowrap">' + esc(p.date) + '</td><td>' + esc(p.ref) + '</td><td><strong>' + esc(p.compte) + '</strong></td><td>' + L('Abonnement ', 'Subscription ') + typeTxt(p.type) + '</td><td>' + esc(p.moyen) + '</td>' +
-          '<td class="droite" style="white-space:nowrap">' + (p.st === 'ok' ? '<strong>' + fcfa(p.m) + '</strong>' : '<span class="barre-txt">' + fcfa(p.m) + '</span><div class="aide">' + L('non encaissé', 'not collected') + '</div>') + '</td><td>' + badge(p.st, lab) + '</td><td>' + (p.ident && p.st === 'attente' ? '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><button class="btn sec petit" data-action="pay-adm" data-id="' + esc(p.ident) + '" data-v="ok">' + L('Confirmer', 'Confirm') + '</button><button class="btn neutre petit" data-action="pay-adm" data-id="' + esc(p.ident) + '" data-v="ko">' + L('Échec', 'Failed') + '</button></div>' : '<span class="aide">—</span>') + '</td></tr>';
+          '<td class="droite" style="white-space:nowrap">' + (p.st === 'ok' ? '<strong>' + fcfa(p.m) + '</strong>' : '<span class="barre-txt">' + fcfa(p.m) + '</span><div class="aide">' + L('non encaissé', 'not collected') + '</div>') + '</td><td>' + badge(p.st, lab) + '</td></tr>';
       }).join('') + '</tbody></table></div>' + pagin('tx', l.length);
   }
   function vueAdmPaiements() {
@@ -3324,7 +3355,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var nbJ = (lireJSON(JOURNAL_CLE, []) || []).length;
     return menuAdm('#/admin/parametres',
       tete(L('Paramètres', 'Settings'), L('Réglages et informations de la plateforme.', 'Platform settings and information.')) +
-      '<section class="carte pile" style="gap:14px"><h2>' + L('Tarifs et abonnements', 'Prices and subscriptions') + '</h2><dl class="liste-dl"><div><dt>' + L('Abonnement enseignant', 'Teacher subscription') + '</dt><dd>' + fcfa(PRIX_ENS) + L(' / an', ' / year') + '</dd></div><div><dt>' + L('Abonnement école', 'School subscription') + '</dt><dd>' + fcfa(PRIX_ECO) + L(' / an', ' / year') + '</dd></div><div><dt>' + L('Durée', 'Length') + '</dt><dd>' + L('1 an, renouvelable', '1 year, renewable') + '</dd></div><div><dt>' + L('Moyens de paiement', 'Payment methods') + '</dt><dd>Orange Money, Wave</dd></div><div><dt>' + L('Remboursements', 'Refunds') + '</dt><dd>' + L('Aucun : paiements non remboursables', 'None: payments are non-refundable') + '</dd></div></dl></section>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Tarifs et abonnements', 'Prices and subscriptions') + '</h2><dl class="liste-dl"><div><dt>' + L('Abonnement enseignant', 'Teacher subscription') + '</dt><dd>' + fcfa(PRIX_ENS) + L(' / année scolaire', ' / school year') + '</dd></div><div><dt>' + L('Abonnement école', 'School subscription') + '</dt><dd>' + fcfa(PRIX_ECO) + L(' / année scolaire', ' / school year') + '</dd></div><div><dt>' + L('Durée', 'Length') + '</dt><dd>' + L('Année scolaire (', 'School year (') + libAnnee() + ')' + '</dd></div><div><dt>' + L('Moyens de paiement', 'Payment methods') + '</dt><dd>Orange Money, Wave</dd></div><div><dt>' + L('Remboursements', 'Refunds') + '</dt><dd>' + L('Aucun : paiements non remboursables', 'None: payments are non-refundable') + '</dd></div></dl></section>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Villes et matières', 'Cities and subjects') + '</h2><p class="sous">' + VILLES.length + L(' villes et ', ' cities and ') + MATIERES.length + L(' matières proposées.', ' subjects offered.') + '</p><div class="ligne-flex" style="gap:10px"><a class="btn sec" href="#/admin/villes">' + L('Gérer les villes', 'Manage cities') + '</a><a class="btn sec" href="#/admin/matieres">' + L('Gérer les matières', 'Manage subjects') + '</a></div></section>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Affichage', 'Display') + '</h2><p class="sous">' + L('Langue (drapeaux) et thème clair ou sombre, comme sur toutes les pages :', 'Language (flags) and light or dark theme, as on every page:') + '</p><div class="param-affichage">' + langues() + '</div></section>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Sécurité et données', 'Security and data') + '</h2><p class="sous">' + L('Les identifiants administrateur sont protégés (empreintes SHA-256) et ne peuvent pas être modifiés depuis cette page. Dans cette version de démonstration, toutes les données créées sont enregistrées dans ce navigateur uniquement.', 'Administrator credentials are protected (SHA-256 fingerprints) and cannot be changed from this page. In this demo version, all created data is saved in this browser only.') + '</p>' +
@@ -3385,20 +3416,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 
   /* ---------- Routage : chaque option a sa propre adresse ---------- */
   var VUES_ENS = { '': vueEnsAccueil, offres: vueEnsOffres, disponibilite: vueEnsDispo, abonnement: vueEnsAbo, profil: vueEnsProfil, messages: vueEnsMessages };
-  var VUES_ECO = { '': vueEcoAccueil, recherche: vueEcoRecherche, publier: vueEcoPublier, offres: vueEcoOffres, besoins: vueEcoOffres, candidatures: vueEcoCandidatures, suivi: vueEcoSuivi, favoris: vueEcoFavoris, messages: vueEcoMessages, statistiques: vueEcoStatistiques, abonnement: vueEcoAbo, etablissement: vueEcoEtab, parametres: vueEcoParam };
-  var VUES_ADM = { '': vueAdmAccueil, enseignants: vueAdmListeEns, ecoles: vueAdmEcoles, candidatures: vueAdmCandidatures, paiements: vueAdmPaiements, finances: vueAdmFinances, statistiques: vueAdmStatistiques, villes: vueAdmVilles, matieres: vueAdmMatieres, verifications: vueAdmVerifications, historique: vueAdmHistorique, parametres: vueAdmParametres, recherche: vueAdmRecherche, caisse: vueAdmCaisse, diplomes: vueAdmDiplomes };
+  function vueEcoCand2() { location.hash = '#/ecole/candidatures'; return vueEcoCandidatures(); }
+  var VUES_ECO = { '': vueEcoAccueil, recherche: vueEcoRecherche, publier: vueEcoPublier, offres: vueEcoOffres, besoins: vueEcoOffres, candidatures: vueEcoCandidatures, suivi: vueEcoCand2, favoris: vueEcoFavoris, messages: vueEcoMessages, statistiques: vueEcoCand2, abonnement: vueEcoAbo, etablissement: vueEcoEtab, parametres: vueEcoParam };
+  var VUES_ADM = { '': vueAdmAccueil, enseignants: vueAdmListeEns, ecoles: vueAdmEcoles, candidatures: vueAdmCandidatures, paiements: vueAdmPaiements, finances: vueAdmFinances, statistiques: vueAdmStatistiques, villes: vueAdmVilles, matieres: vueAdmMatieres, verifications: vueAdmAccueil, abonnements: vueAdmAbonnements, historique: vueAdmHistorique, parametres: vueAdmParametres, recherche: vueAdmRecherche, caisse: vueAdmCaisse, diplomes: vueAdmAccueil };
 
   function textesFixes() {
     document.documentElement.lang = LANG;
     document.title = L('EnseignPro · Démo', 'EnseignPro · Demo');
     var b = document.querySelector('.demo-bandeau');
-    if (b) b.textContent = L('Version de démonstration (v21) : aucune donnée réelle, aucun paiement réel.', 'Demo version (v21): no real data, no real payments.');
+    if (b) b.textContent = L('Version de démonstration (v22) : aucune donnée réelle, aucun paiement réel.', 'Demo version (v22): no real data, no real payments.');
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     document.getElementById('installer-txt').textContent = ios ? L('Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».', 'On iPhone: tap Share, then “Add to Home Screen”.') : L('Installez EnseignPro sur votre téléphone.', 'Install EnseignPro on your phone.');
     document.getElementById('installer-btn').textContent = L('Installer l’application', 'Install the app');
     document.getElementById('installer-fermer').setAttribute('aria-label', L('Fermer', 'Close'));
   }
 
+  function bloqueAbo(role, s1) {
+    var c = compteActuel();
+    if (c && !aboActif(c) && s1 !== 'abonnement') { location.hash = '#/' + role + '/abonnement'; return true; }
+    return false;
+  }
   function route() {
     var hash = location.hash || '#/';
     var parts = hash.split('?'), path = parts[0], q = parts[1] || '';
@@ -3416,8 +3453,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       case 'confidentialite': html = vueConfidentialite(); break;
       case 'contact': html = vueContact(); break;
       case 'renouvellement': html = (S.role === 'enseignant' || S.role === 'ecole') ? vueRenouv() : (location.hash = '#/', null); break;
-      case 'enseignant': html = garde('enseignant', function () { return (VUES_ENS[seg[1] || ''] || vueEnsAccueil)(); }); break;
-      case 'ecole': html = garde('ecole', function () { return seg[1] === 'profil' ? vueFiche(seg[2]) : (VUES_ECO[seg[1] || ''] || vueEcoAccueil)(); }); break;
+      case 'enseignant': html = garde('enseignant', function () { if (bloqueAbo('enseignant', seg[1])) return null; return (VUES_ENS[seg[1] || ''] || vueEnsAccueil)(); }); break;
+      case 'ecole': html = garde('ecole', function () { if (bloqueAbo('ecole', seg[1])) return null; return seg[1] === 'profil' ? vueFiche(seg[2]) : (VUES_ECO[seg[1] || ''] || vueEcoAccueil)(); }); break;
       case 'admin': html = garde('admin', function () {
           if (!S.caisse.du) { var pd = periodeDefaut(); S.caisse.du = pd.du; S.caisse.au = pd.au; }
           var s1 = seg[1] || '';
@@ -3430,10 +3467,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       default: html = vueAccueil();
     }
     if (html !== null) { app.innerHTML = html; ajouterYeux(app); window.scrollTo(0, 0); animerLp(); }
+    majRetour();
   }
   function rendre() { var y = window.scrollY; route(); window.scrollTo(0, y); }
+  var PILE = [location.hash || '#/'];
+  var brBtn = document.createElement('button'); brBtn.id = 'btn-retour'; brBtn.type = 'button'; brBtn.className = 'btn-retour'; brBtn.setAttribute('data-action', 'retour'); brBtn.hidden = true; document.body.appendChild(brBtn);
+  function majRetour() {
+    var seg = (location.hash || '#/').split('?')[0].slice(2).split('/'), racine = !seg[0] || ((seg[0] === 'enseignant' || seg[0] === 'ecole' || seg[0] === 'admin') && !seg[1]);
+    brBtn.innerHTML = '<span aria-hidden="true">←</span> ' + L('Retour', 'Back');
+    brBtn.setAttribute('aria-label', L('Retour à la page précédente', 'Back to the previous page'));
+    brBtn.hidden = racine || PILE.length < 2;
+  }
+  function retourArriere() {
+    PILE.pop(); var prev = PILE.pop();
+    if (!prev) prev = S.role === 'enseignant' ? '#/enseignant' : S.role === 'ecole' ? '#/ecole' : S.role === 'admin' ? '#/admin' : '#/';
+    if (prev === (location.hash || '#/')) { PILE.push(prev); route(); return; }
+    location.hash = prev;
+  }
 
   window.addEventListener('hashchange', function () {
+    var hh = location.hash || '#/'; if (PILE[PILE.length - 1] !== hh) { PILE.push(hh); if (PILE.length > 60) PILE.shift(); }
     if ((location.hash || '').indexOf('#/inscription') === 0) entrerInsc(location.hash.split('?')[1] || '');
     S.payErr = null;
     if ((location.hash || '').indexOf('#/renouvellement') !== 0 && S.renouv.etape === 3) S.renouv = { moyen: 'orange', etape: 1, momo: '' };
@@ -3455,6 +3508,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     if (!b) return;
     var a = b.getAttribute('data-action'), v = b.getAttribute('data-v');
     switch (a) {
+      case 'retour': retourArriere(); break;
       case 'eco-menu': S.ecoMenu = !S.ecoMenu; var e = document.querySelector('.eco'); if (e) e.classList.toggle('menu-ouvert', S.ecoMenu); break;
       case 'eco-pop': (function () { var p = document.getElementById('pop-' + v), ouv = p.classList.contains('ouvert'); fermerPops(); if (!ouv) { p.classList.add('ouvert'); b.setAttribute('aria-expanded', 'true'); } })(); break;
       case 'vue-cand': S.ecoVue = v; rendre(); break;
@@ -3542,6 +3596,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       } else if (cree && cree.role === type && cree.mdpH === hacher(mdp)) {
         setUser(cree.ident); setRole(type); S.erreurs = {}; S.lpModal = null; location.hash = type === 'enseignant' ? '#/enseignant' : '#/ecole';
       } else { S.erreurs = {}; S.erreurs[type] = true; rendre(); }
+    } else if (type === 'annee') {
+      var dd = val('debut'), ff = val('fin'), an2 = lireAnnee(); S.anErr = '';
+      if (!isoDate(dd) || !isoDate(ff)) S.anErr = L('Saisissez deux dates valides.', 'Enter two valid dates.');
+      else if (isoDate(ff) <= isoDate(dd)) S.anErr = L('La fin doit être après le début de l’année scolaire.', 'The end must be after the start of the school year.');
+      if (S.anErr) { rendre(); return; }
+      an2.debut = dd; an2.fin = ff; if (ecrireAnnee(an2)) { journal('abonnement', L('Année scolaire : du ', 'School year: from ') + dd + L(' au ', ' to ') + ff); toast(L('Dates enregistrées.', 'Dates saved.')); } else toast(L('Enregistrement impossible dans ce navigateur.', 'Cannot save in this browser.'));
+      rendre();
     } else if (type === 'admin') {
       if (hAdm('id', val('id').toLowerCase()) === ADM.id && hAdm('mdp', f.elements.mdp.value) === ADM.mdp && hAdm('code', val('code')) === ADM.code) {
         setRole('admin'); journal('connexion', L('Connexion à l’administration', 'Admin sign-in')); S.erreurs = {}; S.adminOuvert = false; location.hash = '#/admin';
@@ -3676,10 +3737,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       case 'insc-statut-voir': reprendreStatut(v); break;
       case 'insc-reessayer': S.insc.retry = true; S.insc.client = (trouverCompte(S.insc.ident) || { pay: {} }).pay.client; S.insc.etape = 3; S.insc.f = { momo: (trouverCompte(S.insc.ident) || { pay: {} }).pay.momo || '' }; rendre(); window.scrollTo(0, 0); break;
       case 'insc-connexion': (function () { var c = trouverCompte(S.insc.ident); if (!c || !c.pay || c.pay.st !== 'ok') { rendre(); return; } setRole(c.role); setUser(c.ident); S.insc = nouvelleInsc(); location.hash = c.role === 'ecole' ? '#/ecole' : '#/enseignant'; toast(L('Bienvenue sur EnseignPro !', 'Welcome to EnseignPro!')); })(); break;
+      case 'abo-couper': if (window.confirm(L('Couper l’abonnement de tous les enseignants et de toutes les écoles ? Ils devront se réabonner pour retrouver leur accès.', 'Cut the subscription of all teachers and schools? They will have to subscribe again to regain access.'))) { var an = lireAnnee(); an.coupe = Date.now(); if (ecrireAnnee(an)) { journal('abonnement', L('Tous les abonnements ont été coupés', 'All subscriptions were cut')); toast(L('Abonnements coupés. Chacun peut se réabonner.', 'Subscriptions cut. Everyone can subscribe again.')); } else toast(L('Enregistrement impossible dans ce navigateur.', 'Cannot save in this browser.')); rendre(); } break;
       case 'pay-adm': statuerPaiement(b.getAttribute('data-id'), v); rendre(); toast(v === 'ok' ? L('Paiement confirmé. Le compte est activé.', 'Payment confirmed. The account is active.') : L('Paiement marqué comme échoué.', 'Payment marked as failed.')); break;
       case 'renouv-moyen': S.renouv.moyen = v; rendre(); break;
       case 'renouv-retour': S.renouv.etape = 1; rendre(); break;
-      case 'renouv-valider': renouveler(); S.renouv.etape = 3; rendre(); window.scrollTo(0, 0); toast(L('Paiement envoyé. En attente de confirmation par l’administrateur.', 'Payment sent. Awaiting administrator confirmation.')); break;
+      case 'renouv-valider': if (renouveler()) { S.renouv.etape = 3; rendre(); window.scrollTo(0, 0); toast(L('Paiement réussi. Abonnement activé.', 'Payment successful. Subscription active.')); } else { toast(L('Réabonnement impossible : abonnement déjà actif ou année scolaire terminée.', 'Cannot subscribe: already active or school year over.')); } break;
       case 'insc-retour': S.insc.etape = Math.max(1, S.insc.etape - 1); if (S.insc.retry && S.insc.etape < 3) { S.insc.retry = false; S.insc.etape = 4; } rendre(); window.scrollTo(0, 0); break;
       case 'plus': S.limite = (S.limite || 24) + 24; document.getElementById('resultats').innerHTML = resultatsHTML(); break;
       case 'caisse-rapide': (function () {
@@ -3757,7 +3819,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   function horodatage() { var n = new Date(); return date(n) + ' à ' + ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); }
   function payerInsc() {
     var I = S.insc, ens = I.role === 'enseignant', om = I.moyen === 'orange', moyen = om ? 'Orange Money' : 'Wave', prix = ens ? PRIX_ENS : PRIX_ECO;
-    var pay = { st: 'attente', moyen: moyen, momo: telFmt(fi('momo')), ref: creerRef(I.moyen), montant: prix, date: horodatage(), client: I.retry ? I.client : nomClient() };
+    if (anneeFinie()) { toast(L('L’année scolaire est terminée : les inscriptions rouvrent à la prochaine rentrée.', 'The school year is over: sign-ups reopen at the next school year.')); rendre(); return; }
+    var pay = { st: 'ok', moyen: moyen, momo: telFmt(fi('momo')), ref: creerRef(I.moyen), montant: prix, date: horodatage(), client: I.retry ? I.client : nomClient() };
     if (I.retry) {
       var anc = trouverCompte(I.ident); if (!anc || !anc.pay || anc.pay.st !== 'ko') { I.retry = false; return; }
       majCompte(I.ident, function (c) { c.pay = pay; });
@@ -3769,18 +3832,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       var id = String(fi('ident')).trim().toLowerCase();
       if (identPris(id)) { I.etape = 2; rendre(); montrerErr('ident', verifier('ident')); return; }
       I.ident = id;
-      var c = { ident: id, mdpH: hacher(fi('mdp')), role: I.role, tel: telFmt(fi('tel')), cree: new Date().toISOString(), recu: null, pay: pay };
+      var c = { ident: id, mdpH: hacher(fi('mdp')), role: I.role, tel: telFmt(fi('tel')), cree: new Date().toISOString(), recu: creerRecu(I.role, pay.client, moyen, pay.ref, prix), pay: pay };
       if (ens) {
         var vv = fi('ville');
-        c.ens = { nom: String(fi('nom')).trim().toUpperCase(), prenoms: String(fi('prenoms')).trim(), v: vv, c: vv === 'Abidjan' ? fi('commune') : '', diplome: fi('diplome'), specialite: '', exp: 0, matieres: fi('matiere') ? [fi('matiere')] : [], verifie: false, dispo: 'immediat', visible: true, naissance: '', matricule: '', photo: I.photo || '', diplomes: [[fi('diplome'), fi('matiere') || '']] };
-        c.dipSt = 'attente';
+        c.ens = { nom: String(fi('nom')).trim().toUpperCase(), prenoms: String(fi('prenoms')).trim(), v: vv, c: vv === 'Abidjan' ? fi('commune') : '', diplome: fi('diplome'), specialite: '', exp: 0, matieres: fi('matiere') ? [fi('matiere')] : [], verifie: true, dispo: 'immediat', visible: true, naissance: '', matricule: fi('sansmat') === true ? 'En ligne' : String(fi('matricule')).trim(), photo: I.photo || '', diplomes: [[fi('diplome'), fi('matiere') || '']] };
+        c.dipSt = 'ok';
       } else {
-        c.ecole = { nom: String(fi('ecole')).trim(), directeur: String(fi('directeur')).trim(), numero: String(fi('numero')).trim(), ville: fi('ville'), st: 'attente' };
+        c.ecole = { nom: String(fi('ecole')).trim(), directeur: String(fi('directeur')).trim(), numero: String(fi('numero')).trim(), ville: fi('ville'), st: 'ok' };
       }
       var l = lireComptes(); l.push(c); I.sauve = ecrireComptes(l); integrerCompte(c);
       journal('inscription', (ens ? L('Nouvelle inscription enseignant : ', 'New teacher sign-up: ') : L('Nouvelle inscription école : ', 'New school sign-up: ')) + pay.client, id);
     }
-    brouillonEffacer(); I.f = {}; I.t = {}; I.etape = 4; rendre(); window.scrollTo(0, 0);
+    brouillonEffacer(); I.f = {}; I.t = {}; I.etape = 4; (function () { var cc = trouverCompte(I.ident); if (cc) { setRole(cc.role); setUser(cc.ident); } })(); rendre(); window.scrollTo(0, 0);
   }
   /* Confirmation ou échec d’un paiement : réservé à l’administrateur */
   function statuerPaiement(ident, st) {
@@ -3861,7 +3924,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       if (o2) o2.hidden = !!mm || !t.value;
       if (!mm) montrerErr('mdp2', ''); else if (t.value.length >= String(I.f.mdp || '').length) montrerErr('mdp2', mm);
     } else if (I.t[n] && t.type !== 'checkbox') montrerErr(n, verifier(n));
-    if (t.type === 'checkbox') montrerErr(n, verifier(n));
+    if (n === 'sansmat') { var mi = document.getElementById('i-matricule'); if (mi) { mi.disabled = t.checked; mi.required = !t.checked; if (t.checked) { mi.value = ''; I.f.matricule = ''; } } montrerErr('matricule', ''); }
+    else if (t.type === 'checkbox') montrerErr(n, verifier(n));
     if (n !== 'mdp' && n !== 'mdp2') brouillonEcrire();
   });
   document.addEventListener('focusout', function (ev) {
@@ -3879,6 +3943,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     else montrerErr(t.name, verifier(t.name));
   });
 
+  (function () {
+    var l = lireComptes(), ch = false;
+    l.forEach(function (c) {
+      if (c.pay && c.pay.st === 'attente') { c.pay.st = 'ok'; c.recu = creerRecu(c.role, c.pay.client, c.pay.moyen, c.pay.ref, c.pay.montant); ch = true; }
+      if (c.ecole && c.ecole.st === 'attente') { c.ecole.st = 'ok'; ch = true; }
+      if (c.dipSt === 'attente') { c.dipSt = 'ok'; ch = true; }
+      if (c.ens && c.ens.verifie === false && c.dipSt !== 'ko') { c.ens.verifie = true; ch = true; }
+      if (c.renouv && c.renouv.st === 'attente') { c.hist = c.hist || []; if (c.recu) c.hist.unshift(c.recu); c.recu = creerRecu(c.role, c.renouv.client, c.renouv.moyen, c.renouv.ref, c.renouv.montant); c.renouv.st = 'ok'; ch = true; }
+    });
+    if (ch) ecrireComptes(l);
+  })();
   lireComptes().forEach(integrerCompte);
   appliquerEtats();
   lireJSON(CLE_BESOINS, []).forEach(function (b) { offres.unshift(b); });
