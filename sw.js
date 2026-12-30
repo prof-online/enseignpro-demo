@@ -1,6 +1,6 @@
 /* EnseignPro : service worker (fonctionne aussi hors connexion) */
-var CACHE = 'enseignpro-v24';
-var FICHIERS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+var CACHE = 'enseignpro-v26';
+var FICHIERS = ['./', './index.html', './manifest.json', './offline.html', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); }).then(function () { return self.skipWaiting(); }));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(fetch(e.request, { cache: 'reload' }).then(function (r) {
       var copie = r.clone(); caches.open(CACHE).then(function (c) { c.put('./index.html', copie); });
       return r;
-    }).catch(function () { return caches.match('./index.html'); }));
+    }).catch(function () { return caches.match('./index.html').then(function (r) { return r || caches.match('./offline.html'); }); }));
     return;
   }
   // Autres fichiers (icônes, polices) : cache d'abord

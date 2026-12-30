@@ -617,8 +617,9 @@ label.inline input{height:38px;padding:0 10px;border:1px solid var(--bord-2);bor
 :root[data-theme="dark"] .insc .bt{color:#fff}
 :root[data-theme="dark"] .insc .bt.sec{color:var(--n)}
 /* ===== Bouton retour ===== */
-.btn-retour{position:fixed;right:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#142B4A;color:#fff;font:600 15px/1 'Inter',system-ui,sans-serif;box-shadow:0 4px 14px rgba(20,43,74,.3);cursor:pointer}
+.btn-retour{position:fixed;left:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#142B4A;color:#fff;font:600 15px/1 'Inter',system-ui,sans-serif;box-shadow:0 4px 14px rgba(20,43,74,.3);cursor:pointer}
 .btn-retour:hover{background:#1D4ED8}.btn-retour:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}.btn-retour[hidden]{display:none}
+@media (min-width:861px){body:has(.lateral) .btn-retour{left:268px}body:has(.eco-side) .btn-retour{left:288px}}
 @media print{.btn-retour{display:none}}
 /* ===== Espace école (SaaS) ===== */
 .eco,.e-msg,.adm-eko{--n:#142B4A;--p:#2563EB;--p-h:#1D4ED8;--pl:#EFF6FF;--bl:#FFFFFF;--fd:#F7F9FC;--t:#172B4D;--t2:#64748B;--ok:#16A34A;--okl:#F0FDF4;--okt:#166534;--wr:#F59E0B;--wrl:#FFFBEB;--wrt:#92400E;--er:#DC2626;--erl:#FEF2F2;--ert:#B91C1C;--bd:#E2E8F0;--bd2:#CBD5E1;--sh:0 1px 2px rgba(20,43,74,.05);font-family:'Inter',system-ui,sans-serif;color:var(--t)}
