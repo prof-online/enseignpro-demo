@@ -564,6 +564,8 @@ label.inline input{height:38px;padding:0 10px;border:1px solid var(--bord-2);bor
 .moy .logo-m{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;font-weight:800;font-size:15px}
 .moy .logo-m.om{background:#FF7900;color:#000}
 .moy .logo-m.wv{background:#1DC8FF;color:#07243A}
+.moy .logo-m.mt{background:#FFCC00;color:#000;font-size:12px}
+.moy .logo-m.mv{background:#0066B3;color:#fff}
 .moy small{display:block;font-weight:500;font-size:12px;color:var(--t2)}
 .instr{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:s}
 .instr li{display:flex;gap:12px;font-size:15px;line-height:1.5;counter-increment:s}
@@ -877,7 +879,7 @@ a.e-li:hover .e-li-t b{color:var(--p)}
 .ab-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.ab-n{margin:0;font-size:14px;color:var(--t2);font-weight:500}.ab-p{margin:4px 0 0;font-size:15px}.ab-p b{font-size:28px;color:var(--n)}
 .ab-bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden}.ab-bar i{display:block;height:100%;background:var(--p);border-radius:99px}
 .e-act-l{display:flex;gap:10px}
-.logo-m{width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}.logo-m.om{background:#FF7900;color:#000}.logo-m.wv{background:#1DC8FF;color:#07243A}
+.logo-m{width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}.logo-m.om{background:#FF7900;color:#000}.logo-m.wv{background:#1DC8FF;color:#07243A}.logo-m.mt{background:#FFCC00;color:#000;font-size:12px}.logo-m.mv{background:#0066B3;color:#fff}
 .recu-v{padding:16px 20px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .et-logo{display:flex;gap:16px;align-items:center}
 /* états vides, alertes, modale */
@@ -1222,6 +1224,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 
   /* ---------- Tarifs ---------- */
   var PRIX_ENS = 2020, PRIX_ECO = 10100;
+  /* Paiement : « demo » = simulé, aucun argent. Passage en « reel » = serveur CinetPay (voir PASSAGE-REEL-CINETPAY.md). */
+  var PAIEMENT = { mode: 'demo', fournisseur: 'CinetPay', serveurUrl: '' };
+  var MOYENS = [
+    { id: 'orange', nom: 'Orange Money', pre: 'OM-', cls: 'om', ab: 'OM', col: '#FF7900' },
+    { id: 'wave', nom: 'Wave', pre: 'WV-', cls: 'wv', ab: 'W', col: '#1DC8FF' },
+    { id: 'mtn', nom: 'MTN MoMo', pre: 'MT-', cls: 'mt', ab: 'MTN', col: '#FFCC00' },
+    { id: 'moov', nom: 'Moov Money', pre: 'MV-', cls: 'mv', ab: 'MV', col: '#0066B3' }
+  ];
+  function moyenDe(id) { return MOYENS.filter(function (m) { return m.id === id; })[0] || MOYENS[0]; }
+  function noms() { return MOYENS.map(function (m) { return m.nom; }); }
 
   /* ---------- Données de démonstration (fictives) ---------- */
   // Identifiants administrateur : seules les empreintes (SHA-256) sont dans le code, pas les valeurs.
@@ -1670,7 +1682,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       '<div class="champ"><label for="ens-mdp">' + L('Mot de passe', 'Password') + '</label><input id="ens-mdp" name="mdp" type="password" autocomplete="current-password" required></div>' +
       '<button class="lp-b prim plein" type="submit">' + L('Se connecter', 'Sign in') + '</button>' + messageConnexion('enseignant', faux, E) +
       '<div class="lp-lien2"><a href="#/" data-action="oubli">' + oubli + '</a><a href="#/inscription?role=enseignant">' + L('Créer mon compte enseignant', 'Create my teacher account') + '</a></div>' +
-      '<p class="lp-note">' + L('Inscription : ', 'Registration: ') + fcfa(PRIX_ENS) + L(' / an · Orange Money ou Wave', ' / year · Orange Money or Wave') + '</p></form>';
+      '<p class="lp-note">' + L('Inscription : ', 'Registration: ') + fcfa(PRIX_ENS) + L(' / année scolaire · Mobile Money (Orange, Wave, MTN, Moov)', ' / school year · Mobile Money (Orange, Wave, MTN, Moov)') + '</p></form>';
   }
   function formEco(E, faux, oubli) {
     return '<form class="lp-lc pile portail-ecole" data-form="ecole"><div class="lp-lt"><span class="lp-ic bleu">' + li('school', 22) + '</span><div><h2 id="lp-mt">' + L('Espace École', 'School area') + '</h2><p>' + L('Recherchez et contactez des enseignants', 'Find and contact teachers') + '</p></div></div>' +
@@ -1678,7 +1690,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       '<div class="champ"><label for="eco-mdp">' + L('Mot de passe', 'Password') + '</label><input id="eco-mdp" name="mdp" type="password" autocomplete="current-password" required></div>' +
       '<button class="lp-b prim plein" type="submit">' + L('Accéder au portail école', 'Open the school portal') + '</button>' + messageConnexion('ecole', faux, E) +
       '<div class="lp-lien2"><a href="#/" data-action="oubli">' + oubli + '</a><a href="#/inscription?role=ecole">' + L('Inscrire mon école', 'Register my school') + '</a></div>' +
-      '<p class="lp-note">' + L('Inscription : ', 'Registration: ') + fcfa(PRIX_ECO) + L(' / année scolaire · Orange Money ou Wave. Accès immédiat après paiement.', ' / school year · Orange Money or Wave. Immediate access after payment.') + '</p></form>';
+      '<p class="lp-note">' + L('Inscription : ', 'Registration: ') + fcfa(PRIX_ECO) + L(' / année scolaire · Mobile Money (Orange, Wave, MTN, Moov). Accès immédiat après paiement.', ' / school year · Mobile Money (Orange, Wave, MTN, Moov). Immediate access after payment.') + '</p></form>';
   }
   function formAdm(E) {
     return '<form class="lp-lc pile" data-form="admin"><div class="lp-lt"><span class="lp-ic orange">' + li('shield', 22) + '</span><div><h2 id="lp-mt">' + L('Administration', 'Administration') + '</h2><p>' + L('Accès réservé à l’équipe EnseignPro', 'Reserved for the EnseignPro team') + '</p></div></div>' +
@@ -1698,7 +1710,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
         '<div class="lp-cta" style="margin:6px 0 0"><a class="lp-b prim" href="#/inscription?role=enseignant">' + L('Je suis enseignant', 'I am a teacher') + '</a><a class="lp-b sec" href="#/inscription?role=ecole">' + L('Je représente une école', 'I represent a school') + '</a></div>';
     } else {
       var tab = function (k, txt) { return '<button type="button" role="tab" class="lp-tab' + (m === k ? ' on' : '') + '" aria-selected="' + (m === k) + '" data-action="lp-modal" data-v="' + k + '">' + txt + '</button>'; };
-      corps = '<div class="lp-tabs" role="tablist">' + tab('ens', L('Enseignant', 'Teacher')) + tab('eco', L('École', 'School')) + tab('adm', L('Administration', 'Administration')) + '</div>' +
+      corps = (m === 'adm' ? '' : '<div class="lp-tabs" role="tablist">' + tab('ens', L('Enseignant', 'Teacher')) + tab('eco', L('École', 'School')) + '</div>') +
         (m === 'ens' ? formEns(E, faux, oubli) : m === 'eco' ? formEco(E, faux, oubli) : formAdm(E));
     }
     return '<div class="lp-modal-fond" data-action="lp-fond"><div class="lp-modal" role="dialog" aria-modal="true" aria-labelledby="lp-mt"><button type="button" class="lp-x" data-action="lp-modal" data-v="" aria-label="' + L('Fermer', 'Close') + '">' + li('fermer', 20) + '</button>' + corps + '</div></div>';
@@ -1735,7 +1747,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     return pageInfo(L('Conditions d’utilisation', 'Terms of use'), AVERT() +
       '<h2>' + L('1. Objet', '1. Purpose') + '</h2><p>' + L('EnseignPro met en relation des enseignants et des établissements scolaires. EnseignPro n’est ni l’employeur des enseignants ni partie aux contrats conclus entre une école et un enseignant.', 'EnseignPro connects teachers and schools. EnseignPro is neither the employer of teachers nor a party to contracts between a school and a teacher.') + '</p>' +
       '<h2>' + L('2. Comptes et accès', '2. Accounts and access') + '</h2><p>' + L('L’inscription exige des informations exactes. Le compte est ouvert dès le paiement, sans validation préalable. L’abonnement couvre l’année scolaire définie par EnseignPro et peut être coupé en fin de période ; il suffit alors de se réabonner. EnseignPro peut suspendre un compte dont les informations sont inexactes.', 'Registration requires accurate information. The account opens as soon as payment is made, with no prior approval. The subscription covers the school year set by EnseignPro and may be cut at the end of the period; you then simply subscribe again. EnseignPro may suspend an account whose information is inaccurate.') + '</p>' +
-      '<h2>' + L('3. Abonnement et paiement', '3. Subscription and payment') + '</h2><p>' + L('L’abonnement annuel coûte ' + fcfa(PRIX_ENS) + ' pour un enseignant et ' + fcfa(PRIX_ECO) + ' pour une école, payables par Orange Money ou Wave. L’accès est ouvert dès que le paiement est confirmé. Les paiements ne sont pas remboursables.', 'The annual subscription costs ' + fcfa(PRIX_ENS) + ' for a teacher and ' + fcfa(PRIX_ECO) + ' for a school, payable by Orange Money or Wave. Access opens once the payment is confirmed. Payments are non-refundable.') + '</p>' +
+      '<h2>' + L('3. Abonnement et paiement', '3. Subscription and payment') + '</h2><p>' + L('L’abonnement par année scolaire coûte ' + fcfa(PRIX_ENS) + ' pour un enseignant et ' + fcfa(PRIX_ECO) + ' pour une école, payables par Mobile Money (Orange Money, Wave, MTN MoMo, Moov Money). L’accès est ouvert dès que le paiement est confirmé. Les paiements ne sont pas remboursables.', 'The school-year subscription costs ' + fcfa(PRIX_ENS) + ' for a teacher and ' + fcfa(PRIX_ECO) + ' for a school, payable by Mobile Money (Orange Money, Wave, MTN MoMo, Moov Money). Access opens once the payment is confirmed. Payments are non-refundable.') + '</p>' +
       '<h2>' + L('4. Comportement attendu', '4. Expected conduct') + '</h2><p>' + L('Chaque utilisateur s’engage à ne publier que des informations vraies, à ne pas usurper d’identité et à respecter les autres utilisateurs.', 'Every user agrees to publish only true information, not to impersonate anyone and to respect other users.') + '</p>' +
       '<h2>' + L('5. Responsabilité', '5. Liability') + '</h2><p>' + L('EnseignPro fournit la plateforme en l’état et ne garantit pas qu’un recrutement aboutira.', 'EnseignPro provides the platform as is and does not guarantee that a hire will result.') + '</p>' +
       '<h2>' + L('6. Données personnelles', '6. Personal data') + '</h2><p>' + L('Voir la ', 'See the ') + '<a href="#/confidentialite">' + L('politique de confidentialité', 'privacy policy') + '</a>.</p>' +
@@ -1881,14 +1893,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   }
   function nomClient() { var I = S.insc; return I.role === 'enseignant' ? ((fi('prenoms') + ' ' + String(fi('nom')).toUpperCase()).trim()) : fi('ecole'); }
   function etape3() {
-    var I = S.insc, ens = I.role === 'enseignant', om = I.moyen === 'orange', prix = ens ? PRIX_ENS : PRIX_ECO, moyen = om ? 'Orange Money' : 'Wave';
+    var I = S.insc, ens = I.role === 'enseignant', om = I.moyen === 'orange', prix = ens ? PRIX_ENS : PRIX_ECO, moyen = moyenDe(I.moyen).nom;
     var chk = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>';
     return (I.retry ? '<div class="alerte err" role="alert">' + L('Votre dernier paiement a échoué. Vérifiez votre solde et votre numéro, puis relancez la demande.', 'Your last payment failed. Check your balance and number, then send the request again.') + '</div>' : '') +
       '<div class="offre"><div><div class="prix-g">' + fcfa(prix) + '<small>' + L('par année scolaire', 'per school year') + '</small></div><p>' + (ens ? L('Abonnement enseignant', 'Teacher subscription') : L('Abonnement école', 'School subscription')) + '</p></div>' +
       '<ul><li>' + chk + L('Valable pour l’année scolaire : du ', 'Valid for the school year: from ') + libAnnee() + '</li><li>' + chk + L('Accès immédiat après le paiement, sans validation', 'Immediate access after payment, no approval needed') + '</li><li>' + chk + L('Rappel 30 jours avant l’expiration, sans prélèvement automatique', 'Reminder 30 days before expiry, no automatic charge') + '</li></ul></div>' +
       '<fieldset><legend>' + L('Moyen de paiement', 'Payment method') + '</legend><div class="moy" role="group" aria-label="' + L('Moyen de paiement', 'Payment method') + '">' +
-      '<button type="button" data-action="insc-moyen" data-v="orange" aria-pressed="' + om + '"><span class="logo-m om" aria-hidden="true">OM</span><span>Orange Money<small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></button>' +
-      '<button type="button" data-action="insc-moyen" data-v="wave" aria-pressed="' + !om + '"><span class="logo-m wv" aria-hidden="true">W</span><span>Wave<small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></button></div>' +
+      MOYENS.map(function (m) { return '<button type="button" data-action="insc-moyen" data-v="' + m.id + '" aria-pressed="' + (I.moyen === m.id) + '"><span class="logo-m ' + m.cls + '" aria-hidden="true">' + m.ab + '</span><span>' + m.nom + '<small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></button>'; }).join('') + '</div>' +
       fld({ name: 'momo', label: L('Numéro ', 'Number ') + moyen + L(' à débiter', ' to be charged'), type: 'tel', im: 'tel', ac: 'tel-national', ph: '07 08 09 10 11', cap: 'none', hint: L('Le numéro du compte qui paiera l’abonnement.', 'The number of the account that will pay the subscription.') }) + '</fieldset>' +
       '<fieldset><legend>' + L('Comment ça se passe', 'How it works') + '</legend><ol class="instr"><li><span>' + L('Vous envoyez la demande de paiement avec le bouton ci-dessous.', 'You send the payment request with the button below.') + '</span></li>' +
       '<li><span>' + L('Une demande de <strong>' + fcfa(prix) + '</strong> arrive sur votre compte ' + moyen + '. Validez-la avec votre code secret.', 'A request for <strong>' + fcfa(prix) + '</strong> arrives on your ' + moyen + ' account. Approve it with your PIN.') + '</span></li>' +
@@ -1991,7 +2002,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 
   /* ---------- Renouvellement : page de paiement uniquement ---------- */
   function vueRenouv() {
-    var R = S.renouv, role = S.role, ens = role === 'enseignant', prix = ens ? PRIX_ENS : PRIX_ECO, orange = R.moyen === 'orange', moyen = orange ? 'Orange Money' : 'Wave';
+    var R = S.renouv, role = S.role, ens = role === 'enseignant', prix = ens ? PRIX_ENS : PRIX_ECO, moyen = moyenDe(R.moyen).nom;
     var compte = compteActuel(), retour = ens ? '#/enseignant/abonnement' : '#/ecole/abonnement';
     var h = entete(role) + '<main class="conteneur pile" style="max-width:640px">';
     if (R.etape === 1 && aboActif(compte)) {
@@ -2000,8 +2011,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       h += '<a href="' + retour + '" style="font-weight:600;text-decoration:none">← ' + L('Retour', 'Back') + '</a>' +
         '<div><h1 class="titre" style="font-size:32px">' + L('Me réabonner', 'Subscribe again') + '</h1><p class="sous">' + L('Abonnement ', 'Subscription ') + (ens ? L('enseignant', 'teacher') : L('école', 'school')) + L(' · année scolaire · ', ' · school year · ') + '<strong style="color:var(--texte)">' + fcfa(prix) + '</strong></p></div>' +
         '<form class="carte pile" style="gap:18px" data-form="renouveler"><h2>' + L('Paiement Mobile Money', 'Mobile Money payment') + '</h2>' +
-        '<div class="moyens" role="group" aria-label="' + L('Moyen de paiement', 'Payment method') + '"><button type="button" data-action="renouv-moyen" data-v="orange" aria-pressed="' + orange + '"><span class="point" style="background:#FF7900"></span>Orange Money</button>' +
-        '<button type="button" data-action="renouv-moyen" data-v="wave" aria-pressed="' + !orange + '"><span class="point" style="background:#1DC8FF"></span>Wave</button></div>' +
+        '<div class="moyens" role="group" aria-label="' + L('Moyen de paiement', 'Payment method') + '">' + MOYENS.map(function (m) { return '<button type="button" data-action="renouv-moyen" data-v="' + m.id + '" aria-pressed="' + (R.moyen === m.id) + '"><span class="point" style="background:' + m.col + '"></span>' + m.nom + '</button>'; }).join('') + '</div>' +
         '<div class="champ"><label for="r-momo">' + L('Numéro ' + moyen + ' à débiter', moyen + ' number to be charged') + '</label><input id="r-momo" name="momo" type="tel" inputmode="tel" placeholder="07 00 00 00 00" required></div>' +
         '<dl class="recap"><div style="padding-top:2px"><dt style="font-weight:600;color:var(--texte)">' + L('Montant à débiter', 'Amount to be charged') + '</dt><dd class="titre" style="font-size:22px">' + fcfa(prix) + '</dd></div></dl>' +
         noRefund() +
@@ -2019,8 +2029,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   }
   function parseFr(d) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; }
   function renouveler() {
-    var R = S.renouv, c = compteActuel(); if (!c || aboActif(c) || anneeFinie()) return false;
-    var ens = c.role === 'enseignant', now = new Date(), moyen = R.moyen === 'orange' ? 'Orange Money' : 'Wave', ref = (R.moyen === 'orange' ? 'OM-' : 'WV-') + String(now.getTime()).slice(-5), montant = ens ? PRIX_ENS : PRIX_ECO;
+    var R = S.renouv, c = compteActuel(); if (!c || aboActif(c) || anneeFinie() || PAIEMENT.mode !== 'demo') return false;
+    var ens = c.role === 'enseignant', now = new Date(), moyen = moyenDe(R.moyen).nom, ref = moyenDe(R.moyen).pre + String(now.getTime()).slice(-5), montant = ens ? PRIX_ENS : PRIX_ECO;
     var client = c.recu ? c.recu.client : (ens ? c.ens.prenoms + ' ' + c.ens.nom : c.ecole.nom), recu = creerRecu(c.role, client, moyen, ref, montant);
     majCompte(c.ident, function (x) { x.hist = x.hist || []; if (x.recu) x.hist.unshift(x.recu); x.recu = recu; delete x.renouv; });
     paiements.unshift({ date: date(now), compte: client, type: ens ? 'Enseignant' : 'École', moyen: moyen, m: montant, ref: ref, st: 'ok', ident: c.ident });
@@ -2590,7 +2600,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var plan = carteE(L('Formule actuelle', 'Current plan'), '<div class="ab-top"><div><p class="ab-n">' + L('Abonnement école', 'School subscription') + '</p><p class="ab-p"><b>' + fcfa(PRIX_ECO) + '</b> ' + L('par année scolaire', 'per school year') + '</p></div><span class="sb ' + statut[0] + '">' + statut[1] + '</span></div>' +
       '<div class="ab-bar" role="img" aria-label="' + pct + ' %"><i style="width:' + pct + '%"></i></div><dl class="e-dl row"><div><dt>' + L('Souscrit le', 'Subscribed on') + '</dt><dd>' + (ancien ? esc(ancien.periode.split(' au ')[0]) : '—') + '</dd></div><div><dt>' + L('Expire le', 'Expires on') + '</dt><dd>' + (cur ? esc(finAbo(cur)) : '—') + '</dd></div><div><dt>' + L('Temps restant', 'Time left') + '</dt><dd>' + (j === null ? '—' : j < 0 ? L('Expiré', 'Expired') : j + L(' jours', ' days')) + '</dd></div></dl>' +
       '<div class="e-act-l">' + (aboActif(c) ? '' : '<a class="eb" href="#/renouvellement">' + L('Se réabonner', 'Subscribe again') + '</a>') + '</div>', '', 'ab');
-    var moy = carteE(L('Moyens de paiement', 'Payment methods'), '<ul class="e-liste"><li class="e-li sans"><span class="logo-m om">OM</span><span class="e-li-t"><b>Orange Money</b><small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></li><li class="e-li sans"><span class="logo-m wv">W</span><span class="e-li-t"><b>Wave</b><small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></li></ul><p class="e-s" style="margin:12px 0 0">' + L('Le paiement n’est pas remboursable une fois confirmé.', 'Payment is non-refundable once confirmed.') + '</p>');
+    var moy = carteE(L('Moyens de paiement', 'Payment methods'), '<ul class="e-liste">' + MOYENS.map(function (m) { return '<li class="e-li sans"><span class="logo-m ' + m.cls + '">' + m.ab + '</span><span class="e-li-t"><b>' + m.nom + '</b><small>' + L('Paiement mobile', 'Mobile payment') + '</small></span></li>'; }).join('') + '</ul><p class="e-s" style="margin:12px 0 0">' + L('Le paiement n’est pas remboursable une fois confirmé.', 'Payment is non-refundable once confirmed.') + '</p>');
     var hist = carteE(L('Historique des paiements', 'Payment history'), rs.length ? '<div class="tb-box"><table class="tbl"><thead><tr><th>' + L('Date', 'Date') + '</th><th>' + L('Référence', 'Reference') + '</th><th>' + L('Moyen', 'Method') + '</th><th>' + L('Période', 'Period') + '</th><th class="dr">' + L('Montant', 'Amount') + '</th><th>' + L('Statut', 'Status') + '</th><th>' + L('Reçu', 'Receipt') + '</th></tr></thead><tbody>' + rs.map(function (r, i) {
       return '<tr><td data-l="Date">' + esc(r.date.split(' ')[0]) + '</td><td data-l="' + L('Référence', 'Reference') + '"><code>' + esc(r.ref) + '</code></td><td data-l="' + L('Moyen', 'Method') + '">' + esc(r.moyen) + '</td><td data-l="' + L('Période', 'Period') + '">' + esc(r.periode) + '</td><td class="dr" data-l="' + L('Montant', 'Amount') + '"><b>' + fcfa(r.montant) + '</b></td><td data-l="' + L('Statut', 'Status') + '"><span class="sb sb-ok">' + L('Confirmé', 'Confirmed') + '</span></td><td class="ta"><div class="e-ba"><button type="button" class="eb sec pt" data-action="recu-voir" data-v="' + i + '">' + (S.ecoRecu === i ? L('Masquer', 'Hide') : L('Voir', 'View')) + '</button><button type="button" class="eb sec pt" data-action="recu-dl" data-v="' + i + '">' + ico('download', 16) + L('Télécharger', 'Download') + '</button></div></td></tr>'; }).join('') + '</tbody></table></div>' + (S.ecoRecu != null && rs[S.ecoRecu] ? '<div class="recu-v">' + recuHTML(rs[S.ecoRecu]) + '<button type="button" class="eb sec" data-action="imprimer">' + L('Imprimer', 'Print') + '</button></div>' : '') : '<p class="e-s">' + L('Aucun paiement enregistré pour le moment.', 'No payment recorded yet.') + '</p>', '', 'sans-p');
     return menuEco('#/ecole/abonnement', entetePage(L('Mon abonnement', 'My subscription'), L('Facturation, échéances et reçus de votre école.', 'Billing, due dates and receipts for your school.')) + bandeauEcole() + avisInactif(compteActuel()) + '<div class="e-2col"><div class="e-col">' + plan + '</div><div class="e-col">' + moy + '</div></div>' + hist);
@@ -2742,7 +2752,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       '<div class="champ"><label for="c-du">' + L('Du', 'From') + '</label><input id="c-du" name="du" type="date" value="' + esc(C.du) + '"></div>' +
       '<div class="champ"><label for="c-au">' + L('Au', 'To') + '</label><input id="c-au" name="au" type="date" value="' + esc(C.au) + '"></div>' +
       '<div class="champ"><label for="c-type">' + L('Type', 'Type') + '</label><select id="c-type" name="type">' + optT(['École', 'Enseignant'], C.type, L('Tous', 'All'), typeTxt) + '</select></div>' +
-      '<div class="champ"><label for="c-moy">' + L('Moyen', 'Method') + '</label><select id="c-moy" name="moyen">' + optT(['Orange Money', 'Wave'], C.moyen, L('Tous', 'All')) + '</select></div></div>' +
+      '<div class="champ"><label for="c-moy">' + L('Moyen', 'Method') + '</label><select id="c-moy" name="moyen">' + optT(noms(), C.moyen, L('Tous', 'All')) + '</select></div></div>' +
       '<div class="rapide"><button type="button" data-action="caisse-rapide" data-v="0">' + L('Aujourd’hui', 'Today') + '</button><button type="button" data-action="caisse-rapide" data-v="6">' + L('7 jours', '7 days') + '</button><button type="button" data-action="caisse-rapide" data-v="29">' + L('30 jours', '30 days') + '</button><button type="button" data-action="caisse-rapide" data-v="mois">' + L('Ce mois', 'This month') + '</button><button type="button" data-action="caisse-rapide" data-v="tout">' + L('Tout', 'All') + '</button></div></form>' +
       '<div id="caisse-res" class="pile" style="gap:16px">' + caisseHTML() + '</div>');
   }
@@ -3247,7 +3257,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       '<div class="kpis">' + kpiN(L('Encaissé', 'Collected'), fcfa(f.total), f.okN + L(' réussi(s)', ' successful'), 'ok') + kpiN(L('En attente', 'Pending'), fcfa(f.attM), f.attN + L(' paiement(s), non comptés', ' payment(s), not counted'), f.attN ? 'att' : '') + kpiN(L('Échoués', 'Failed'), fcfa(f.koM), f.koN + L(' paiement(s), non encaissés', ' payment(s), not collected'), f.koN ? 'ko' : '') + kpiN(L('Remboursés', 'Refunded'), fcfa(f.rembM), L('non remboursable', 'non-refundable')) + '</div>' +
       '<form class="carte filtres" data-form="flt" data-k="tx" role="search"><div class="champ"><label for="fp-mot">' + L('Nom ou référence', 'Name or reference') + '</label><input id="fp-mot" name="mot" type="search" value="' + esc(F.mot) + '"></div>' +
       '<div class="champ"><label for="fp-st">' + L('Statut', 'Status') + '</label><select id="fp-st" name="statut">' + optT(['ok', 'attente', 'ko'], F.statut, L('Tous', 'All'), function (x) { return labP()[x]; }) + '</select></div>' +
-      '<div class="champ"><label for="fp-moy">' + L('Moyen', 'Method') + '</label><select id="fp-moy" name="moyen">' + optT(['Orange Money', 'Wave'], F.moyen, L('Tous', 'All')) + '</select></div>' +
+      '<div class="champ"><label for="fp-moy">' + L('Moyen', 'Method') + '</label><select id="fp-moy" name="moyen">' + optT(noms(), F.moyen, L('Tous', 'All')) + '</select></div>' +
       '<div class="champ"><label for="fp-type">' + L('Service', 'Service') + '</label><select id="fp-type" name="type">' + optT(['École', 'Enseignant'], F.type, L('Tous', 'All'), typeTxt) + '</select></div>' +
       '<div class="champ"><label for="fp-du">' + L('Du', 'From') + '</label><input id="fp-du" name="du" type="date" value="' + esc(F.du) + '"></div><div class="champ"><label for="fp-au">' + L('Au', 'To') + '</label><input id="fp-au" name="au" type="date" value="' + esc(F.au) + '"></div></form>' +
       '<div class="ligne-flex entre">' + boutonsExport('tx') + '<a href="#/admin/finances">' + L('Voir la gestion financière', 'See finance') + '</a></div>' +
@@ -3265,7 +3275,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var n = new Date(), mc = somme(txOk().filter(function (p) { return dansPer(datePaiement(p), { p: 'mois' }); })), dprev = new Date(n.getFullYear(), n.getMonth() - 1, 1), dfin = new Date(n.getFullYear(), n.getMonth(), 0, 23, 59, 59);
     var mp = somme(txOk().filter(function (p) { var d = datePaiement(p); return d && d >= dprev && d <= dfin; })), var_ = mp ? Math.round((mc - mp) * 100 / mp) : null;
     var parSvc = [[L('Abonnements écoles', 'School subscriptions'), somme(ok.filter(function (p) { return p.type === 'École'; }))], [L('Abonnements enseignants', 'Teacher subscriptions'), somme(ok.filter(function (p) { return p.type === 'Enseignant'; }))]];
-    var parMoy = [['Orange Money', somme(ok.filter(function (p) { return p.moyen === 'Orange Money'; }))], ['Wave', somme(ok.filter(function (p) { return p.moyen === 'Wave'; }))]];
+    var parMoy = MOYENS.map(function (m) { return [m.nom, somme(ok.filter(function (p) { return p.moyen === m.nom; }))]; });
     return menuAdm('#/admin/finances',
       tete(L('Gestion financière', 'Finance'), L('Tous les montants sont en FCFA (XOF). Un paiement en attente n’est jamais compté comme encaissé.', 'All amounts are in FCFA (XOF). A pending payment is never counted as collected.')) + onglets2('f') +
       bloc(L('Argent encaissé', 'Money collected'), L('Total depuis l’ouverture, puis par période.', 'All-time total, then by period.'),
@@ -3357,6 +3367,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     return menuAdm('#/admin/parametres',
       tete(L('Paramètres', 'Settings'), L('Réglages et informations de la plateforme.', 'Platform settings and information.')) +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Tarifs et abonnements', 'Prices and subscriptions') + '</h2><dl class="liste-dl"><div><dt>' + L('Abonnement enseignant', 'Teacher subscription') + '</dt><dd>' + fcfa(PRIX_ENS) + L(' / année scolaire', ' / school year') + '</dd></div><div><dt>' + L('Abonnement école', 'School subscription') + '</dt><dd>' + fcfa(PRIX_ECO) + L(' / année scolaire', ' / school year') + '</dd></div><div><dt>' + L('Durée', 'Length') + '</dt><dd>' + L('Année scolaire (', 'School year (') + libAnnee() + ')' + '</dd></div><div><dt>' + L('Moyens de paiement', 'Payment methods') + '</dt><dd>Orange Money, Wave</dd></div><div><dt>' + L('Remboursements', 'Refunds') + '</dt><dd>' + L('Aucun : paiements non remboursables', 'None: payments are non-refundable') + '</dd></div></dl></section>' +
+      '<section class="carte pile" style="gap:14px"><h2>' + L('Paiements', 'Payments') + '</h2><dl class="liste-dl"><div><dt>' + L('Mode', 'Mode') + '</dt><dd><span class="badge ' + (PAIEMENT.mode === 'demo' ? 'b-att' : 'b-ok') + '">' + (PAIEMENT.mode === 'demo' ? L('Démonstration (paiements simulés)', 'Demo (simulated payments)') : L('Réel', 'Live')) + '</span></dd></div>' +
+        '<div><dt>' + L('Compte marchand prévu', 'Planned merchant account') + '</dt><dd>' + esc(PAIEMENT.fournisseur) + ' · ' + L('non connecté', 'not connected') + '</dd></div>' +
+        '<div><dt>' + L('Moyens proposés', 'Methods offered') + '</dt><dd>' + esc(noms().join(', ')) + '</dd></div></dl>' +
+        '<p class="sous">' + L('Tant que le compte CinetPay n’est pas ouvert et relié à un serveur, aucun argent n’est prélevé : les paiements sont simulés. En mode réel, tous les versements arriveront sur votre compte CinetPay et le client choisira son moyen de paiement mobile sur la page sécurisée de CinetPay. Les clés CinetPay ne seront jamais écrites dans ce site.', 'Until the CinetPay account is opened and linked to a server, no money is charged: payments are simulated. In live mode, all payouts will go to your CinetPay account and the customer will choose a mobile payment method on the secure CinetPay page. CinetPay keys will never be written in this site.') + '</p></section>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Villes et matières', 'Cities and subjects') + '</h2><p class="sous">' + VILLES.length + L(' villes et ', ' cities and ') + MATIERES.length + L(' matières proposées.', ' subjects offered.') + '</p><div class="ligne-flex" style="gap:10px"><a class="btn sec" href="#/admin/villes">' + L('Gérer les villes', 'Manage cities') + '</a><a class="btn sec" href="#/admin/matieres">' + L('Gérer les matières', 'Manage subjects') + '</a></div></section>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Affichage', 'Display') + '</h2><p class="sous">' + L('Langue (drapeaux) et thème clair ou sombre, comme sur toutes les pages :', 'Language (flags) and light or dark theme, as on every page:') + '</p><div class="param-affichage">' + langues() + '</div></section>' +
       '<section class="carte pile" style="gap:14px"><h2>' + L('Sécurité et données', 'Security and data') + '</h2><p class="sous">' + L('Les identifiants administrateur sont protégés (empreintes SHA-256) et ne peuvent pas être modifiés depuis cette page. Dans cette version de démonstration, toutes les données créées sont enregistrées dans ce navigateur uniquement.', 'Administrator credentials are protected (SHA-256 fingerprints) and cannot be changed from this page. In this demo version, all created data is saved in this browser only.') + '</p>' +
@@ -3816,10 +3830,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     if (m) S.insc.verrou = true;
     if (b && (!m || b.role === S.insc.role)) { S.insc.f = b.f || {}; S.insc.moyen = b.moyen || 'orange'; }
   }
-  function creerRef(moyen) { return (moyen === 'orange' ? 'OM-' : 'WV-') + String(Date.now()).slice(-5); }
+  function creerRef(moyen) { return moyenDe(moyen).pre + String(Date.now()).slice(-5); }
   function horodatage() { var n = new Date(); return date(n) + ' à ' + ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); }
   function payerInsc() {
-    var I = S.insc, ens = I.role === 'enseignant', om = I.moyen === 'orange', moyen = om ? 'Orange Money' : 'Wave', prix = ens ? PRIX_ENS : PRIX_ECO;
+    var I = S.insc, ens = I.role === 'enseignant', moyen = moyenDe(I.moyen).nom, prix = ens ? PRIX_ENS : PRIX_ECO;
+    if (PAIEMENT.mode !== 'demo') { toast(L('Le paiement réel n’est pas encore activé.', 'Real payment is not enabled yet.')); rendre(); return; }
     if (anneeFinie()) { toast(L('L’année scolaire est terminée : les inscriptions rouvrent à la prochaine rentrée.', 'The school year is over: sign-ups reopen at the next school year.')); rendre(); return; }
     var pay = { st: 'ok', moyen: moyen, momo: telFmt(fi('momo')), ref: creerRef(I.moyen), montant: prix, date: horodatage(), client: I.retry ? I.client : nomClient() };
     if (I.retry) {
