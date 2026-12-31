@@ -842,6 +842,8 @@ a.e-li:hover .e-li-t b{color:var(--p)}
 .of-sec{border:1px solid var(--bd);margin:0}
 .of-sec{padding:20px;display:block}.of-sec legend{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--n);padding:0;margin-bottom:16px;float:left;width:100%}.of-sec legend+*{clear:both}.of-sec>.e-g2,.of-sec>.e-g3,.of-sec>.ef{margin-top:0}
 .of-act{display:flex;justify-content:flex-end;gap:12px}
+.of-x{display:grid;grid-template-columns:1.8fr 1.4fr .8fr 1.2fr auto;gap:12px;align-items:end;padding:14px 0;border-top:1px solid var(--bd)}.of-x .ee{grid-column:1/-1;margin:0}.of-x .eb{min-height:44px}
+@media(max-width:700px){.of-x{grid-template-columns:1fr 1fr}.of-x .eb{grid-column:1/-1}}
 .of-ap{position:sticky;top:88px;background:var(--bl);border:1px solid var(--bd);border-radius:14px;padding:16px}
 .ap{display:flex;flex-direction:column;gap:12px}
 .ap-h{display:flex;gap:12px;align-items:center}.ap-h b{display:block;font-size:14px;color:var(--n)}.ap-h small{color:var(--t2);font-size:13px}
@@ -2401,6 +2403,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   function champOffre(n, lab, inner, req, aide) {
     return '<div class="ef" id="of-' + n + '"><label for="o-' + n + '">' + lab + (req ? '<span class="rq" aria-hidden="true">*</span>' : '<span class="fa">' + L('facultatif', 'optional') + '</span>') + '</label>' + inner + (aide ? '<p class="ea">' + aide + '</p>' : '') + '<p class="ee" id="oe-' + n + '" role="alert" hidden></p></div>';
   }
+  function xNb() { return (S.offreX || []).length; }
+  function xLignes() {
+    return (S.offreX || []).map(function (r, i) {
+      return '<div class="of-x" data-xrow="' + i + '"><div class="ef"><label for="xm-' + i + '">' + L('Matière', 'Subject') + '<span class="rq" aria-hidden="true">*</span></label><select id="xm-' + i + '" name="xm' + i + '">' + optT(MATIERES, r.matiere, L('Choisir…', 'Choose…'), mat) + '</select></div>' +
+        '<div class="ef"><label for="xn-' + i + '">' + L('Classes', 'Classes') + '<span class="rq" aria-hidden="true">*</span></label><input id="xn-' + i + '" name="xn' + i + '" type="text" maxlength="60" value="' + esc(r.niveau) + '" placeholder="' + L('Ex. 2nde à Tle', 'e.g. 10th to 12th') + '"></div>' +
+        '<div class="ef"><label for="xh-' + i + '">' + L('Heures', 'Hours') + '</label><input id="xh-' + i + '" name="xh' + i + '" type="number" min="1" max="60" inputmode="numeric" value="' + esc(r.heures) + '"></div>' +
+        '<div class="ef"><label for="xp-' + i + '">' + L('Type', 'Type') + '</label><select id="xp-' + i + '" name="xp' + i + '">' + optT(['Vacataire', 'Permanent'], r.poste, null, poste) + '</select></div>' +
+        '<button type="button" class="eb sec" data-action="offre-xdel" data-v="' + i + '" aria-label="' + L('Retirer ce poste', 'Remove this job') + '">' + L('Retirer', 'Remove') + '</button><p class="ee" id="xe-' + i + '" role="alert"' + (r.err ? '>' + esc(r.err) : ' hidden>') + '</p></div>';
+    }).join('');
+  }
+  function lireX(f) {
+    var o = []; Array.prototype.forEach.call(f.querySelectorAll('[data-xrow]'), function (row) { var i = row.getAttribute('data-xrow'), g = function (p) { return f.elements[p + i] ? String(f.elements[p + i].value || '').trim() : ''; }; o.push({ matiere: g('xm'), niveau: g('xn'), heures: g('xh'), poste: g('xp') || 'Vacataire' }); });
+    return o;
+  }
   function vueEcoPublier() {
     if (!S.offreF) S.offreF = OFFRE_VIDE();
     var v = S.offreF, inp = function (n, t, extra) { return '<input id="o-' + n + '" name="' + n + '" type="' + (t || 'text') + '" value="' + esc(v[n]) + '" ' + (extra || '') + '>'; };
@@ -2412,6 +2428,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
         champOffre('poste', L('Type de poste', 'Position type'), '<select id="o-poste" name="poste">' + optT(['Vacataire', 'Permanent'], v.poste, null, poste) + '</select>', true) + '</div>') +
       sec('matieres', L('Matière et classes', 'Subject and classes'), '<div class="e-g2">' + champOffre('matiere', L('Matière', 'Subject'), '<select id="o-matiere" name="matiere">' + optT(MATIERES, v.matiere, L('Choisir…', 'Choose…'), mat) + '</select>', true) +
         champOffre('niveau', L('Classes concernées', 'Classes'), inp('niveau', 'text', 'placeholder="' + L('Ex. 6e à 3e', 'e.g. 6e to 3e') + '" maxlength="60"'), true) + '</div>') +
+      sec('matieres', L('Publier d’autres postes en même temps', 'Post other jobs at the same time'), '<p class="ea" style="margin:0 0 12px">' + L('Même école, mêmes dates, diplôme, expérience et description : ajoutez seulement la matière et les classes de chaque poste.', 'Same school, dates, diploma, experience and description: just add the subject and classes of each job.') + '</p>' + xLignes() + '<button type="button" class="eb sec" data-action="offre-xadd">+ ' + L('Ajouter un autre poste', 'Add another job') + '</button>') +
       sec('diplomes', L('Diplômes et compétences', 'Diplomas and skills'), '<div class="e-g2">' + champOffre('diplome', L('Diplôme minimum', 'Minimum diploma'), '<select id="o-diplome" name="diplome">' + optT(['BAC', 'Licence', 'Master', 'Doctorat'], v.diplome, L('Aucun minimum', 'No minimum'), dip) + '</select>', false) +
         champOffre('competences', L('Compétences recherchées', 'Skills wanted'), inp('competences', 'text', 'placeholder="' + L('Ex. pédagogie active, outils numériques', 'e.g. active teaching, digital tools') + '" maxlength="120"'), false) + '</div>') +
       sec('profil', L('Expérience recherchée', 'Experience wanted'), champOffre('exp', L('Expérience minimale', 'Minimum experience'), '<select id="o-exp" name="exp">' + exps.map(function (x) { return '<option value="' + x[0] + '"' + (v.exp === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>', false)) +
@@ -2422,7 +2439,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
         champOffre('debut', L('Prise de poste', 'Start date'), inp('debut', 'date'), false) + '</div>') +
       sec('besoins', L('Description', 'Description'), champOffre('description', L('Présentation du poste', 'Job presentation'), '<textarea id="o-description" name="description" rows="5" maxlength="900" placeholder="' + L('Missions, classes, atouts de l’établissement…', 'Duties, classes, what the school offers…') + '">' + esc(v.description) + '</textarea>', true, L('20 caractères minimum.', 'At least 20 characters.'))) +
       sec('calendrier', L('Dates de candidature', 'Application dates'), '<div class="e-g2">' + champOffre('ouverture', L('Ouverture', 'Opens'), inp('ouverture', 'date'), true) + champOffre('cloture', L('Clôture', 'Closes'), inp('cloture', 'date'), true) + '</div>') +
-      '<div class="of-act"><a class="eb sec" href="#/ecole/offres">' + L('Annuler', 'Cancel') + '</a><button type="submit" class="eb">' + L('Publier l’offre', 'Publish the job') + '</button></div></form>' +
+      '<div class="of-act"><a class="eb sec" href="#/ecole/offres">' + L('Annuler', 'Cancel') + '</a><button type="submit" class="eb">' + (xNb() ? L('Publier les ', 'Publish ') + (xNb() + 1) + L(' offres', ' jobs') : L('Publier l’offre', 'Publish the job')) + '</button></div></form>' +
       '<aside class="of-ap" aria-label="' + L('Aperçu de l’offre', 'Job preview') + '"><p class="pop-t">' + L('Aperçu avant publication', 'Preview before publishing') + '</p><div id="apercu">' + apercuOffre(v) + '</div><p class="ea" style="margin-top:10px">' + L('Voici ce que verront les enseignants.', 'This is what teachers will see.') + '</p></aside></div>');
   }
   function lireOffreForm(f) {
@@ -2442,11 +2459,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
   function publierOffre(f) {
     var v = lireOffreForm(f), er = erreursOffre(v); S.offreF = v;
     ['matiere', 'niveau', 'poste', 'ville', 'description', 'ouverture', 'cloture', 'heures'].forEach(function (n) { var m = document.getElementById('oe-' + n), i = document.getElementById('o-' + n); if (m) { m.textContent = er[n] || ''; m.hidden = !er[n]; } if (i) { i.classList.toggle('inv', !!er[n]); } });
-    var k = Object.keys(er); if (k.length) { var el = document.getElementById('o-' + k[0]); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
+    var xs = lireX(f).filter(function (r) { return r.matiere || r.niveau || r.heures; }), xok = true; S.offreX = xs;
+    xs.forEach(function (r) { r.err = ''; if (!r.matiere || !r.niveau) { r.err = L('Choisissez la matière et indiquez les classes.', 'Choose the subject and enter the classes.'); xok = false; } else if (r.heures && (+r.heures < 1 || +r.heures > 60)) { r.err = L('Entre 1 et 60 heures.', 'Between 1 and 60 hours.'); xok = false; } });
+    var k = Object.keys(er); if (!xok && !k.length) { rendre(); var bad = document.querySelector('.of-x .ee:not([hidden])'); if (bad) bad.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (k.length) { var el = document.getElementById('o-' + k[0]); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
     var c = compteActuel(), o = { id: 'b' + Date.now(), ecoleIdent: S.user, ecole: nomEcole(), lieu: lieuOffre(v), date: date(new Date()), matiere: v.matiere, niveau: v.niveau, poste: v.poste };
     ['titre', 'diplome', 'competences', 'exp', 'ville', 'commune', 'heures', 'remuneration', 'debut', 'description', 'ouverture', 'cloture'].forEach(function (n) { if (v[n]) o[n] = v[n]; });
-    var l = lireJSON(CLE_BESOINS, []); l.push(o); ecrireJSON(CLE_BESOINS, l); offres.unshift(o); S.offreF = null;
-    location.hash = '#/ecole/offres'; toast(L('Offre publiée. Les enseignants de cette matière la voient maintenant.', 'Job published. Teachers of this subject can see it now.'));
+    var l = lireJSON(CLE_BESOINS, []), nouv = [o];
+    xs.forEach(function (r, i) { var p = {}; Object.keys(o).forEach(function (n) { p[n] = o[n]; }); delete p.titre; p.id = o.id + '_' + (i + 1); p.matiere = r.matiere; p.niveau = r.niveau; p.poste = r.poste; if (r.heures) p.heures = r.heures; else delete p.heures; nouv.push(p); });
+    nouv.forEach(function (x) { l.push(x); }); ecrireJSON(CLE_BESOINS, l); nouv.slice().reverse().forEach(function (x) { offres.unshift(x); }); S.offreF = null; S.offreX = null;
+    location.hash = '#/ecole/offres'; toast(nouv.length > 1 ? nouv.length + L(' offres publiées. Les enseignants des matières concernées les voient maintenant.', ' jobs published. Teachers of those subjects can see them now.') : L('Offre publiée. Les enseignants de cette matière la voient maintenant.', 'Job published. Teachers of this subject can see it now.'));
   }
   /* ---------- Mes offres ---------- */
   function nbCandOffre(id, cands) { return cands.filter(function (c) { return c.offre.id === id; }).length; }
@@ -3536,7 +3558,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
       case 'msg-retour': S.msgCible = ''; rendre(); break;
       case 'offre-clos': (function () { var o = offres.filter(function (x) { return x.id === v && x.ecoleIdent === S.user; })[0]; if (!o) return; var rouvre = o.clos || etatOffre(o) === 'expiree', dem = isoJ(new Date(Date.now() + 30 * MS_J));
           majOffreStock(v, function (x) { if (rouvre) { x.clos = false; if (x.cloture && x.cloture < isoJ(new Date())) x.cloture = dem; } else x.clos = true; }); rendre(); toast(rouvre ? L('Offre réactivée.', 'Job reopened.') : L('Offre clôturée. Elle n’est plus visible des enseignants.', 'Job closed. Teachers no longer see it.')); })(); break;
-      case 'offre-dup': (function () { var o = offres.filter(function (x) { return x.id === v && x.ecoleIdent === S.user; })[0]; if (!o) return; var d = OFFRE_VIDE(); ['titre', 'poste', 'matiere', 'niveau', 'diplome', 'competences', 'exp', 'ville', 'commune', 'heures', 'remuneration', 'description'].forEach(function (n) { if (o[n]) d[n] = String(o[n]); }); S.offreF = d; location.hash = '#/ecole/publier'; toast(L('Offre dupliquée : vérifiez les dates puis publiez.', 'Job duplicated: check the dates, then publish.')); })(); break;
+      case 'offre-xadd': (function () { var f = document.querySelector('form[data-form=offre]'); if (f) { S.offreF = lireOffreForm(f); S.offreX = lireX(f); } S.offreX = S.offreX || []; if (S.offreX.length >= 9) return toast(L('9 postes supplémentaires au maximum.', '9 extra jobs maximum.')); S.offreX.push({ matiere: '', niveau: '', heures: '', poste: S.offreF ? S.offreF.poste : 'Vacataire' }); rendre(); var e = document.getElementById('xm-' + (S.offreX.length - 1)); if (e) e.focus(); })(); break;
+      case 'offre-xdel': (function () { var f = document.querySelector('form[data-form=offre]'); if (f) { S.offreF = lireOffreForm(f); S.offreX = lireX(f); } S.offreX.splice(+v, 1); rendre(); })(); break;
+      case 'offre-dup': (function () { var o = offres.filter(function (x) { return x.id === v && x.ecoleIdent === S.user; })[0]; if (!o) return; var d = OFFRE_VIDE(); ['titre', 'poste', 'matiere', 'niveau', 'diplome', 'competences', 'exp', 'ville', 'commune', 'heures', 'remuneration', 'description'].forEach(function (n) { if (o[n]) d[n] = String(o[n]); }); S.offreF = d; S.offreX = null; location.hash = '#/ecole/publier'; toast(L('Offre dupliquée : vérifiez les dates puis publiez.', 'Job duplicated: check the dates, then publish.')); })(); break;
       case 'recu-voir': S.ecoRecu = S.ecoRecu === +v ? null : +v; rendre(); break;
       case 'recu-dl': (function () { var r = recusEco()[+v]; if (r) { telecharger('Recu-' + r.num + '.html', fichierRecu(r), 'text/html'); toast(L('Reçu téléchargé.', 'Receipt downloaded.')); } })(); break;
       case 'logo-suppr': majCompte(S.user, function (c) { if (c.ecole) c.ecole.logo = ''; }); rendre(); break;
@@ -3558,13 +3582,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
     var t = ev.target;
     if (t.matches && t.matches('[data-st-cle]')) { changerStatut(t.getAttribute('data-st-cle'), t.value); return; }
     var f = t.form, k = f && f.getAttribute('data-form');
+    if (k === 'offre') S.offreX = lireX(f);
     if (k === 'offre' && t.name === 'ville') { S.offreF = lireOffreForm(f); S.offreF.commune = ''; rendre(); var e = document.getElementById('o-ville'); if (e) e.focus({ preventScroll: true }); }
     if (t.type === 'file' && t.name === 'logo') lirePhoto(t.files[0], function (d) { majCompte(S.user, function (c) { if (c.ecole) c.ecole.logo = d; }); rendre(); toast(L('Logo enregistré.', 'Logo saved.')); });
   });
   document.addEventListener('input', function (ev) {
     var t = ev.target, f = t.form, k = f && f.getAttribute('data-form');
     if (k === 'ecof') { S.ecoF = { offre: f.elements.offre.value, st: f.elements.st.value, mot: f.elements.mot.value }; var r = document.getElementById('ecores'); if (r) r.innerHTML = resCandEco(); }
-    else if (k === 'offre') { S.offreF = lireOffreForm(f); var ap = document.getElementById('apercu'); if (ap) ap.innerHTML = apercuOffre(S.offreF); var m = document.getElementById('oe-' + t.name); if (m) { m.hidden = true; } t.classList && t.classList.remove('inv'); }
+    else if (k === 'offre') { S.offreF = lireOffreForm(f); S.offreX = lireX(f); var ap = document.getElementById('apercu'); if (ap) ap.innerHTML = apercuOffre(S.offreF); var m = document.getElementById('oe-' + t.name); if (m) { m.hidden = true; } t.classList && t.classList.remove('inv'); }
   });
   document.addEventListener('change', function (ev) { var t = ev.target, f = t.form; if (f && f.getAttribute('data-form') === 'ecof') { S.ecoF = { offre: f.elements.offre.value, st: f.elements.st.value, mot: f.elements.mot.value }; var r = document.getElementById('ecores'); if (r) r.innerHTML = resCandEco(); } });
   function erreurChamp(id, msg) { var m = document.getElementById(id); if (m) { m.textContent = msg; m.hidden = !msg; } }
